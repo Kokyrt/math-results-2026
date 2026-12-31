@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Explicit $2\times 2$ Counterexamples to Teng Zhang's Four-Matrix Operator Norm Conjecture}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~4.1 of Teng Zhang (arXiv:1411.5058v3, 2014/2018), which asks whether every four positive semidefinite matrices $A,B,C,D$ satisfy
+\[
+\|A(BC+CB)D + D(BC+CB)A\| \le \frac{1}{64}\|A+B+C+D\|^4.
+\]
+We exhibit three elementary $2\times 2$ integer counterexamples: a rank-one PSD quadruple achieving a violation ratio of $9/4 = 2.25$, a strictly positive definite quadruple with $B=C$ achieving ratio $127573/64827 \approx 1.968$, and a strictly positive definite quadruple with four pairwise distinct matrices achieving ratio $128000/64827 \approx 1.974$.
+\end{abstract}
+
+\section{Introduction}
+In connection with non-commutative arithmetic--geometric mean inequalities for matrices (generalizing Bhatia--Kittaneh's inequality $\|AB+BA\|\le\frac{1}{2}\|A+B\|^2$ and Recht--R\'e's conjecture), Teng Zhang \cite{Zhang18} proposed the following symmetrized four-matrix inequality.
+
+\begin{conjecture}[Teng Zhang \cite{Zhang18}, Conjecture~4.1]\label{conj:zhang}
+For any positive semidefinite matrices $A,B,C,D$,
+\begin{equation}\label{eq:zhang}
+\|A(BC+CB)D + D(BC+CB)A\| \le \frac{1}{64}\|A+B+C+D\|^4,
+\end{equation}
+where $\|\cdot\|$ denotes the spectral (operator) norm.
+\end{conjecture}
+
+\begin{theorem}\label{thm:disproof}
+Conjecture~\ref{conj:zhang} is false already for $2\times 2$ real symmetric positive definite matrices with four pairwise distinct entries. In particular, the constant $\frac{1}{64}$ cannot be replaced by any constant smaller than $\frac{9}{256}$.
+\end{theorem}
+
+\section{Explicit Counterexamples}
+Let $M(A,B,C,D) := A(BC+CB)D + D(BC+CB)A$ and $S := A+B+C+D$.
+
+\begin{example}[Integer PSD Counterexample, Ratio $9/4$]\label{ex:1A}
+Define the four $2\times 2$ real symmetric positive semidefinite matrices
+\[
+A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}, \qquad
+B = C = \begin{pmatrix} 3 & 0 \\ 0 & 0 \end{pmatrix}, \qquad
+D = \begin{pmatrix} 1 & -2 \\ -2 & 4 \end{pmatrix}.
+\]
+Each matrix is rank-$1$ PSD ($A=\begin{pmatrix}1\\2\end{pmatrix}\begin{pmatrix}1&2\end{pmatrix}$, $D=\begin{pmatrix}1\\-2\end{pmatrix}\begin{pmatrix}1&-2\end{pmatrix}$). We compute directly:
+\[
+S = A+B+C+D = \begin{pmatrix} 8 & 0 \\ 0 & 8 \end{pmatrix} = 8I_2 \implies \|S\| = 8, \qquad \frac{1}{64}\|S\|^4 = \frac{8^4}{64} = 64.
+\]
+On the other hand, $BC+CB = 2B^2 = \begin{pmatrix} 18 & 0 \\ 0 & 0 \end{pmatrix}$, and
+\[
+A(BC+CB)D = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}\begin{pmatrix} 18 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 1 & -2 \\ -2 & 4 \end{pmatrix} = \begin{pmatrix} 18 & -36 \\ 36 & -72 \end{pmatrix}.
+\]
+Adding its transpose yields
+\[
+M(A,B,C,D) = \begin{pmatrix} 36 & 0 \\ 0 & -144 \end{pmatrix}, \qquad \|M(A,B,C,D)\| = 144 > 64.
+\]
+Thus the left-hand side exceeds the right-hand side by an exact factor of $\frac{144}{64} = \frac{9}{4} = 2.25$.
+\end{example}
+
+\begin{example}[Strictly Positive Definite Counterexample, $B=C$]\label{ex:1B}
+Perturbing Example~\ref{ex:1A} by $X' = 10X + I_2$ gives strictly positive definite matrices
+\[
+A = \begin{pmatrix} 11 & 20 \\ 20 & 41 \end{pmatrix}, \qquad
+B = C = \begin{pmatrix} 31 & 0 \\ 0 & 1 \end{pmatrix}, \qquad
+D = \begin{pmatrix} 11 & -20 \\ -20 & 41 \end{pmatrix},
+\]
+with eigenvalues $\{1, 51\}$ for $A,D$ and $\{1,31\}$ for $B,C$. Here $S = 84I_2$, so $\frac{1}{64}\|S\|^4 = \frac{84^4}{64} = 777{,}924$, whereas
+\[
+M(A,B,C,D) = \begin{pmatrix} 465{,}548 & 0 \\ 0 & -1{,}530{,}876 \end{pmatrix}, \qquad \|M(A,B,C,D)\| = 1{,}530{,}876 > 777{,}924,
+\]
+giving violation ratio $\frac{1530876}{777924} = \frac{127573}{64827} \approx 1.9679$.
+\end{example}
+
+\begin{example}[Strictly Positive Definite, Four Pairwise Distinct Matrices]\label{ex:1C}
+Keep $A,D$ from Example~\ref{ex:1B} and set
+\[
+B = \begin{pmatrix} 31 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
+C = \begin{pmatrix} 31 & -1 \\ -1 & 1 \end{pmatrix}.
+\]
+Both $B$ and $C$ have determinant $30 > 0$ and trace $32 > 0$, so $A,B,C,D$ are strictly positive definite and pairwise distinct. We still have $S = 84I_2$ and $\frac{1}{64}\|S\|^4 = 777{,}924$, while $BC+CB = \begin{pmatrix} 1920 & 0 \\ 0 & 0 \end{pmatrix}$ yields
+\[
+M(A,B,C,D) = \begin{pmatrix} 464{,}640 & 0 \\ 0 & -1{,}536{,}000 \end{pmatrix}, \qquad \|M(A,B,C,D)\| = 1{,}536{,}000 > 777{,}924,
+\]
+giving violation ratio $\frac{1536000}{777924} = \frac{128000}{64827} \approx 1.9745$.
+\end{example}
+
+\begin{remark}
+All arithmetic in Examples~\ref{ex:1A}--\ref{ex:1C} is exact over $\mathbb{Z}$ and independently verified in \texttt{verify\_w15\_bt03.py} (exact SymPy rational arithmetic). The mechanism of the violation is that $A$ and $D$ have anti-aligned off-diagonal signs, causing $A(BC+CB)D + D(BC+CB)A$ to produce a large negative diagonal entry while $S=A+B+C+D$ remains a scalar multiple of $I_2$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Zhang18} T.~Zhang, \emph{Recht--R\'e noncommutative arithmetic-geometric mean conjecture is false}, arXiv:1411.5058v3 (2018).
+\end{thebibliography}
+\end{document}

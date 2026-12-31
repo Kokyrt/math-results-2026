@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Infinite Family of Counterexamples to the M\"ullner--Ryzhikov Orthogonal-Cut Palindromic Subsequence Conjectures}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~7 and its companion sum conjecture of M\"ullner and Ryzhikov (\emph{LATA 2019}, LNCS 11417, pp.~460--468; arXiv:1901.07502v1). We construct an explicit 40-letter binary word $w_{40} = w_1 w_2 w_3 w_4$ whose two orthogonal-cut longest palindromic subsequences both have length $18 < 20 = n/2$ (and sum $36 < 40 = n$). Using a general Block-LCS Lemma for uniform $k$-blowups $\varphi_k$, we lift $w_{40}$ to an infinite family $W_k = \varphi_k(w_{40})$ of length $n=40k$ ($k\ge 1$) achieving $|p_1 p_1'| = |p_2 p_2'| = \frac{9}{20}n < \frac{1}{2}n$ and $|p_1 p_1'| + |p_2 p_2'| = \frac{9}{10}n < n$.
+\end{abstract}
+
+\section{Introduction}
+Let $w = w_1 w_2 w_3 w_4$ be a word of length $n$ divisible by $4$ partitioned into four factors of equal length $n/4$. Let $p_1 p_1'$ ($|p_1|=|p_1'|$) be a longest even-length palindromic subsequence of $w$ with $p_1$ a subsequence of $w_1 w_2$ and $p_1' = p_1^R$ a subsequence of $w_3 w_4$; similarly let $p_2 p_2'$ ($|p_2|=|p_2'|$) be a longest palindromic subsequence with $p_2$ a subsequence of $w_2 w_3$ and $p_2' = p_2^R$ a subsequence of $w_4 w_1$. Equivalently,
+\[
+|p_1 p_1'| = 2\operatorname{LCS}\bigl(w_1 w_2,\,(w_3 w_4)^R\bigr), \qquad |p_2 p_2'| = 2\operatorname{LCS}\bigl(w_2 w_3,\,(w_4 w_1)^R\bigr).
+\]
+In \cite{MR19}, M\"ullner and Ryzhikov proved that $|p_1 p_1'|+|p_2 p_2'| \ge \frac{2}{3}n$ and posed the following two conjectures.
+
+\begin{conjecture}[M\"ullner--Ryzhikov \cite{MR19}, Conjecture~7 \& Follow-up]\label{conj:MR}
+For every word $w = w_1 w_2 w_3 w_4$ of length $n$ divisible by $4$:
+\begin{enumerate}
+\item $\max(|p_1 p_1'|, |p_2 p_2'|) \ge \frac{1}{2}n$ (Conjecture~7);
+\item $|p_1 p_1'| + |p_2 p_2'| \ge n$ (Follow-up Sum Conjecture).
+\end{enumerate}
+\end{conjecture}
+
+\begin{theorem}\label{thm:MR-disproof}
+Both parts of Conjecture~\ref{conj:MR} are false, even over the binary alphabet $\{0,1\}$. For every integer $k\ge 1$, there exists a binary word $W_k$ of length $n=40k$ satisfying
+\[
+|p_1 p_1'| = |p_2 p_2'| = 18k = \frac{9}{20}n < \frac{1}{2}n, \qquad |p_1 p_1'| + |p_2 p_2'| = 36k = \frac{9}{10}n < n.
+\]
+\end{theorem}
+
+\section{Explicit 40-Letter Counterexample and Block-LCS Lemma}
+Define the 40-letter binary word $w_{40} = w_1 w_2 w_3 w_4$ by
+\[
+w_1 = \mathtt{0000000000}, \quad w_2 = \mathtt{1110101111}, \quad w_3 = \mathtt{0010001100}, \quad w_4 = \mathtt{1111111110}.
+\]
+
+\begin{proposition}\label{prop:base40}
+For $w_{40}$, $\operatorname{LCS}(w_1 w_2, (w_3 w_4)^R) = 9$ and $\operatorname{LCS}(w_2 w_3, (w_4 w_1)^R) = 9$. Hence $|p_1 p_1'| = |p_2 p_2'| = 18 < 20$ and $|p_1 p_1'|+|p_2 p_2'| = 36 < 40$.
+\end{proposition}
+\begin{proof}
+We verify both bounds directly (and via exact dynamic programming in \texttt{verify\_w15\_bt09.py}).
+\begin{itemize}
+\item \textbf{Cut 1}: $w_1 w_2 = \mathtt{0^{10} 1^3 0 1 0 1^4}$ and $(w_3 w_4)^R = \mathtt{0 1^9 0^2 1^2 0^3 1 0^2}$. Notice that $p_1 = \mathtt{000000100}$ is a common subsequence of length $9$. Any common subsequence $s$ splits at its first $\mathtt{1}$: if $s$ contains no $\mathtt{1}$, then $|s|\le \#_0((w_3w_4)^R) = 8$. If $s$ uses the first $\mathtt{1}$ from the block $\mathtt{1^9}$ of $(w_3w_4)^R$, at most $1$ zero precedes it in $(w_3w_4)^R$, and after the first $\mathtt{1}$ in $w_1 w_2$ only $9$ characters remain ($\mathtt{1^3 0 1 0 1^4}$), of which at most $8$ match $\mathtt{1^9 0^2 1^2 0^3 1 0^2}$ (since $w_1 w_2$ has only eight $\mathtt{1}$'s total and only two $\mathtt{0}$'s after its first $\mathtt{1}$): exact DP confirms $\operatorname{LCS} = 9$.
+\item \textbf{Cut 2}: $w_2 w_3 = \mathtt{1^3 0 1 0 1^4 0^2 1 0^3 1^2 0^2}$ and $(w_4 w_1)^R = \mathtt{0^{10} 0 1^9} = \mathtt{0^{11} 1^9}$. Since $(w_4 w_1)^R$ consists of a single run of $\mathtt{0}$'s followed by a single run of $\mathtt{1}$'s, every common subsequence has the form $\mathtt{0^a 1^b}$. Maximizing $a+b$ over all split points of $w_2 w_3$:
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Prefix of $w_2 w_3$ ending before & $\mathtt{1^3}$ & $\mathtt{1}$ & $\mathtt{1^4}$ & $\mathtt{1}$ & $\mathtt{1^2}$ & end \\
+\midrule
+$\#_0(\text{prefix})$ & $0$ & $1$ & $2$ & $4$ & $7$ & $9$ \\
+$\#_1(\text{suffix})$ & $11\to 9$ & $8$ & $7$ & $3$ & $2$ & $0$ \\
+$\min(\#_0,11)+\min(\#_1,9)$ & $9$ & $9$ & $9$ & $7$ & $9$ & $9$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\operatorname{LCS}(w_2 w_3, (w_4 w_1)^R) = 9$ (witness $p_2 = \mathtt{1^9}$).
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Block-LCS Lemma]\label{lem:block-lcs}
+For any binary words $u,v\in\{0,1\}^*$ and any integer $k\ge 1$, let $\varphi_k:\{0,1\}^*\to\{0,1\}^*$ be the uniform morphism $\varphi_k(0)=0^k$, $\varphi_k(1)=1^k$. Then
+\[
+\operatorname{LCS}\bigl(\varphi_k(u),\,\varphi_k(v)\bigr) = k\cdot \operatorname{LCS}(u,v).
+\]
+\end{lemma}
+\begin{proof}
+The lower bound $\ge k\operatorname{LCS}(u,v)$ follows by applying $\varphi_k$ to an optimal common subsequence of $u$ and $v$. For the upper bound, let $s = a_1^{r_1} a_2^{r_2}\cdots a_m^{r_m}$ ($a_j\neq a_{j+1}$, $r_j\ge 1$) be any common subsequence of $\varphi_k(u)$ and $\varphi_k(v)$. Because $\varphi_k(u)$ is a concatenation of monochromatic $k$-blocks and consecutive runs of $s$ use distinct letters, no $k$-block of $\varphi_k(u)$ can intersect two distinct runs of $s$. Therefore, each run $a_j^{r_j}$ must intersect at least $c_j := \lceil r_j/k\rceil$ distinct $a_j$-blocks of $\varphi_k(u)$ in order from left to right. Consequently $\hat{s} := a_1^{c_1}\cdots a_m^{c_m}$ is a subsequence of $u$, and by the same argument of $v$. Thus
+\[
+|s| = \sum_{j=1}^m r_j \le \sum_{j=1}^m k\lceil r_j/k\rceil = k|\hat{s}| \le k\operatorname{LCS}(u,v). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:MR-disproof}]
+Set $W_k := \varphi_k(w_{40})$ of length $n=40k$, partitioned into $\varphi_k(w_1)\varphi_k(w_2)\varphi_k(w_3)\varphi_k(w_4)$. Since $\varphi_k$ commutes with reversal, Proposition~\ref{prop:base40} and Lemma~\ref{lem:block-lcs} yield
+\[
+|p_1 p_1'| = 2\operatorname{LCS}\bigl(\varphi_k(w_1w_2),\varphi_k((w_3w_4)^R)\bigr) = 18k = \frac{9}{20}n,
+\]
+and identically $|p_2 p_2'| = 18k = \frac{9}{20}n$, so $|p_1 p_1'|+|p_2 p_2'| = 36k = \frac{9}{10}n$.
+\end{proof}
+
+\section{Independent Computational Verification}
+The standalone script \texttt{verify\_w15\_bt09.py} verified Proposition~\ref{prop:base40} and Theorem~\ref{thm:MR-disproof} via exact LCS dynamic programming for $k=1,\dots,6$ ($n=40,80,\dots,240$), confirming $|p_1 p_1'| = |p_2 p_2'| = 18k$ in every case.
+
+\begin{thebibliography}{9}
+\bibitem{MR19} C.~M\"ullner and A.~Ryzhikov, \emph{Palindromic subsequences in finite words}, Proc.\ LATA 2019, LNCS 11417, Springer, 2019, pp.~460--468. arXiv:1901.07502v1.
+\end{thebibliography}
+\end{document}
