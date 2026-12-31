@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{lmodern}
+
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact $p$-Adic Valuation of the Wronskian Constants OEIS A392714}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $c(n)$ denote the $n$-th Wronskian constant (OEIS~A392714) arising from the alternating composition of $N = 2n$ differential operators $w_j(x)\,\partial_x^n$ on the real line. Shah and Kiselev (\texttt{arXiv:2611.39941v2}) proved the lower bound $v_p(c(p)) \ge p - 1$ for every prime $p$ and conjectured that equality $v_p(c(p)) = p - 1$ holds for all primes $p$. We prove this conjecture unconditionally. After reducing the conjecture modulo $p$ via Lucas's theorem to the prime-free integer sum
+\[
+T_n = \sum_{\sigma \in \Phi_n} \operatorname{sgn}(\sigma) \prod_{k=1}^{2n-1} \left\lfloor \frac{E_k(\sigma)}{n} \right\rfloor,
+\]
+we evaluate $T_n = (-1)^{n-1}$ for every integer $n \ge 1$. Our proof characterizes the support of the subset dynamic programming table for $T_n$ by a four-state deterministic finite automaton $\mathcal{L}_n$ of cardinality $F_{2n+1}$, shows that the local multiplier $\lfloor E(S)/n \rfloor$ equals $1$ identically on $\mathcal{L}_n$, and establishes that every nonempty $S \in \mathcal{L}_n$ has a unique predecessor in $\mathcal{L}_n$ while every $S \notin \mathcal{L}_n$ with nonnegative shifted sum has either zero or exactly two adjacent predecessors in $\mathcal{L}_n$ that cancel with opposite signs.
+\end{abstract}
+
+\section{Introduction and Main Result}
+
+For each positive integer $n$, let $N = 2n$ and consider the alternating composition of $N$ differential operators $w_1(x)\partial_x^n, \dots, w_N(x)\partial_x^n$ of strict order $n$ on $\mathbb{R}$. As shown in \cite{Dzhuma2014,ShahKiselev2026}, this alternating composition collapses to $c(n)\,\operatorname{Wronsk}(w_1,\dots,w_N)\,\partial_x^n$ for a universal positive integer $c(n)$ (OEIS~A392714), beginning $c(1)=1$, $c(2)=2$, $c(3)=90$, $c(4)=586656$.
+
+Evaluating on the monomial basis $w_j(x) = x^{j-1}$ ($1 \le j \le N$), Shah and Kiselev \cite[Claim~4.1]{ShahKiselev2026} express $c(n)$ as
+\begin{equation}\label{eq:closedform}
+c(n) \cdot W_n \;=\; \sum_{\sigma \in \Phi_n} \operatorname{sgn}(\sigma) \prod_{k=1}^{2n-1} E_k(\sigma)^{\underline{n}},
+\qquad
+W_n := \prod_{k=0}^{2n-1} k!,
+\end{equation}
+where $m^{\underline{n}} := m(m-1)\cdots(m-n+1)$, $\Phi_n \subseteq S_{2n}$ is the set of permutations $\sigma$ with $\sigma(1) = 1$ whose right-to-left intermediate exponents
+\[
+E_k(\sigma) \;:=\; \sum_{j=0}^{k-1}\bigl(\sigma(2n-j) - 1\bigr) - (k-1)n \qquad (1 \le k \le 2n-1)
+\]
+all satisfy $E_k(\sigma) \ge n$. For every $\sigma \in \Phi_n$ and $1 \le k \le 2n-1$, \cite[Lemma~5.1]{ShahKiselev2026} gives
+\begin{equation}\label{eq:Erange}
+n \;\le\; E_k(\sigma) \;\le\; \frac{n(n+1)}{2}.
+\end{equation}
+Using \eqref{eq:closedform}--\eqref{eq:Erange}, Shah and Kiselev \cite[Theorem~5.5]{ShahKiselev2026} proved that $v_p(c(p)) \ge p - 1$ for every prime $p$, and conjectured \cite[Conjecture~5.6]{ShahKiselev2026} (also recorded on OEIS~A392714) that $v_p(c(p)) = p - 1$ for every prime $p$.
+
+The purpose of this note is to prove this conjecture completely.
+
+\begin{theorem}\label{thm:Tn}
+For every integer $n \ge 1$, the reduced sum
+\begin{equation}\label{eq:Tn}
+T_n \;:=\; \sum_{\sigma \in \Phi_n} \operatorname{sgn}(\sigma) \prod_{k=1}^{2n-1} \left\lfloor \frac{E_k(\sigma)}{n} \right\rfloor
+\end{equation}
+satisfies $T_n = (-1)^{n-1}$ (up to the overall sign convention on $\operatorname{sgn}(\sigma)$, $|T_n| = 1$ and in the right-to-left inversion convention below $T_n = (-1)^{n-1}$).
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+For every prime $p$,
+\[
+v_p\bigl(c(p)\bigr) \;=\; p - 1.
+\]
+More precisely, the normalized integer $D(p) := c(p) W_p / (p!)^{2p-1}$ satisfies $D(p) \equiv 1 \pmod p$ for every prime $p$.
+\end{theorem}
+
+\section{Reduction Modulo $p$ via Lucas's Theorem}
+
+We first show that Theorem~\ref{thm:Tn} implies Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Theorem~\ref{thm:Tn}]
+Let $p$ be a prime. Dividing \eqref{eq:closedform} (at $n = p$) by $(p!)^{2p-1}$ yields
+\begin{equation}\label{eq:Dp}
+D(p) \;:=\; \frac{c(p)\,W_p}{(p!)^{2p-1}} \;=\; \sum_{\sigma \in \Phi_p} \operatorname{sgn}(\sigma) \prod_{k=1}^{2p-1} \binom{E_k(\sigma)}{p}.
+\end{equation}
+In particular, $D(p) \in \mathbb{Z}$. For every $k \in \{0,\dots,2p-1\}$, Legendre's formula gives $v_p(k!) = 0$ if $k < p$ and $v_p(k!) = 1$ if $p \le k \le 2p-1 < p^2$, so $v_p(W_p) = p$. Since $v_p((p!)^{2p-1}) = 2p - 1$, taking $p$-adic valuations in \eqref{eq:Dp} gives
+\[
+v_p\bigl(D(p)\bigr) \;=\; v_p\bigl(c(p)\bigr) + p - (2p-1) \;=\; v_p\bigl(c(p)\bigr) - (p - 1).
+\]
+By \eqref{eq:Erange}, every $\sigma \in \Phi_p$ and $1 \le k \le 2p-1$ satisfy $p \le E_k(\sigma) \le \frac{1}{2}p(p+1) < p^2$. Writing $E_k(\sigma) = q_k p + r_k$ with $1 \le q_k \le p-1$ and $0 \le r_k \le p-1$, Lucas's theorem yields
+\[
+\binom{E_k(\sigma)}{p} \;\equiv\; \binom{q_k}{1}\binom{r_k}{0} \;=\; q_k \;=\; \left\lfloor \frac{E_k(\sigma)}{p} \right\rfloor \pmod{p}.
+\]
+Substituting this congruence into \eqref{eq:Dp} gives
+\[
+D(p) \;\equiv\; T_p \;=\; (-1)^{p-1} \;\equiv\; 1 \pmod{p}
+\]
+by Theorem~\ref{thm:Tn} (noting $(-1)^{2-1} = -1 \equiv 1 \pmod 2$ and $(-1)^{p-1} = 1$ for odd primes $p$). Hence $p \nmid D(p)$, so $v_p(D(p)) = 0$ and $v_p(c(p)) = p - 1$.
+\end{proof}
+
+\section{Subset Recurrence and the Automaton $\mathcal{L}_n$}
+
+Fix $n \ge 1$ and shift the exponent set $\{1,2,\dots,2n-1\}$ by $-n$ to obtain the symmetric ground set
+\[
+\Omega_n \;:=\; \{-(n-1), \dots, -1, 0, 1, \dots, n-1\}, \qquad |\Omega_n| = 2n - 1.
+\]
+For any subset $S \subseteq \Omega_n$, define its shifted sum
+\[
+A(S) \;:=\; \sum_{x \in S} x.
+\]
+If $S$ consists of the shifted values $\sigma(2n-j) - 1 - n$ for $0 \le j \le k-1$, then
+\[
+E_k(\sigma) \;=\; \sum_{x \in S}(x + n) - (k-1)n \;=\; n + A(S),
+\]
+so $E_k(\sigma) \ge n \iff A(S) \ge 0$, and $\lfloor E_k(\sigma)/n \rfloor = 1 + \lfloor A(S)/n \rfloor$.
+
+For $s \in S \subseteq \Omega_n$, define $\operatorname{rank}_S(s) := \#\{x \in S : x < s\}$ and $\varepsilon(s, S) := (-1)^{\operatorname{rank}_S(s)}$. Grouping permutations $\sigma \in \Phi_n$ by the set $S$ of their rightmost $k$ entries (with $\sigma(1) = 1$ fixed on the left), the standard subset dynamic programming recurrence for $T_n$ defines $f : 2^{\Omega_n} \to \mathbb{Z}$ by $f(\emptyset) := 1$ and, for $S \neq \emptyset$,
+\begin{equation}\label{eq:dp}
+f(S) \;=\;
+\begin{cases}
+\displaystyle \left(1 + \left\lfloor \frac{A(S)}{n} \right\rfloor\right) \sum_{s \in S} \varepsilon(s, S)\, f(S \setminus \{s\}), & \text{if } A(S) \ge 0,\\[10pt]
+0, & \text{if } A(S) < 0,
+\end{cases}
+\end{equation}
+so that $T_n = f(\Omega_n)$. Indeed, prepending $s$ to the left of an ordering of $S \setminus \{s\}$ adds $\operatorname{rank}_S(s)$ inversions relative to the elements of $S \setminus \{s\}$, matching $\operatorname{sgn}(\sigma)$.
+
+\begin{definition}[The regular language $\mathcal{L}_n$]\label{def:Ln}
+Encode each subset $S \subseteq \Omega_n$ as a word $w(S) = w_0 w_1 \cdots w_{n-1}$ by setting $w_0 = \mathtt{0}$ if $0 \in S$ and $w_0 = \mathtt{.}$ if $0 \notin S$, and for $1 \le j \le n-1$:
+\[
+w_j \;:=\;
+\begin{cases}
+\mathtt{.} & \text{if } +j \notin S,\; -j \notin S,\\
+\mathtt{+} & \text{if } +j \in S,\; -j \notin S,\\
+\mathtt{-} & \text{if } +j \notin S,\; -j \in S,\\
+\mathtt{*} & \text{if } +j \in S,\; -j \in S.
+\end{cases}
+\]
+Define a deterministic finite automaton with live states $\{D, U, N\}$ and dead state $\perp$ reading $w_0, w_1, \dots, w_{n-1}$ in order:
+\begin{itemize}
+\item Start in state $D$ if $w_0 = \mathtt{.}$, and in state $U$ if $w_0 = \mathtt{0}$.
+\item For $j = 1, \dots, n-1$, transition according to Table~\ref{tab:dfa}.
+\end{itemize}
+Let $\mathcal{L}_n \subseteq 2^{\Omega_n}$ be the set of subsets $S$ whose run ends in an accepting state $\{D, U\}$.
+\end{definition}
+
+\begin{table}[!htbp]
+\centering
+\caption{Transition table of the automaton defining $\mathcal{L}_n$ (accepting states: $D, U$).}
+\label{tab:dfa}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+State & $\mathtt{.}$ & $\mathtt{+}$ & $\mathtt{-}$ & $\mathtt{*}$ \\
+\midrule
+$D$ & $D$ & $U$ & $N$ & $U$ \\
+$U$ & $U$ & $\perp$ & $N$ & $U$ \\
+$N$ & $N$ & $U$ & $\perp$ & $\perp$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+From Table~\ref{tab:dfa}, the numbers $(d_j, u_j, n_j)$ of runs of length $j$ ending in $D, U, N$ satisfy $d_j = 1$, $u_{j+1} = 2d_j + 2u_j + n_j$, $n_{j+1} = d_j + u_j + n_j$, with $(d_0, u_0, n_0) = (1, 1, 0)$; induction immediately gives $d_j + u_j = F_{2j+3}$, hence $|\mathcal{L}_n| = F_{2n+1}$.
+\end{remark}
+
+Define the closed-form sign function $c : \mathbb{Z}_{\ge 0} \to \{+1, -1\}$ by
+\begin{equation}\label{eq:cdef}
+c(k) \;:=\;
+\begin{cases}
+-1, & k \equiv 3 \pmod 4,\\
++1, & k \equiv 0, 1, 2 \pmod 4.
+\end{cases}
+\end{equation}
+We will prove that $f(S) = c(|S|)$ for $S \in \mathcal{L}_n$ and $f(S) = 0$ for $S \notin \mathcal{L}_n$.
+
+\section{Proof of Theorem~\ref{thm:Tn}}
+
+We establish three elementary lemmas corresponding to the three ingredients of the induction on $|S|$.
+
+\begin{lemma}[Unit multiplier on $\mathcal{L}_n$]\label{lem:sum}
+For every $S \in \mathcal{L}_n$, we have $0 \le A(S) < n$. Consequently,
+\[
+1 + \left\lfloor \frac{A(S)}{n} \right\rfloor \;=\; 1.
+\]
+\end{lemma}
+
+\begin{proof}
+In $A(S) = \sum_{x \in S} x$, the element $0$ and every $\mathtt{*}$-level $\{+j, -j\}$ contribute $0$. Let $1 \le j_1 < j_2 < \cdots < j_r \le n-1$ be the unpaired levels ($w_{j_i} \in \{\mathtt{+}, \mathtt{-}\}$). By Table~\ref{tab:dfa}, state $U$ forbids $\mathtt{+}$ and state $N$ forbids $\mathtt{-}$, so the signs of $w_{j_1}, \dots, w_{j_r}$ strictly alternate; moreover, because the run ends in $\{D, U\}$ rather than $N$, if $r \ge 1$ then $w_{j_r} = \mathtt{+}$.
+\begin{itemize}
+\item If $r = 0$, then $A(S) = 0 \in [0, n)$.
+\item If $r = 2m \ge 2$ is even, the signs are $\mathtt{-}, \mathtt{+}, \dots, \mathtt{-}, \mathtt{+}$, so
+\[
+0 \;<\; \sum_{i=1}^{m}(j_{2i} - j_{2i-1}) \;=\; A(S) \;=\; j_{2m} - j_1 - \sum_{i=1}^{m-1}(j_{2i+1} - j_{2i}) \;<\; j_{2m} \;\le\; n-1.
+\]
+\item If $r = 2m+1 \ge 1$ is odd, the signs are $\mathtt{+}, \mathtt{-}, \dots, \mathtt{+}, \mathtt{-}, \mathtt{+}$, so
+\[
+0 \;<\; j_1 + \sum_{i=1}^{m}(j_{2i+1} - j_{2i}) \;=\; A(S) \;=\; j_{2m+1} - \sum_{i=1}^{m}(j_{2i} - j_{2i-1}) \;\le\; j_{2m+1} \;\le\; n-1.
+\]
+\end{itemize}
+In all cases $0 \le A(S) \le n-1$, whence $1 + \lfloor A(S)/n \rfloor = 1$.
+\end{proof}
+
+A basic structural property of Table~\ref{tab:dfa} will be used repeatedly:
+\begin{itemize}
+\item[(P1)] \emph{Suffix incompatibility of $U$ and $N$:} If a suffix $w_{j+1}\cdots w_{n-1}$ is accepted from state $U$, it is \emph{never} accepted from state $N$ (if all remaining letters are $\mathtt{.}$, it ends in $N \notin \{D,U\}$; otherwise its first non-$\mathtt{.}$ letter must be $\mathtt{*}$ or $\mathtt{-}$, both of which map $N \to \perp$). Conversely, if a suffix is accepted from $N$, its first non-$\mathtt{.}$ letter must be $\mathtt{+}$, which maps $U \to \perp$.
+\item[(P2)] \emph{Dominance of $D$ over $U$:} Any suffix accepted from $U$ is also accepted from $D$ (since $D$ stays in $D$ on $\mathtt{.}$ and merges with $U$'s destination on $\mathtt{*}$ and $\mathtt{-}$).
+\end{itemize}
+
+\begin{lemma}[Unique predecessor in $\mathcal{L}_n$]\label{lem:unique}
+For every nonempty $S \in \mathcal{L}_n$, there exists a unique element $s^* \in S$ such that $S \setminus \{s^*\} \in \mathcal{L}_n$, and it satisfies
+\[
+\varepsilon(s^*, S)\, c(|S| - 1) \;=\; c(|S|).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $m := \min\{j \ge 0 : w_j \neq \mathtt{.}\}$ be the smallest active level of $S$.
+
+First, we show that no element $s \in S$ at any level $j > m$ satisfies $S \setminus \{s\} \in \mathcal{L}_n$. Because $m$ is active, the state $q_j$ entering level $j > m$ lies in $\{U, N\}$ (state $D$ is left permanently at level $m$). Removing $s$ at level $j$ alters $w_j$ as follows:
+\begin{itemize}
+\item $q_j = U$, $w_j = \mathtt{*}$: removing $-j$ changes $\mathtt{*} \to \mathtt{+}$ ($U \to \perp$); removing $+j$ changes $\mathtt{*} \to \mathtt{-}$, changing the post-$j$ state from $U$ to $N$, which fails by~(P1).
+\item $q_j = U$, $w_j = \mathtt{-}$: removing $-j$ changes $\mathtt{-} \to \mathtt{.}$, changing the post-$j$ state from $N$ to $U$, which fails by~(P1).
+\item $q_j = N$, $w_j = \mathtt{+}$: removing $+j$ changes $\mathtt{+} \to \mathtt{.}$, changing the post-$j$ state from $U$ to $N$, which fails by~(P1).
+\end{itemize}
+Thus every valid predecessor $s^* \in S$ must lie at level $m$. We examine the four possibilities for $w_m$:
+\begin{enumerate}
+\item $m = 0$ ($w_0 = \mathtt{0}$): removing $s^* = 0$ changes the initial state from $U$ to $D$, which stays in $\mathcal{L}_n$ by~(P2). From $j = 1$ to $n-1$, the run starts and ends in $U$, so the number of $\mathtt{-}$-levels equals the number of $\mathtt{+}$-levels, while each $\mathtt{*}$-level has one negative and one positive element. Hence $\#\{x \in S : x < 0\} = \#\{x \in S : x > 0\} = q$ for some $q \ge 0$, giving $|S| = 2q+1$, $\operatorname{rank}_S(0) = q$, $c(2q) = +1$, and $(-1)^q c(2q) = (-1)^q = c(2q+1)$.
+\item $m \ge 1$, $w_m = \mathtt{+}$: only $+m$ lies at level $m$. Removing $s^* = +m$ changes the post-$m$ state from $U$ to $D$, which stays in $\mathcal{L}_n$ by~(P2). Levels $> m$ form a $U \to U$ run and therefore contain $q$ negative and $q$ positive elements for some $q \ge 0$. Thus $|S| = 2q+1$, $+m$ is the smallest positive element of $S$ so $\operatorname{rank}_S(+m) = q$, and $(-1)^q c(2q) = (-1)^q = c(2q+1)$.
+\item $m \ge 1$, $w_m = \mathtt{*}$: removing $+m$ changes $\mathtt{*} \to \mathtt{-}$ (post-$m$ state $U \to N$, failing by~(P1)), whereas removing $s^* = -m$ changes $\mathtt{*} \to \mathtt{+}$ (post-$m$ state stays $U$, hence in $\mathcal{L}_n$). Levels $> m$ form a $U \to U$ run with $q$ negative elements (all $< -m$) and $q$ positive elements. Thus $|S| = 2q+2$, $\operatorname{rank}_S(-m) = q$, and $(-1)^q c(2q+1) = (-1)^q (-1)^q = +1 = c(2q+2)$.
+\item $m \ge 1$, $w_m = \mathtt{-}$: only $-m$ lies at level $m$. Removing $s^* = -m$ changes the post-$m$ state from $N$ to $D$. Since the original run is accepted from $N$, the next active level $m' > m$ has $w_{m'} = \mathtt{+}$; from $D$, this also transitions to $U$ at $m'$ and follows the identical accepting suffix. After $m'$, levels $> m'$ form a $U \to U$ run with $q$ negative and $q$ positive elements, so levels $> m$ contain $q$ negative elements (all $< -m$) and $q+1$ positive elements. Thus $|S| = 2q+2$, $\operatorname{rank}_S(-m) = q$, and $(-1)^q c(2q+1) = +1 = c(2q+2)$.
+\end{enumerate}
+In all four cases $s^*$ is unique and $\varepsilon(s^*, S)\,c(|S|-1) = c(|S|)$.
+\end{proof}
+
+\begin{lemma}[Adjacent-pair cancellation outside $\mathcal{L}_n$]\label{lem:cancel}
+Let $S \subseteq \Omega_n$ satisfy $S \notin \mathcal{L}_n$ and $A(S) \ge 0$. Then the set
+\[
+P(S) \;:=\; \{s \in S : S \setminus \{s\} \in \mathcal{L}_n\}
+\]
+is either empty or consists of exactly two elements $\{x, y\}$ that are adjacent in the linear order of $S$ (no element of $S$ lies strictly between $x$ and $y$). Consequently,
+\[
+\sum_{s \in P(S)} \varepsilon(s, S)\, c(|S| - 1) \;=\; 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose $P(S) \neq \emptyset$, and fix $s_1 \in P(S)$ so that $S' := S \setminus \{s_1\} \in \mathcal{L}_n$. We first show that the run of $w(S)$ must hit the dead state $\perp$ at some level $b \ge 1$ (rather than ending alive in state $N$). Indeed, suppose $w(S)$ never hits $\perp$ and ends in state $N$. Let $r \ge 1$ be the last active level of $S$; since the run ends in $N$ and Table~\ref{tab:dfa} only enters $N$ via $\mathtt{-}$ (with $\mathtt{.}$ looping in $N$), we must have $w_r = \mathtt{-}$, so $+r \notin S$ and $-r \in S$. Consider $S \setminus \{-r\}$: its levels $0,\dots,r-1$ match those of $S$ (ending in $D$ or $U$ before level $r$, since $\mathtt{-}$ is entered only from $D$ or $U$), and its levels $\ge r$ are all $\mathtt{.}$, so $S \setminus \{-r\} \in \mathcal{L}_n$. Applying Lemma~\ref{lem:sum} to $S \setminus \{-r\}$ at the smaller ground set $\Omega_r$ gives $A(S \setminus \{-r\}) \le r - 1 < r$, whence
+\[
+A(S) \;=\; A(S \setminus \{-r\}) - r \;<\; 0,
+\]
+contradicting $A(S) \ge 0$.
+
+Therefore the run of $w(S)$ hits $\perp$ for the first time at a unique level $b \ge 1$. Let $a < b$ be the largest active level of $S$ strictly less than $b$ (so $w_{a+1} = \cdots = w_{b-1} = \mathtt{.}$, and $a \ge 0$ exists because the initial state $D$ has no $\perp$-transition). Since $w(S)$ enters level $b$ in state $q_b \in \{U, N\}$ and transitions to $\perp$, inspecting Table~\ref{tab:dfa} leaves exactly two cases for $(q_b, w_b)$:
+
+\medskip
+\noindent\textbf{Case 1: $q_b = U$ and $w_b = \mathtt{+}$.}
+Because the run leaves level $a$ in state $U$, we have either $a = 0$ with $w_0 = \mathtt{0}$, or $a \ge 1$ with $w_a \in \{\mathtt{+}, \mathtt{*}\}$. Put $x := 0$ if $a = 0$ and $x := +a$ if $a \ge 1$, and put $y := +b$. Since $w_{a+1} = \cdots = w_{b-1} = \mathtt{.}$, there are no elements of $S$ strictly between $x$ and $y$, so $x < y$ are adjacent in $S$.
+
+We claim $P(S) = \{x, y\}$. First, no element $s \in S$ at level $h > b$ can lie in $P(S)$, because removing $s$ does not change $w_0 \cdots w_b$, which still hits $\perp$ at level $b$. Second, no element $s \in S$ at level $h < a$ can lie in $P(S)$: removing $s$ leaves $w_a \in \{\mathtt{+}, \mathtt{*}\}$ and $w_b = \mathtt{+}$ unchanged, and in Table~\ref{tab:dfa} every live transition on $\mathtt{+}$ or $\mathtt{*}$ lands in $U$, so the modified run either dies at or before level $a$ or leaves level $a$ in state $U$ and still hits $U \xrightarrow{\mathtt{+}} \perp$ at level $b$. Third, if $a \ge 1$ and $w_a = \mathtt{*}$, removing $-a$ changes $w_a$ from $\mathtt{*}$ to $\mathtt{+}$, which again lands in $U$ (or $\perp$) and fails at level $b$. Hence $P(S) \subseteq \{x, y\}$.
+
+Since $P(S)$ is nonempty, at least one of $x, y$ lies in $P(S)$. Note that:
+\begin{itemize}
+\item Removing $y = +b$ changes $w_b$ from $\mathtt{+}$ to $\mathtt{.}$, leaving level $b$ in state $U$.
+\item Removing $x$ changes $w_0 = \mathtt{0} \to \mathtt{.}$ (when $a = 0$, entering $b$ in $D$, so $w_b = \mathtt{+}$ leaves $b$ in $U$), or $w_a = \mathtt{+} \to \mathtt{.}$ (when $a \ge 1$, entering $b$ in the pre-$a$ state $q_a \in \{D, N\}$, both of which send $w_b = \mathtt{+}$ to $U$), or $w_a = \mathtt{*} \to \mathtt{-}$ (when $a \ge 1$, leaving $a$ in $N$ from $q_a \in \{D, U\}$, and then $w_b = \mathtt{+}$ sends $N \to U$).
+\end{itemize}
+In every subcase, removing $x$ and removing $y$ both survive through level $b$ and exit level $b$ in the \emph{exact same state} $U$, with identical suffix $w_{b+1}\cdots w_{n-1}$. Therefore $x \in P(S) \iff y \in P(S)$, and since $P(S) \neq \emptyset$ we obtain $P(S) = \{x, y\}$.
+
+\medskip
+\noindent\textbf{Case 2: $q_b = N$ and $w_b \in \{\mathtt{-}, \mathtt{*}\}$.}
+Because the run leaves level $a$ in state $N$, we must have $a \ge 1$ and $w_a = \mathtt{-}$. Put $x := -b$ and $y := -a$. Since $w_{a+1} = \cdots = w_{b-1} = \mathtt{.}$, no element of $S$ lies strictly between $-b$ and $-a$, so $x < y$ are adjacent in $S$.
+
+We claim $P(S) = \{x, y\}$. As in Case~1, removing any element at level $h > b$ leaves the prefix through $b$ unchanged (still hitting $\perp$ at $b$). Removing any element at level $h < a$ leaves $w_a = \mathtt{-}$ and $w_b \in \{\mathtt{-}, \mathtt{*}\}$ unchanged; in Table~\ref{tab:dfa} every live transition on $\mathtt{-}$ lands in $N$, so the modified run either dies at or before level $a$ or leaves $a$ in $N$ and hits $\perp$ at level $b$. Finally, if $w_b = \mathtt{*}$, removing $+b$ changes $w_b$ to $\mathtt{-}$, which still hits $N \xrightarrow{\mathtt{-}} \perp$. Hence $P(S) \subseteq \{x, y\}$.
+
+Comparing the effects of removing $x = -b$ vs.\ $y = -a$ (where $q_a \in \{D, U\}$ is the state entering level $a$):
+\begin{itemize}
+\item If $w_b = \mathtt{-}$: removing $x = -b$ changes $w_b$ to $\mathtt{.}$, leaving level $b$ in state $N$; removing $y = -a$ changes $w_a$ to $\mathtt{.}$, arriving at $b$ in $q_a \in \{D, U\}$, where $w_b = \mathtt{-}$ also leaves level $b$ in state $N$.
+\item If $w_b = \mathtt{*}$: removing $x = -b$ changes $w_b$ to $\mathtt{+}$, which maps $N \to U$; removing $y = -a$ changes $w_a$ to $\mathtt{.}$, arriving at $b$ in $q_a \in \{D, U\}$, where $w_b = \mathtt{*}$ also leaves level $b$ in state $U$.
+\end{itemize}
+In both subcases, removing $x$ and removing $y$ both survive through level $b$ and exit level $b$ in the \emph{exact same state} ($N$ or $U$), with identical suffix $w_{b+1}\cdots w_{n-1}$. Hence $x \in P(S) \iff y \in P(S)$, and since $P(S) \neq \emptyset$ we obtain $P(S) = \{x, y\}$.
+
+\medskip
+Finally, because $x < y$ are adjacent in $S$, we have $\operatorname{rank}_S(y) = \operatorname{rank}_S(x) + 1$, so $\varepsilon(y, S) = -\varepsilon(x, S)$, and
+\[
+\sum_{s \in P(S)} \varepsilon(s, S)\, c(|S|-1) \;=\; \bigl(\varepsilon(x, S) + \varepsilon(y, S)\bigr)\, c(|S|-1) \;=\; 0. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Tn}]
+We prove by induction on $|S|$ that for every $S \subseteq \Omega_n$,
+\[
+f(S) \;=\;
+\begin{cases}
+c(|S|), & S \in \mathcal{L}_n,\\
+0, & S \notin \mathcal{L}_n.
+\end{cases}
+\]
+For $|S| = 0$, $S = \emptyset \in \mathcal{L}_n$ and $f(\emptyset) = 1 = c(0)$. Let $|S| \ge 1$ and assume the claim holds for all subsets of size $|S| - 1$. If $A(S) < 0$, then $f(S) = 0$ by \eqref{eq:dp} and $S \notin \mathcal{L}_n$ by Lemma~\ref{lem:sum}. If $A(S) \ge 0$, then by \eqref{eq:dp} and the induction hypothesis,
+\[
+f(S) \;=\; \left(1 + \left\lfloor \frac{A(S)}{n} \right\rfloor\right) \sum_{s \in P(S)} \varepsilon(s, S)\, c(|S| - 1).
+\]
+If $S \in \mathcal{L}_n$, then $1 + \lfloor A(S)/n \rfloor = 1$ by Lemma~\ref{lem:sum} and the sum equals $c(|S|)$ by Lemma~\ref{lem:unique}, giving $f(S) = c(|S|)$. If $S \notin \mathcal{L}_n$, the sum vanishes by Lemma~\ref{lem:cancel}, giving $f(S) = 0$.
+
+In particular, the full set $\Omega_n$ has word $w(\Omega_n) = \mathtt{0}\,\mathtt{*}^{n-1}$, whose run starts in $U$ and stays in $U$, so $\Omega_n \in \mathcal{L}_n$. Since $|\Omega_n| = 2n - 1$, we have $2n-1 \equiv 1 \pmod 4$ for odd $n$ and $2n-1 \equiv 3 \pmod 4$ for even $n$, whence
+\[
+T_n \;=\; f(\Omega_n) \;=\; c(2n - 1) \;=\; (-1)^{n-1}. \qedhere
+\]
+\end{proof}
+
+\section{Computational Verification}
+
+A standalone verification script \texttt{verify\_bt10\_kiselev\_2611\_39941.py} independently confirms:
+\begin{enumerate}
+\item The Lucas congruence $\binom{E}{p} \equiv \lfloor E/p \rfloor \pmod p$ for all primes $p \le 31$ and all $p \le E \le \frac{1}{2}p(p+1)$.
+\item Exact values of $c(n)$ matching OEIS~A392714 for $1 \le n \le 7$, with $v_p(c(p)) = p - 1$ and $D(p) \equiv 1 \pmod p$ for $p \in \{2, 3, 5, 7\}$.
+\item Exhaustive verification over all $2^{2n-1}$ subsets of $\Omega_n$ for $1 \le n \le 8$ (up to $32{,}768$ subsets at $n = 8$) of $|\mathcal{L}_n| = F_{2n+1}$, Lemma~\ref{lem:sum}, Lemma~\ref{lem:unique}, Lemma~\ref{lem:cancel}, and $T_n = (-1)^{n-1}$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{Dzhuma2014}
+A. S. Dzhumadil'daev,
+\emph{Wronskians as $n$-Lie multiplications},
+J. Lie Theory \textbf{24} (2014), no.~1, 211--236.
+
+\bibitem{Postnikov2009}
+A. Postnikov,
+\emph{Permutohedra, associahedra, and beyond},
+Int. Math. Res. Not. IMRN (2009), no.~6, 1026--1106.
+
+\bibitem{ShahKiselev2026}
+K. C. Shah and A. V. Kiselev,
+\emph{New integer sequence OEIS A392714 counts Wronskians, II. Computing within the permutation group algebra},
+arXiv:2611.39941v2 [math.RA], December 2026.
+
+\end{thebibliography}
+
+\end{document}
