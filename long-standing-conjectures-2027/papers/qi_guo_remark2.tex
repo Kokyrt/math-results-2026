@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Disproof of the Qi--Guo Conjecture on Logarithmic Convexity of a Unit-Ball Volume Function and Sequence}
+\author{K. Itsuwa}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+In 2010 (arXiv:1001.1496v1; Integral Transforms and Special Functions 23(9):701--708, 2012, Remark~2), Qi and Guo conjectured that both the function $G(x) = [\pi^x/\Gamma(x+1)]^{1/[\ln(x^2+1)-\ln(x+1)]}$ and the sequence $a_n = G(n/2)$ are logarithmically convex on $(1,\infty)$. We disprove both parts completely by showing that $(\ln G)''(x) = -(1+\ln\pi)/(x(\ln x)^2) + O(x^{-1}(\ln x)^{-3}) < 0$ for all sufficiently large $x$, so both $G(x)$ and $(a_n)$ are eventually strictly logarithmically concave (with explicit counterexample $x=10$ and smallest integer sequence counterexample $n=14$, where $a_{15}^2 > a_{14}a_{16}$).
+\end{abstract}
+
+\section{Introduction}
+Let $\Omega_n = \pi^{n/2}/\Gamma(1+n/2)$ denote the volume of the $n$-dimensional Euclidean unit ball. In \cite{QG2010} (arXiv:1001.1496v1, Section~5, Remark~2; published in \cite{QG2012}), Qi and Guo defined
+\[
+a_n := \Omega_n^{1/[\ln(n^2/4+1)-\ln(n/2+1)]} \quad (n\in\mathbb{N}), \qquad
+G(x) := \left[\frac{\pi^x}{\Gamma(x+1)}\right]^{1/[\ln(x^2+1)-\ln(x+1)]} \quad (x>1),
+\]
+so that $a_n = G(n/2)$, and posed the following conjecture:
+\begin{quote}
+\emph{Remark 2. We conjecture that the sequence (4) and the function (5) are both logarithmically convex on $(1,\infty)$.}
+\end{quote}
+
+\section{Asymptotic Disproof}
+\begin{theorem}
+Let $L(x) := \ln G(x)$ for $x > 1$. As $x \to \infty$,
+\[
+L''(x) = -\frac{1 + \ln\pi}{x(\ln x)^2} + O\!\left(\frac{1}{x(\ln x)^3}\right).
+\]
+Consequently, there exists $X > 1$ such that $L''(x) < 0$ for all $x \ge X$: $G(x)$ is strictly logarithmically concave on $[X,\infty)$, and $a_{n+1}^2 > a_n a_{n+2}$ for all integers $n \ge 2X$. Thus Remark~2 of \cite{QG2010} is false for both $G(x)$ and $(a_n)$.
+\end{theorem}
+
+\begin{proof}
+Write $L(x) = N(x)/D(x)$ where $N(x) := x\ln\pi - \ln\Gamma(x+1)$ and $D(x) := \ln(x^2+1)-\ln(x+1) > 0$ for $x>1$. As $x\to\infty$:
+\begin{align*}
+D(x) &= \ln x + O(x^{-1}), & D'(x) &= \frac{2x}{x^2+1}-\frac{1}{x+1} = \frac{1}{x} + O(x^{-2}), & D''(x) &= -\frac{1}{x^2} + O(x^{-3}).
+\end{align*}
+By Stirling's formula and the standard digamma/trigamma bounds $\psi(t)=\ln t + O(t^{-1})$, $\psi'(t)=t^{-1}+O(t^{-2})$,
+\begin{align*}
+N(x) &= -x\ln x + (1+\ln\pi)x + O(\ln x), & N'(x) &= -\ln x + \ln\pi + O(x^{-1}), & N''(x) &= -\frac{1}{x} + O(x^{-2}).
+\end{align*}
+Differentiating $L=N/D$ twice yields $L'' = T/D^3$, where $T = N''D^2 - 2N'D'D - ND''D + 2N(D')^2$. Expanding each term as $x\to\infty$:
+\begin{align*}
+N''D^2 &= -\frac{(\ln x)^2}{x} + O\!\left(\frac{(\ln x)^2}{x^2}\right), \\
+-2N'D'D &= \frac{2(\ln x)^2}{x} - \frac{2(\ln\pi)\ln x}{x} + O\!\left(\frac{(\ln x)^2}{x^2}\right), \\
+-ND''D &= -\frac{(\ln x)^2}{x} + \frac{(1+\ln\pi)\ln x}{x} + O\!\left(\frac{(\ln x)^2}{x^2}\right), \\
+2N(D')^2 &= -\frac{2\ln x}{x} + O\!\left(\frac{1}{x}\right).
+\end{align*}
+The $(\ln x)^2/x$ terms cancel identically ($-1+2-1=0$), while the $\ln x / x$ coefficient sums to $-2\ln\pi + (1+\ln\pi) - 2 = -(1+\ln\pi)$. Dividing by $D(x)^3 = (\ln x)^3(1+O(x^{-1}(\ln x)^{-1}))$ yields
+\[
+L''(x) = -\frac{1+\ln\pi}{x(\ln x)^2} + O\!\left(\frac{1}{x(\ln x)^3}\right).
+\]
+Since $1+\ln\pi > 0$, there exists $X>1$ with $L''(x)<0$ for all $x\ge X$, refuting log-convexity of $G$. For any integer $n\ge 2X$, applying the Mean Value Theorem twice to $h(t):=L(t/2)$ on $[n,n+2]$ gives $\xi_n \in (n,n+2)$ and $c_2-c_1 > 0$ such that
+\[
+\ln a_{n+2} - 2\ln a_{n+1} + \ln a_n = \frac{c_2-c_1}{4} L''(\xi_n/2) < 0,
+\]
+so $a_{n+1}^2 > a_n a_{n+2}$ for all $n\ge 2X$. Numerically (verified to $80$ decimal digits), $L''(10) \approx -0.006314 < 0$, and the smallest integer counterexample for $(a_n)$ is $n=14$, where $\ln a_{16} - 2\ln a_{15} + \ln a_{14} \approx -0.0005496 < 0$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{QG2010}
+F.~Qi and B.-N.~Guo, \emph{Two monotonic functions involving gamma function and volume of unit ball},
+arXiv:1001.1496v1 (10 Jan 2010), \url{https://arxiv.org/html/1001.1496v1}.
+\bibitem{QG2012}
+B.-N.~Guo and F.~Qi, \emph{Monotonicity of functions connected with the gamma function and the volume of the unit ball},
+\emph{Integral Transforms Spec. Funct.} \textbf{23} (2012), no.~9, 701--708,
+DOI: 10.1080/10652469.2011.627511.
+
+\end{thebibliography}
+\end{document}

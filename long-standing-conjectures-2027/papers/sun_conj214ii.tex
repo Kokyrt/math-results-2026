@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of Zhi-Wei Sun's Conjecture 2.14(ii) on the Monotonicity of $\pi(n^2)^{1/n}$}
+\author{K. Itsuwa}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a complete unconditional proof of Conjecture~2.14(ii) of Zhi-Wei Sun (2014), which asserts that the sequence $\sqrt[n]{\pi(n^2)}$ ($n=3,4,\dots$) is strictly decreasing. Combining the explicit Brun--Titchmarsh inequality of Montgomery and Vaughan with Dusart's explicit lower bound on $\pi(x)$ and a uniform elementary bound $1-e^{-2}$, the inequality closes for all $n\ge 74$ in a single step, leaving a finite range $3\le n\le 73$ verified directly in exact integer arithmetic.
+\end{abstract}
+
+\section{Introduction}
+Let $\pi(x)$ denote the number of primes not exceeding $x$. In \cite{Sun2014} (Conjecture~2.14(ii), posed February 17, 2014), Zhi-Wei Sun conjectured:
+\begin{quote}
+\emph{(ii) (2014-02-17) The sequence $\sqrt[n]{\pi(n^2)}$ ($n=3,4,\dots$) is strictly decreasing.}
+\end{quote}
+We prove this conjecture unconditionally for all integers $n \ge 3$.
+
+\section{Main Theorem and Proof}
+\begin{theorem}
+For every integer $n \ge 3$, $\pi(n^2)^{1/n} > \pi((n+1)^2)^{1/(n+1)}$.
+\end{theorem}
+
+\begin{proof}
+Since $\pi(n^2) \ge \pi(9) = 4 > 1$ for all $n\ge 3$, raising both sides to the $n(n+1)$-th power shows that the desired inequality is equivalent to
+\begin{equation}\label{eq:equiv}
+\pi(n^2)^{n+1} > \pi((n+1)^2)^n \iff \pi((n+1)^2) - \pi(n^2) < \pi(n^2)\bigl(\pi(n^2)^{1/n} - 1\bigr).
+\end{equation}
+Because $e^t - 1 > t$ for all $t > 0$, setting $t = \frac{\log \pi(n^2)}{n} > 0$ gives
+\begin{equation}\label{eq:exp}
+\pi(n^2)\bigl(\pi(n^2)^{1/n} - 1\bigr) > \frac{\pi(n^2)\log \pi(n^2)}{n}.
+\end{equation}
+
+\textbf{Case 1: $n \ge 74$.}
+For the left-hand side of \eqref{eq:equiv}, the explicit Brun--Titchmarsh inequality of Montgomery and Vaughan \cite{MV1973} states that $\pi(x+y) - \pi(x) < \frac{2y}{\log y}$ for all real $x \ge 0$ and $y > 1$. Setting $x = n^2$ and $y = 2n+1$ yields
+\[
+\pi((n+1)^2) - \pi(n^2) < \frac{2(2n+1)}{\log(2n+1)}.
+\]
+For the right-hand side of \eqref{eq:exp}, since $n^2 \ge 74^2 = 5476 \ge 5393$, Theorem~6.9 of Dusart \cite{Dusart2010} gives
+\[
+\pi(n^2) > \frac{n^2}{\log(n^2) - 1} = \frac{n^2}{2\log n - 1}.
+\]
+Set $u := 2\log n - 1$. Since $n \ge 74 > e^4$, we have $u > 7$ and $\frac{n^2}{u} > 1$. As $z \mapsto z\log z$ is strictly increasing on $[1,\infty)$,
+\[
+\frac{\pi(n^2)\log \pi(n^2)}{n} > \frac{n}{u}\log\!\left(\frac{n^2}{u}\right) = n\cdot \frac{2\log n - \log u}{u} = n\left(1 - \frac{\log u - 1}{u}\right).
+\]
+Consider $g(u) = \frac{\log u - 1}{u}$ on $(0,\infty)$. Its derivative $g'(u) = \frac{2 - \log u}{u^2}$ vanishes uniquely at $u = e^2$, where $g$ attains its global maximum $g(e^2) = e^{-2}$. Hence, for \emph{every} $n \ge 74$,
+\[
+\frac{\pi(n^2)\log \pi(n^2)}{n} > (1 - e^{-2})\,n.
+\]
+On the other hand, the function $n \mapsto \frac{4 + 2/n}{\log(2n+1)}$ is strictly decreasing on $[74,\infty)$, so for all $n \ge 74$,
+\[
+\frac{\pi((n+1)^2) - \pi(n^2)}{n} < \frac{4 + 2/n}{\log(2n+1)} \le \frac{4 + 2/74}{\log 149} \approx 0.80477 < 0.86466 \approx 1 - e^{-2}.
+\]
+Multiplying by $n$ establishes \eqref{eq:equiv} for all $n \ge 74$.
+
+\textbf{Case 2: $3 \le n \le 73$.}
+The exact values $\pi(n^2)$ for $3 \le n \le 74$ (OEIS~\texttt{A014085} \cite{OEIS}) satisfy $\pi(n^2)^{n+1} > \pi((n+1)^2)^n$ in exact integer arithmetic for every $n \in \{3,4,\dots,73\}$ (for example, at $n=3$: $4^4 = 256 > 216 = 6^3$; at $n=4$: $6^5 = 7776 > 6561 = 9^4$; at $n=73$: $\pi(5329)=704$, $\pi(5476)=722$, and $704^{74} > 722^{73}$). This completes the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Sun2014}
+Z.-W.~Sun, \emph{Problems on combinatorial properties of primes},
+arXiv:1402.6641v12 (2014/2016), \url{https://arxiv.org/html/1402.6641v12};
+in \emph{Number Theory: Plowing and Starring through High Wave Forms}, World Scientific, 2015, pp.~169--187.
+\bibitem{MV1973}
+H.~L.~Montgomery and R.~C.~Vaughan, \emph{The large sieve}, Mathematika \textbf{20} (1973), 119--134.
+\bibitem{Dusart2010}
+P.~Dusart, \emph{Estimates of some functions over primes without R.H.}, arXiv:1002.0442v1 (2010).
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{Sequence A014085: Number of primes between $n^2$ and $(n+1)^2$}, \url{https://oeis.org/A014085}.
+
+\end{thebibliography}
+\end{document}

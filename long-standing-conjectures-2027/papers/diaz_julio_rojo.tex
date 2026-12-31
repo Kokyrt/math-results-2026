@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Disproof of the D\'{\i}az--Julio--Rojo Conjecture on Distance Laplacian Spectral Radius Bounds}
+\author{K. Itsuwa}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+In 2019, D\'{\i}az, Julio, and Rojo conjectured that for every non-transmission-regular connected graph $G$, their Frobenius-norm upper bound (9) on the distance Laplacian spectral radius $\partial_1^L(G)$ improves the upper bound (3) of Xue, Lin, Das, and Shu. We disprove this conjecture for an infinite family of non-transmission-regular graphs: for every star graph $S_n = K_{1,n-1}$ with $n \ge 5$, bound (9) equals $3n-4$ whereas bound (3) equals $2n-3+\sqrt{(n-1)(5n-8)/n}$, so bound (9) is strictly worse than bound (3) by a margin growing linearly with $n$.
+\end{abstract}
+
+\section{Introduction}
+Let $G=(V,E)$ be a simple connected graph on $n$ vertices with distance matrix $\mathcal{D}(G)=(d_{i,j})$, vertex transmissions $\operatorname{Tr}(v_i)=\sum_{j=1}^n d_{i,j}$, Wiener index $W(G)=\frac{1}{2}\sum_{i=1}^n \operatorname{Tr}(v_i)$, and distance Laplacian matrix $\mathcal{L}(G)=\operatorname{diag}(\operatorname{Tr}(v_1),\dots,\operatorname{Tr}(v_n))-\mathcal{D}(G)$ with eigenvalues $\partial_1^L(G)\ge \dots \ge \partial_{n-1}^L(G) > \partial_n^L(G)=0$.
+
+In \cite{DJR2019}, D\'{\i}az, Julio, and Rojo recalled the upper bound of Xue, Lin, Das, and Shu (eq.~(3) in \cite{DJR2019}):
+\begin{equation}\label{eq:b3}
+\partial_1^L(G) < c_1(G) := \max_{1\le i\le n} \operatorname{Tr}(v_i) + \sqrt{\|\mathcal{D}(G)\|_F^2 - \frac{\sum_{i=1}^n \operatorname{Tr}(v_i)^2}{n}},
+\end{equation}
+and established a new upper bound (Theorem~11, eq.~(9) in \cite{DJR2019}):
+\begin{equation}\label{eq:b9}
+\partial_1^L(G) \le c_2(G) := \frac{2W(G)}{n-1} + \sqrt{\frac{n-2}{n-1}\left(\|\mathcal{L}(G)\|_F^2 - \frac{(2W(G))^2}{n-1}\right)}.
+\end{equation}
+After proving $c_2(G)\le c_1(G)$ for all transmission-regular graphs (Proposition~12 of \cite{DJR2019}), they posed the following conjecture (Conjecture~1 of \cite{DJR2019}):
+\begin{quote}
+\emph{For non transmission regular graphs the upper bound for $\partial_1^L(G)$ in (9) improves the upper bound in (3).}
+\end{quote}
+
+\section{Infinite Family of Counterexamples}
+\begin{theorem}
+For every integer $n \ge 5$, the star graph $S_n = K_{1,n-1}$ is connected and non-transmission-regular, and satisfies
+\[
+c_2(S_n) = 3n - 4 > 2n - 3 + \sqrt{\frac{(n-1)(5n-8)}{n}} = c_1(S_n).
+\]
+In particular, Conjecture~1 of \cite{DJR2019} is false for every $n \ge 5$, with smallest counterexample $S_5 = K_{1,4}$ ($c_2(S_5)=11 > 7+\sqrt{68/5}\approx 10.6878 = c_1(S_5)$).
+\end{theorem}
+
+\begin{proof}
+Label the center of $S_n$ by $v_1$ and the $n-1$ leaves by $v_2,\dots,v_n$. For $n\ge 3$, $d(v_1,v_j)=1$ for $j\ge 2$ and $d(v_i,v_j)=2$ for $2\le i<j\le n$. Thus
+\[
+\operatorname{Tr}(v_1) = n-1, \qquad \operatorname{Tr}(v_j) = 1 + 2(n-2) = 2n-3 \quad (2\le j\le n).
+\]
+Since $n-1 < 2n-3$ for all $n\ge 3$, $S_n$ is not transmission-regular. Direct summation gives:
+\begin{align*}
+2W(S_n) &= (n-1) + (n-1)(2n-3) = 2(n-1)^2, \\
+\sum_{i=1}^n \operatorname{Tr}(v_i)^2 &= (n-1)^2 + (n-1)(2n-3)^2 = (n-1)(4n^2-11n+8), \\
+\|\mathcal{D}(S_n)\|_F^2 &= 2(n-1)\cdot 1^2 + (n-1)(n-2)\cdot 2^2 = (n-1)(4n-6), \\
+\|\mathcal{L}(S_n)\|_F^2 &= \sum_{i=1}^n \operatorname{Tr}(v_i)^2 + \|\mathcal{D}(S_n)\|_F^2 = (n-1)(4n^2-7n+2).
+\end{align*}
+
+\textbf{Evaluation of $c_1(S_n)$:} We have $\max_i \operatorname{Tr}(v_i) = 2n-3$ and
+\[
+\|\mathcal{D}(S_n)\|_F^2 - \frac{\sum_{i=1}^n \operatorname{Tr}(v_i)^2}{n}
+= \frac{n-1}{n}\bigl(n(4n-6) - (4n^2-11n+8)\bigr) = \frac{(n-1)(5n-8)}{n}.
+\]
+Hence $c_1(S_n) = 2n-3 + \sqrt{(n-1)(5n-8)/n}$.
+
+\textbf{Evaluation of $c_2(S_n)$:} We have $\frac{2W(S_n)}{n-1} = 2(n-1)$ and
+\[
+\|\mathcal{L}(S_n)\|_F^2 - \frac{(2W(S_n))^2}{n-1}
+= (n-1)(4n^2-7n+2) - 4(n-1)^3 = (n-1)(n-2).
+\]
+Therefore
+\[
+c_2(S_n) = 2(n-1) + \sqrt{\frac{n-2}{n-1}\cdot (n-1)(n-2)} = 2(n-1) + (n-2) = 3n - 4.
+\]
+
+\textbf{Comparison:} For $n \ge 3$, $c_2(S_n) > c_1(S_n)$ holds if and only if
+\[
+(3n-4) - (2n-3) > \sqrt{\frac{(n-1)(5n-8)}{n}} \iff (n-1)^2 > \frac{(n-1)(5n-8)}{n}.
+\]
+Subtracting the right-hand side from the left-hand side yields
+\[
+(n-1)^2 - \frac{(n-1)(5n-8)}{n} = \frac{n-1}{n}\bigl(n^2 - 6n + 8\bigr) = \frac{(n-1)(n-2)(n-4)}{n}.
+\]
+This expression is strictly positive if and only if $n \ge 5$ (and vanishes at $n=4$, where $c_1(S_4)=c_2(S_4)=8$). Moreover, $c_2(S_n)-c_1(S_n) = n - O(\sqrt{n}) \to \infty$ as $n\to\infty$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{DJR2019}
+R.~C.~D\'{\i}az, A.~I.~Julio, and O.~Rojo,
+\emph{New bounds on the distance Laplacian and distance signless Laplacian spectral radii},
+arXiv:1804.06335v2 (12 Jun 2019), \url{https://arxiv.org/html/1804.06335v2};
+published in \emph{Proyecciones (Antofagasta)} \textbf{38} (2019), no.~5, 1007--1024,
+\url{https://www.revistaproyecciones.cl/index.php/proyecciones/article/view/3600}.
+
+\end{thebibliography}
+\end{document}

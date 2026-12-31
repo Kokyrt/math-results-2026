@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Disproof of Feng Qi's 2020 Conjecture on Completely Monotonic Degrees Involving Trigamma and Tetragamma Functions}
+\author{K. Itsuwa}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+In 2020 (AIMS Mathematics 5(4):3391--3407, Remark~7.4), Feng Qi conjectured that for $\Psi(x)=[\psi'(x)]^2+\psi''(x)$ and $h_\lambda(x)=\Psi(x)-(x^2+\lambda x+12)/(12x^4(x+1)^2)$, the completely monotonic degrees $\deg_{\mathrm{cm}}^x[h_\lambda(x)]$ and $\deg_{\mathrm{cm}}^x[-h_\mu(x)]$ both equal $4$ if and only if $\lambda\le 0$ and $\mu\ge 4$. We completely disprove this conjecture for all real $(\lambda,\mu)$ via the exact Laurent expansion at $x\to 0^+$: $\deg_{\mathrm{cm}}^x[-h_\mu(x)]\le 3$ for $\mu\ge 4$, $\deg_{\mathrm{cm}}^x[h_\lambda(x)]\le 3$ for $\lambda<0$, and $\deg_{\mathrm{cm}}^x[h_0(x)]\le 2$.
+\end{abstract}
+
+\section{Introduction}
+For $x > 0$, let $\Psi(x) = [\psi'(x)]^2 + \psi''(x)$ and define
+\[
+h_\lambda(x) := \Psi(x) - R_\lambda(x), \qquad R_\lambda(x) := \frac{x^2 + \lambda x + 12}{12 x^4 (x+1)^2}.
+\]
+Recall that the completely monotonic degree $\deg_{\mathrm{cm}}^x[f(x)]$ of a completely monotonic (CM) function $f$ on $(0,\infty)$ is the supremum of all $r \ge 0$ such that $x^r[f(x)-f(\infty)]$ is CM on $(0,\infty)$. In \cite{Qi2020} (Remark~7.4, Second open problem), Feng Qi conjectured:
+\begin{quote}
+\emph{We conjecture that the completely monotonic degrees with respect to $x \in (0,\infty)$ of the functions $h_\lambda(x)$ and $-h_\mu(x)$ defined by (2.5) are $4$ if and only if $\lambda \le 0$ and $\mu \ge 4$. In other words, $\deg_{\mathrm{cm}}^x[h_\lambda(x)] = \deg_{\mathrm{cm}}^x[-h_\mu(x)] = 4$ if and only if $\lambda \le 0$ and $\mu \ge 4$.}
+\end{quote}
+
+\section{Disproof via Laurent Expansion at $0^+$}
+\begin{lemma}\label{lem:cm0}
+If $g$ is completely monotonic on $(0,\infty)$ and $\lim_{x\to 0^+} g(x) = 0$, then $g \equiv 0$ on $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+Since $g$ is CM, $g(x)\ge 0$ and $g'(x)\le 0$ for all $x>0$, so $0 \le g(x) \le \lim_{t\to 0^+} g(t) = 0$.
+\end{proof}
+
+\begin{theorem}
+For every $\lambda, \mu \in \mathbb{R}$, neither $\deg_{\mathrm{cm}}^x[h_\lambda(x)] = 4$ nor $\deg_{\mathrm{cm}}^x[-h_\mu(x)] = 4$ holds. Specifically:
+\begin{enumerate}
+\item For all $\mu \ge 4$, $\deg_{\mathrm{cm}}^x[-h_\mu(x)] \le 3 < 4$.
+\item For all $\lambda < 0$, $\deg_{\mathrm{cm}}^x[h_\lambda(x)] \le 3 < 4$.
+\item For $\lambda = 0$, $\deg_{\mathrm{cm}}^x[h_0(x)] \le 2 < 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+As $x\to\infty$, $\psi'(x) = x^{-1} + O(x^{-2})$ and $\psi''(x) = -x^{-2} + O(x^{-3})$, so $\Psi(x) = O(x^{-3})$ and $R_\lambda(x) = O(x^{-4})$; hence $h_\lambda(\infty) = (-h_\mu)(\infty) = 0$.
+
+As $x\to 0^+$, differentiating $\psi(x+1) = \psi(x) + x^{-1}$ gives $\psi'(x) = x^{-2} + \psi'(x+1)$ and $\psi''(x) = -2x^{-3} + \psi''(x+1)$. Since $\psi'(1)=\pi^2/6$, we obtain
+\[
+\Psi(x) = \frac{1}{x^4} - \frac{2}{x^3} + \frac{\pi^2}{3x^2} + O(x^{-1}).
+\]
+Expanding $(1+x)^{-2} = 1 - 2x + 3x^2 + O(x^3)$ for $|x|<1$ gives
+\[
+R_\lambda(x) = \frac{1}{x^4} + \frac{\lambda - 24}{12x^3} + \left(\frac{37}{12} - \frac{\lambda}{6}\right)\frac{1}{x^2} + O(x^{-1}).
+\]
+Subtracting $R_\lambda(x)$ from $\Psi(x)$ cancels the $x^{-4}$ pole:
+\[
+h_\lambda(x) = -\frac{\lambda}{12x^3} + \frac{4\pi^2 - 37 + 2\lambda}{12x^2} + O(x^{-1}) \qquad (x\to 0^+).
+\]
+
+\emph{Case 1 ($\mu \ge 4$):} $-h_\mu(x) = \frac{\mu}{12x^3} + O(x^{-2}) \not\equiv 0$. For any $\alpha > 3$, $\lim_{x\to 0^+} x^\alpha[-h_\mu(x)] = 0$, so by Lemma~\ref{lem:cm0}, $x^\alpha[-h_\mu(x)]$ is not CM. Hence $\deg_{\mathrm{cm}}^x[-h_\mu(x)] \le 3$.
+
+\emph{Case 2 ($\lambda < 0$):} $h_\lambda(x) = -\frac{\lambda}{12x^3} + O(x^{-2}) \not\equiv 0$. For any $\alpha > 3$, $\lim_{x\to 0^+} x^\alpha h_\lambda(x) = 0$, so $\deg_{\mathrm{cm}}^x[h_\lambda(x)] \le 3$.
+
+\emph{Case 3 ($\lambda = 0$):} $h_0(x) = \frac{4\pi^2 - 37}{12x^2} + O(x^{-1})$. Since $4\pi^2 - 37 > 4(3.14)^2 - 37 = 2.4384 > 0$, $h_0 \not\equiv 0$, and for any $\alpha > 2$, $\lim_{x\to 0^+} x^\alpha h_0(x) = 0$, giving $\deg_{\mathrm{cm}}^x[h_0(x)] \le 2$.
+
+Finally, for $\lambda > 0$ or $\mu < 4$, $h_\lambda$ (resp.\ $-h_\mu$) is not CM on $(0,\infty)$ (eq.~(2.6) of \cite{Qi2020}). Thus Remark~7.4 is false for all $(\lambda,\mu)\in\mathbb{R}^2$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Qi2020}
+F.~Qi, \emph{Completely monotonic degree of a function involving trigamma and tetragamma functions},
+\emph{AIMS Mathematics} \textbf{5} (2020), no.~4, 3391--3407, DOI: 10.3934/math.2020219,
+\url{https://www.aimspress.com/article/doi/10.3934/math.2020219?viewType=HTML}.
+
+\end{thebibliography}
+\end{document}

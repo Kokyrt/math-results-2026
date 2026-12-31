@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of Gerald McGarvey's 2007 Conjecture on OEIS A110320}
+\author{K. Itsuwa}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the 2007 conjecture of Gerald McGarvey on OEIS sequence A110320 (total number of blocks over all RNA secondary structures of size $n$), which asserts that $\mathrm{A110320}(n) = (\mathrm{A051292}(n+2) - \mathrm{A051286}(n+1))/2$ for all $n\ge 1$, relating RNA block counts to the Whitney numbers of crowns and fences. The proof follows directly from differentiating the bivariate generating function of A110319 at $t=1$ and identifying the shared algebraic radical.
+\end{abstract}
+
+\section{Introduction}
+OEIS sequence \texttt{A110320} \cite{A110320} records $a_n = \sum_{k=1}^n k\,\mathrm{A110319}(n,k)$ ($n\ge 1$), the total number of blocks in all RNA secondary structures of size $n$. On January 14, 2007, Gerald McGarvey conjectured on \texttt{A110320}:
+\begin{quote}
+\emph{Conjecture: $a(n) = (\mathrm{A051292}(n+2)-\mathrm{A051286}(n+1))/2$.}
+\end{quote}
+Here $b_n = \mathrm{A051286}(n) = \sum_{k=0}^{\lfloor n/2\rfloor}\binom{n-k}{k}^2$ and $c_n = \mathrm{A051292}(n)$ are the level-$n$ Whitney numbers of the lattices of order ideals of the fence and crown of order $2n$, respectively \cite{A051286,A051292,Tenn2026}. In August 2026, Tenn \cite{Tenn2026} (Remark~4.1.13) noted the relevance of crown Whitney numbers to this still-open conjecture.
+
+\section{Generating-Function Proof}
+\begin{theorem}
+For every integer $n \ge 1$, $\mathrm{A110320}(n) = \frac{1}{2}\bigl(\mathrm{A051292}(n+2) - \mathrm{A051286}(n+1)\bigr)$.
+\end{theorem}
+
+\begin{proof}
+Set $Q(z) := 1 - 2z - z^2 - 2z^3 + z^4$ and $R(z) := \sqrt{Q(z)} \in \mathbb{Q}[[z]]$ with $R(0)=1$. From \cite{A051286,A051292} (and Propositions~4.1.9 and 4.1.12 of \cite{Tenn2026}), the ordinary generating functions of $b_n$ and $c_n$ are
+\[
+B(z) = \sum_{n=0}^\infty b_n z^n = \frac{1}{R(z)}, \qquad C(z) = \sum_{n=0}^\infty c_n z^n = \frac{1 - z^2 + R(z)}{R(z)} = 1 + (1-z^2)B(z).
+\]
+Extracting $[z^m]$ for any $m \ge 1$ (with $b_{-1}=0$) gives $c_m = b_m - b_{m-2}$.
+
+From \cite{A110320}, the bivariate generating function of \texttt{A110319} is
+\[
+F(t,z) = \frac{1 - tz - tz^2 - \sqrt{D(t,z)}}{2tz^2}, \qquad D(t,z) = 1 - 2tz - 2tz^2 + t^2 z^2 - 2t^2 z^3 + t^2 z^4.
+\]
+Writing $F(t,z) = \frac{1-\sqrt{D(t,z)}}{2tz^2} - \frac{1+z}{2z}$ and differentiating with respect to $t$ gives
+\[
+\frac{\partial F}{\partial t}(t,z) = \frac{2D(t,z) - t D_t(t,z) - 2\sqrt{D(t,z)}}{4t^2 z^2 \sqrt{D(t,z)}}.
+\]
+Since $D(1,z) = Q(z)$ and $D_t(1,z) = -2z - 4z^3 + 2z^4$, we obtain
+\[
+2D(1,z) - D_t(1,z) = (2 - 4z - 2z^2 - 4z^3 + 2z^4) - (-2z - 4z^3 + 2z^4) = 2(1 - z - z^2).
+\]
+Therefore $A(z) = \sum_{n=1}^\infty a_n z^n = \left.\frac{\partial F}{\partial t}\right|_{t=1}$ satisfies
+\[
+A(z) = \frac{(1 - z - z^2)B(z) - 1}{2z^2}.
+\]
+Because $b_0=1, b_1=1, b_2=2$, the coefficients of $z^0, z^1, z^2$ in $(1-z-z^2)B(z)-1$ vanish identically. For every $n\ge 1$, since $n+2 \ge 3$,
+\[
+\frac{c_{n+2} - b_{n+1}}{2} = \frac{b_{n+2} - b_{n+1} - b_n}{2} = [z^{n+2}]\left(\frac{(1-z-z^2)B(z)-1}{2}\right) = [z^n]A(z) = a_n.
+\]
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{A110320}
+OEIS Foundation Inc., \emph{Sequence A110320}, \url{https://oeis.org/A110320}.
+\bibitem{A051286}
+OEIS Foundation Inc., \emph{Sequence A051286}, \url{https://oeis.org/A051286}.
+\bibitem{A051292}
+OEIS Foundation Inc., \emph{Sequence A051292}, \url{https://oeis.org/A051292}.
+\bibitem{Tenn2026}
+M.~Tenn, \emph{Lattice walks, pattern statistics, and Riordan arrays},
+arXiv:2607.29612v1 (24 Aug 2026), \url{https://arxiv.org/html/2607.29612v1}.
+
+\end{thebibliography}
+\end{document}

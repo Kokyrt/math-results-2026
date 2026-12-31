@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Coordination Sequence of the Kisrhombille Tiling $\operatorname{Dual}(4.6.12)$ from a Hexavalent Vertex (OEIS A298038)}
+\author{K. Itsuwa}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the 2018 conjecture of N.~J.~A.~Sloane and the 2020 generating-function and recurrence conjectures of Colin Barker for OEIS sequence A298038, the coordination sequence of the kisrhombille tiling $\operatorname{Dual}(4.6.12)$ rooted at a hexavalent vertex. Embedding the tiling in the zero-sum plane $a+b+c=0$ in $\mathbb{R}^3$, we construct an explicit distance function $\delta$, verify the Lipschitz and descent conditions across all three vertex classes, and obtain $a(2k)=24k$ and $a(2k+1)=12k+6$ for all $k\ge 0$ ($n>0$).
+\end{abstract}
+
+\section{Introduction}
+The kisrhombille tiling $G = \operatorname{Dual}(4.6.12)$ is the barycentric subdivision of the regular hexagonal tiling. OEIS sequence \texttt{A298038} \cite{A298038} counts the number $a(n)$ of vertices at graph distance $n$ from a fixed hexavalent vertex $O$. Two conjectures have remained open on \texttt{A298038}:
+\begin{itemize}
+\item \textbf{Sloane (Jan 22, 2018):} For $n>0$, $a(n)=12n$ if $n$ is even, otherwise $6n$.
+\item \textbf{Barker (Apr 3, 2020):} $G(x) = \frac{1+6x+22x^2+6x^3+x^4}{(1-x)^2(1+x)^2}$ and $a(n)=2a(n-2)-a(n-4)$ for $n>4$.
+\end{itemize}
+
+\section{Coordinate Model and Exact Distance Proof}
+\begin{theorem}
+For the coordination sequence $a(n)$ of $\operatorname{Dual}(4.6.12)$ rooted at a hexavalent vertex $O$, we have $a(0)=1$, $a(2k)=24k$ ($k\ge 1$), and $a(2k+1)=12k+6$ ($k\ge 0$). Equivalently,
+\[
+\sum_{n=0}^\infty a(n)x^n = \frac{1 + 6x + 22x^2 + 6x^3 + x^4}{(1-x)^2(1+x)^2}, \qquad a(n) = 2a(n-2)-a(n-4) \quad (n>4).
+\]
+\end{theorem}
+
+\begin{proof}
+Embed $V(G)=C\sqcup V\sqcup M$ in $H=\{(a,b,c)\in\mathbb{R}^3 : a+b+c=0\}$ with $O=(0,0,0)$:
+\begin{itemize}
+\item $C = \{(a,b,c)\in\mathbb{Z}^3\cap H : a\equiv b\equiv c\equiv 2\pmod 3\}$ (degree-$12$ hexagon centers), forming a triangular lattice with unit steps given by permutations of $(3,-3,0)$; the three $C$-neighbors of $O$ form $T_0=\{(2,-1,-1),(-1,2,-1),(-1,-1,2)\}$.
+\item $V = \{(a,b,c)\in\mathbb{Z}^3\cap H : a\equiv b\equiv c\in\{0,1\}\pmod 3\}$ (degree-$6$ vertices), each the center of a unique $C$-triangle.
+\item $M = \{\frac{c_1+c_2}{2} : c_1 c_2 \text{ is a } C\text{-edge}\}$ (degree-$4$ edge midpoints).
+\end{itemize}
+Edges of $G$ join each $v\in V$ to the $3$ vertices and $3$ edge midpoints of its $C$-triangle, and each $m=\frac{c_1+c_2}{2}\in M$ to $c_1, c_2$.
+
+For $c=(a,b,c_3)\in C$, define $r(c) := \max\bigl(\frac{\max(a,b,c_3)-2}{3}, \frac{-\min(a,b,c_3)-1}{3}\bigr)\in\mathbb{Z}_{\ge 0}$ and shells $R_k := \{c\in C : r(c)=k\}$. Every $C$-edge changes $r$ by at most $1$. For $k=0$, $R_0=T_0$ ($|R_0|=3$). For $k\ge 1$, $R_k$ is a simple hexagonal cycle with $6$ corners, $3$ short sides of $k-1$ interior vertices, and $3$ long sides of $k$ interior vertices, so $|R_k| = 6k+3$ for all $k\ge 0$. Each corner of $R_k$ ($k\ge 1$) has $1$ neighbor in $R_{k-1}$ and each of the $6k-3$ side vertices has $2$ neighbors in $R_{k-1}$, giving $E(R_{k-1},R_k) = 6 + 2(6k-3) = 12k$ inter-shell $C$-edges. The annulus between $R_{k-1}$ and $R_k$ contains $|R_{k-1}|$ outward-pointing and $|R_k|$ inward-pointing $C$-triangles, totaling $(6k-3)+(6k+3)=12k$ triangles.
+
+Define $\delta: V(G)\to\mathbb{Z}_{\ge 0}$ by $\delta(O)=0$; $\delta(c)=2k+1$ for $c\in R_k$; $\delta(m)=2k+1$ for intra-shell midpoints on $R_k$ and $\delta(m)=2k$ for inter-shell midpoints between $R_{k-1}$ and $R_k$ ($k\ge 1$); and $\delta(v)=2k$ for $v\in V\setminus\{O\}$ whose $C$-triangle lies in the annulus between $R_{k-1}$ and $R_k$.
+
+\textbf{Lipschitz condition ($|\delta(p)-\delta(q)|\le 1$):} Every $C$--$V$ edge connects $O$ to $R_0$ or $\delta=2k$ to $R_{k-1}\cup R_k$ ($\delta\in\{2k-1,2k+1\}$). Every $C$--$M$ edge connects $R_k$ to an intra-shell midpoint (difference $0$) or inter-shell midpoint (difference $1$). Every $V$--$M$ edge connects $O$ to $R_0$-midpoints (difference $1$) or an annulus center ($\delta=2k$) to edges of its triangle ($\delta\in\{2k-1,2k,2k+1\}$). Hence $d_G(O,p)\ge \delta(p)$.
+
+\textbf{Descent condition (every $p\neq O$ has a neighbor with $\delta=\delta(p)-1$):} Vertices with $\delta=1$ are adjacent to $O$. Every $v\in V\setminus\{O\}$ and every inter-shell $m\in M$ with $\delta=2k$ ($k\ge 1$) has a $C$-neighbor in $R_{k-1}$ ($\delta=2k-1$). Every $c\in R_k$ ($k\ge 1$) has a $C$-neighbor in $R_{k-1}$ and hence lies on an annulus $C$-triangle whose center $v$ has $\delta(v)=2k$. Every intra-shell $m\in M$ on $R_k$ ($k\ge 1$) is the base of an inward-pointing annulus $C$-triangle with apex in $R_{k-1}$, whose center $v$ is adjacent to $m$ and has $\delta(v)=2k$. By induction, $d_G(O,p)\le \delta(p)$, so $d_G(O,p)=\delta(p)$ for all $p\in V(G)$.
+
+Counting each level gives $a(0)=1$, $a(2k) = 12k + 12k = 24k = 12(2k)$ for $k\ge 1$, and $a(2k+1) = |R_k| + |R_k| = 2(6k+3) = 12k+6 = 6(2k+1)$ for $k\ge 0$. Summing gives
+\[
+\sum_{n=0}^\infty a(n)x^n = 1 + \frac{24x^2}{(1-x^2)^2} + \frac{6x(1+x^2)}{(1-x^2)^2} = \frac{1+6x+22x^2+6x^3+x^4}{(1-x)^2(1+x)^2},
+\]
+and the denominator $(1-x^2)^2 = 1-2x^2+x^4$ immediately yields $a(n)=2a(n-2)-a(n-4)$ for all $n>4$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{A298038}
+N.~J.~A.~Sloane et al., \emph{OEIS Sequence A298038: Coordination sequence of Dual(4.6.12) tiling with respect to a hexavalent node},
+\url{https://oeis.org/A298038} (2018/2020).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Disproof of Conjecture 2.1 and Proposition 3.8 on Linear $\ell$-Intersection Pairs of Codes}
+\author{K. Itsuwa}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+In 2018/2019, Guenda, Gulliver, Jitman, and Thipworawimon conjectured (Conjecture~2.1) that a linear $\ell$-intersection pair of $[n,k_1,d_1]_q$ and $[n,k_2,d_2]_q$ codes exists for every admissible $\ell$ whenever both code parameter sets exist, and claimed in Proposition~3.8 that this holds for all MDS codes with $q\ge 3$ and $n\le q+1$. We refute both statements for every prime power $q\ge 2$ and every integer $m\ge 2$ using the infinite family $([n,1,n]_q,[n,m,q^{m-1}]_q)$ at $n=(q^m-1)/(q-1)$ and $\ell=1$, including the smallest non-binary MDS counterexample $([4,1,4]_3,[4,2,3]_3)$. We also identify the exact coprimality gap in the proof of Proposition~3.8.
+\end{abstract}
+
+\section{Introduction}
+In \cite{GGJT2019} (arXiv:1810.05103v2), Guenda, Gulliver, Jitman, and Thipworawimon introduced linear $\ell$-intersection pairs of codes $(C_1,C_2)$ over $\mathbb{F}_q$ (satisfying $\dim(C_1\cap C_2)=\ell$) and posed Conjecture~2.1:
+\begin{quote}
+\emph{There exists a linear $\ell$-intersection pair of $[n, k_1, d_1]_q$ and $[n, k_2, d_2]_q$ codes for all $\ell$ satisfying $k_1 + k_2 - n \le \ell \le \min\{k_1, k_2\}$ provided that there exist $[n, k_1, d_1]_q$ and $[n, k_2, d_2]_q$ codes.}
+\end{quote}
+Furthermore, Proposition~3.8 of \cite{GGJT2019} claims that for every prime power $q\ge 3$, $k_1 \le n \le q+1$, $k_2 \le n$, and $0\le \ell\le \min\{k_1,k_2\}$, there exists a linear $\ell$-intersection pair of MDS codes $[n,k_1,n-k_1+1]_q$ and $[n,k_2,n-k_2+1]_q$. While \cite{LSL2023} noted that Conjecture~2.1 fails in the binary case, we show that both Conjecture~2.1 and Proposition~3.8 fail over \emph{every} finite field $\mathbb{F}_q$ ($q\ge 2$).
+
+\section{Infinite Non-Binary and MDS Counterexample Family}
+\begin{theorem}
+Let $q \ge 2$ be any prime power, let $m \ge 2$ be an integer, and set $n = \frac{q^m-1}{q-1}$. Then both $[n,1,n]_q$ and $[n,m,q^{m-1}]_q$ linear codes exist over $\mathbb{F}_q$, and $\ell=1$ satisfies $\max\{0, 1+m-n\} \le 1 \le \min\{1,m\}$, yet every pair $(C_1,C_2)$ of linear codes with these parameters satisfies $\dim(C_1\cap C_2)=0 \neq 1$.
+\end{theorem}
+
+\begin{proof}
+The repetition code $C_1 = \operatorname{span}_{\mathbb{F}_q}\{(1,\dots,1)\}$ has parameters $[n,1,n]_q$, and the $q$-ary Simplex code $S_m(q)$ has parameters $[n,m,q^{m-1}]_q$. Since $n = \sum_{j=0}^{m-1} q^j \ge 1 + 2(m-1) = 2m-1$, we have $1+m-n \le 2-m \le 0 < 1 = \min\{1,m\}$, so $\ell=1$ is admissible.
+
+Suppose for contradiction that $\dim(C_1\cap C_2)=1$. Since $\dim C_1 = 1$, we have $C_1 \subseteq C_2$, so $C_2$ contains a codeword $v$ of Hamming weight $n$. Because $v_i \neq 0$ for every coordinate $i\in\{1,\dots,n\}$, each coordinate projection $\pi_i : C_2 \to \mathbb{F}_q$ is surjective, so $|\{c\in C_2 : c_i \neq 0\}| = (q-1)q^{m-1}$. Double counting the nonzero entries of all codewords in $C_2$ yields
+\[
+\sum_{c\in C_2 \setminus \{\mathbf{0}\}} \operatorname{wt}(c) = \sum_{i=1}^n (q-1)q^{m-1} = n(q-1)q^{m-1} = (q^m - 1)q^{m-1}.
+\]
+Because $|C_2 \setminus \{\mathbf{0}\}| = q^m - 1$ and $\operatorname{wt}(c) \ge d(C_2) = q^{m-1}$ for every $c \in C_2 \setminus \{\mathbf{0}\}$, equality must hold for \emph{every} nonzero codeword of $C_2$. In particular, $\operatorname{wt}(v) = q^{m-1}$. However,
+\[
+n - q^{m-1} = \frac{q^m-1}{q-1} - q^{m-1} = \frac{q^{m-1}-1}{q-1} \ge 1 > 0
+\]
+for all $q\ge 2, m\ge 2$, contradicting $\operatorname{wt}(v)=n$.
+\end{proof}
+
+\begin{corollary}
+Taking $m=2$ gives $n=q+1$, $[q+1,1,q+1]_q$ and $[q+1,2,q]_q$ MDS codes with $\ell=1$, refuting Proposition~3.8 of \cite{GGJT2019} for every prime power $q\ge 3$. The smallest non-binary MDS counterexample is $([4,1,4]_3, [4,2,3]_3)$ with $\ell=1$.
+\end{corollary}
+
+\begin{remark}
+In the proof of Proposition~3.8 in \cite{GGJT2019}, extended GRS codes of length $n \le q+1$ are built via Corollary~3.7 by choosing monic irreducible polynomials $f, L, h \in \mathbb{F}_q[x]$ of degrees $k_1-\ell, \ell, k_2-\ell$ coprime to $\prod_{i=1}^{n-1}(x-a_i)$. When $n = q+1$, the finite evaluation points $\{a_1,\dots,a_q\}$ exhaust all of $\mathbb{F}_q$, so \emph{no} linear polynomial $x-c \in \mathbb{F}_q[x]$ is coprime to $\prod_{a\in\mathbb{F}_q}(x-a)$. Thus the construction fails whenever $n=q+1$ and any of $\ell, k_1-\ell, k_2-\ell$ equals $1$.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{GGJT2019}
+K.~Guenda, T.~A.~Gulliver, S.~Jitman, and S.~Thipworawimon,
+\emph{Linear $\ell$-intersection pairs of codes and their applications},
+arXiv:1810.05103v2 (7 Jul 2019), \url{https://arxiv.org/html/1810.05103v2}.
+\bibitem{LSL2023}
+S.~Li, M.~Shi, and S.~Ling, \emph{On $\ell$-intersection pairs of linear codes},
+arXiv:2312.09482 (15 Dec 2023), \url{https://arxiv.org/pdf/2312.09482}.
+
+\end{thebibliography}
+\end{document}

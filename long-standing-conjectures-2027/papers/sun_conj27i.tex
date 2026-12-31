@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of Zhi-Wei Sun's Conjecture 2.7(i) on $\pi(kn)^{1/k}$}
+\author{K. Itsuwa}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a short, unconditional proof of Conjecture~2.7(i) of Zhi-Wei Sun (2014), showing that $\pi(kn)^{1/k} > \pi((k+1)n)^{1/(k+1)}$ holds not only for $1\le k\le n$ but for all integers $n\ge 5$ and $k\ge 1$. For $kn\ge 59$, the proof combines Rosser and Schoenfeld's explicit bound $\pi(x) > x/\log x$ with an elementary modulo-$6$ sieve upper bound $\pi(m+n)-\pi(m)\le (n+4)/3$; the remaining finite set $kn\le 58$ is verified directly.
+\end{abstract}
+
+\section{Introduction}
+In \cite{Sun2014} (Conjecture~2.7(i), posed February 17, 2014), Zhi-Wei Sun conjectured:
+\begin{quote}
+\emph{(i) (2014-02-17) For any integer $n > 4$ and $k = 1,\dots,n$, we have $\pi(kn)^{1/k} > \pi((k+1)n)^{1/(k+1)}$.}
+\end{quote}
+We prove this inequality for all integers $n \ge 5$ and \emph{all} $k \ge 1$.
+
+\section{Elementary Proof}
+\begin{lemma}\label{lem:mod6}
+For every real $m \ge 3$ and every integer $n \ge 1$, $\pi(m+n) - \pi(m) \le \frac{n+4}{3}$.
+\end{lemma}
+\begin{proof}
+Every prime $> 3$ is congruent to $1$ or $5 \pmod 6$. Write $n = 6q + r$ with $q\ge 0$ and $0\le r\le 5$. Among the first $6q$ integers in $(m,m+n]$, exactly $2q$ are $\equiv 1,5\pmod 6$; among the remaining $r$ consecutive integers, at most $\min(r,2)$ are $\equiv 1,5\pmod 6$. Checking $r\in\{0,1,2,3,4,5\}$ directly confirms $\min(r,2)\le \frac{r+4}{3}$, so $\pi(m+n)-\pi(m)\le 2q + \frac{r+4}{3} = \frac{n+4}{3}$.
+\end{proof}
+
+\begin{theorem}
+For all integers $n \ge 5$ and $k \ge 1$, $\pi(kn)^{1/k} > \pi((k+1)n)^{1/(k+1)}$.
+\end{theorem}
+
+\begin{proof}
+Since $\pi(kn) \ge \pi(5) = 3 > 1$, the inequality is equivalent to
+\begin{equation}\label{eq:s27}
+\pi((k+1)n) - \pi(kn) < \pi(kn)\bigl(\pi(kn)^{1/k} - 1\bigr).
+\end{equation}
+
+\textbf{Case 1: $x := kn \ge 59$.}
+By Rosser and Schoenfeld \cite{RS1962}, $\pi(x) > \frac{x}{\log x}$ for all $x \ge 17$ (and in particular $x\ge 59$). Because $e^4 < 54.61 < 59 < 145.5 < e^5$, we have $\log x > 4 > e$ and $\frac{x}{\log x} \ge \frac{59}{\log 59} > \frac{59}{5} > 1$. Using $e^t - 1 > t$ for $t = \frac{\log\pi(x)}{k} > 0$ and monotonicity of $u\mapsto u\log u$ on $[1,\infty)$,
+\[
+\pi(kn)\bigl(\pi(kn)^{1/k} - 1\bigr) > \frac{\pi(x)\log\pi(x)}{k} > \frac{x}{k}\left(1 - \frac{\log\log x}{\log x}\right) = n\left(1 - \frac{\log\log x}{\log x}\right).
+\]
+Since $h(t)=\frac{\log t}{t}$ is strictly decreasing on $[e,\infty)$ and $\log x > 4 > e$,
+\[
+\frac{\log\log x}{\log x} < \frac{\log 4}{4} = \frac{\log 2}{2} < \frac{0.7}{2} = 0.35,
+\]
+using $e^{0.7} > 1 + 0.7 + 0.245 + 0.343/6 > 2$. Therefore the right-hand side of \eqref{eq:s27} exceeds $\frac{13}{20}n$. For every integer $n\ge 5$,
+\[
+\frac{n+4}{3} < \frac{13}{20}n \iff 20n + 80 < 39n \iff 19n > 80,
+\]
+so Lemma~\ref{lem:mod6} yields $\pi((k+1)n)-\pi(kn) \le \frac{n+4}{3} < \frac{13}{20}n < \pi(kn)(\pi(kn)^{1/k}-1)$.
+
+\textbf{Case 2: $kn \le 58$ with $n\ge 5, k\ge 1$.}
+There are finitely many pairs $(n,k)$ with $n\ge 5, k\ge 1, kn\le 58$, involving only the $30$ primes $\le 116$. Direct exact integer evaluation of $\pi(kn)^{k+1} > \pi((k+1)n)^k$ verifies every pair (and in fact holds for all $682$ pairs with $n\ge 5, k\ge 1, kn\le 200$).
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Sun2014}
+Z.-W.~Sun, \emph{Problems on combinatorial properties of primes},
+arXiv:1402.6641v12 (2014/2016), \url{https://arxiv.org/html/1402.6641v12}.
+\bibitem{RS1962}
+J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers},
+\emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+
+\end{thebibliography}
+\end{document}
