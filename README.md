@@ -2,6 +2,11 @@
 
 Papers, records and verification code by **K. Itsuwa**.
 
+Keywords: Zhi-Wei Sun conjecture, Franel numbers supercongruence, Amalgamation Nim
+counterexample, Locke-Handley conjecture, Conway 99-graph, Frankl star closure,
+ordered Ramsey numbers, forest decomposition, Erdős problem 86, C4-free hypercube,
+B4 sets, Graham rearrangement, Brualdi-Cao, IDP polytope, Lean 4 formalization.
+
 ## Papers (`papers/`)
 
 - **Two supercongruences for Franel numbers: a proof of a conjecture of Zhi-Wei Sun**
