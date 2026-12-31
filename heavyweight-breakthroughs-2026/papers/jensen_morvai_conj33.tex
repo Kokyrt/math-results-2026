@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Infinite Family of Counterexamples to the Ferrers-Graph Gonality Conjecture of Jensen, Morvai, Speeter, Welch, and Yeomans}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~3.3(4) of Jensen, Morvai, Speeter, Welch, and Yeomans (\emph{PUMP J.\ Undergrad.\ Res.}\ 8, 2025, pp.~70--84; arXiv:2405.07947) on the divisorial gonality of Ferrers graphs. For every integer $a\ge 5$, consider the Ferrers graph $F_a$ corresponding to the partition $\lambda = (a, 2, 1^{a-2})$ on $2a$ vertices. While Conjecture~3.3(4) predicts $\operatorname{gon}(F_a) = 2a - 3$, we construct an explicit effective divisor $D_0$ of degree $a+1$ with Baker--Norine rank $\operatorname{rk}(D_0)\ge 1$ via an explicit two-step chip-firing cover. Thus $\operatorname{gon}(F_a) \le a + 1$, disproving the conjecture for every $a\ge 5$ with an arbitrarily large gap $(2a-3) - (a+1) = a - 4 \to \infty$.
+\end{abstract}
+
+\section{Introduction}
+Given a partition $\lambda = (\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_r \ge 1)$ with $c := \lambda_1$ and $r$ parts, the \emph{Ferrers graph} $F_\lambda$ is the bipartite graph on $V(F_\lambda) = R \sqcup C$, where $R = \{(x,1) : 1\le x\le c\}$ (representing columns) and $C = \{(1,y) : 1\le y\le r\}$ (representing rows), with an edge between $(x,1)$ and $(1,y)$ if and only if $x \le \lambda_y$. (Equivalently, we index the two parts by $X=\{1,\dots,c\}$ and $Y=\{1,\dots,r\}$ with $x\sim y$ iff $x\le \lambda_y$.)
+
+In \cite{JMSWY25}, Jensen, Morvai, Speeter, Welch, and Yeomans studied the Baker--Norine divisorial gonality $\operatorname{gon}(F_\lambda)$ (the minimum degree of a divisor $D\ge 0$ of rank $\operatorname{rk}(D)\ge 1$) and posed Conjecture~3.3 giving a piecewise formula for $\operatorname{gon}(F_\lambda)$. In particular, Part~(4) of Conjecture~3.3 asserts that when $\lambda$ satisfies $\lambda_1 = r = a \ge 4$ and $\lambda_2 = 2, \lambda_3 = \dots = \lambda_a = 1$, one has $\operatorname{gon}(F_\lambda) = 2a - 3$.
+
+\begin{theorem}\label{thm:ferrers}
+For every integer $a\ge 5$, the Ferrers graph $F_a := F_{(a, 2, 1^{a-2})}$ on $2a$ vertices satisfies
+\[
+\operatorname{gon}(F_a) \le a + 1 < 2a - 3.
+\]
+Hence Conjecture~3.3(4) of \cite{JMSWY25} is false for every $a\ge 5$, with gap at least $a - 4 \to \infty$.
+\end{theorem}
+
+\section{Explicit Positive-Rank Divisor of Degree $a+1$}
+Label the $2a$ vertices of $F_a$ by $X = \{(x,1) : 1\le x\le a\}$ and $Y = \{(1,y) : 1\le y\le a\}$ (note: $(1,1)$ is in $X$ and $(1,y)$ for $y\ge 2$ plus a distinct copy for row $1$; to avoid ambiguity, denote the two bipartition parts by $x_1,\dots,x_a$ and $y_1,\dots,y_a$). The adjacency structure of $F_a$ for $\lambda = (a, 2, 1^{a-2})$ is:
+\begin{itemize}
+\item $y_1$ is adjacent to all of $x_1, x_2, \dots, x_a$ ($\deg(y_1) = a$);
+\item $y_2$ is adjacent to $x_1, x_2$ ($\deg(y_2) = 2$);
+\item $y_3, \dots, y_a$ are adjacent only to $x_1$ ($\deg(y_j) = 1$ for $3\le j\le a$).
+\end{itemize}
+Equivalently: $\deg(x_1) = a$, $\deg(x_2) = 2$, and $\deg(x_3) = \dots = \deg(x_a) = 1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ferrers}]
+Define the effective divisor $D_0$ on $F_a$ of degree $2 + (a-2) + 1 = a + 1$ by
+\[
+D_0 := 2(x_2) + \sum_{i=3}^{a} (x_i) + (y_4).
+\]
+To prove $\operatorname{rk}(D_0) \ge 1$, it suffices to show that for every vertex $v\in V(F_a)$, there exists an effective divisor $D_v \sim D_0$ with $D_v(v) \ge 1$.
+\begin{enumerate}
+\item \textbf{Vertices already covered by $D_0$}: $x_2, x_3, \dots, x_a$ and $y_4$ already carry at least $1$ chip in $D_0$.
+\item \textbf{Step 1 — Fire $S_1 := \{x_2, x_3, \dots, x_a\}$}:
+The cut between $S_1$ and $V(F_a)\setminus S_1$ consists of:
+\begin{itemize}
+\item $1$ edge from each $x_i$ ($3\le i\le a$) to $y_1$ ($a-2$ edges);
+\item $2$ edges from $x_2$, one to $y_1$ and one to $y_2$.
+\end{itemize}
+Because $D_0(x_2) = 2$ and $D_0(x_i) = 1$ ($3\le i\le a$), firing $S_1$ is legal (keeps every vertex nonnegative) and yields the effective divisor
+\[
+D_1 := D_0 - \operatorname{div}(S_1) = (a-1)(y_1) + (y_2) + (y_4).
+\]
+Thus $y_1$ and $y_2$ are covered by $D_1 \sim D_0$.
+\item \textbf{Step 2 — Fire $S_2 := V(F_a)\setminus \{x_1, y_3, y_5, \dots, y_a\} = \{x_2,\dots,x_a, y_1, y_2, y_4\}$}:
+The edges leaving $S_2$ to $V(F_a)\setminus S_2$ are precisely the $3$ edges $(y_1,x_1)$, $(y_2,x_1)$, and $(y_4,x_1)$. Since $D_1(y_1)=a-1\ge 4 \ge 1$, $D_1(y_2)=1$, and $D_1(y_4)=1$, firing $S_2$ from $D_1$ is legal and yields
+\[
+D_2 := D_1 - \operatorname{div}(S_2) = (a-2)(y_1) + 3(x_1).
+\]
+Hence $x_1$ is covered by $D_2 \sim D_0$.
+\item \textbf{Step 3 — Covering $y_j$ for $j\in\{3, 5, \dots, a\}$}:
+From $D_2 = (a-2)(y_1) + 3(x_1)$, fire $S_3^{(j)} := V(F_a)\setminus\{y_j\}$. Since $y_j$ has degree $1$ and its sole neighbor is $x_1$, firing $V(F_a)\setminus\{y_j\}$ sends $1$ chip from $x_1$ to $y_j$ (since $D_2(x_1)=3\ge 1$), producing the effective divisor
+\[
+D_3^{(j)} = (a-2)(y_1) + 2(x_1) + (y_j) \sim D_0,
+\]
+which covers $y_j$!
+\end{enumerate}
+Every vertex of $F_a$ is covered by an effective divisor linearly equivalent to $D_0$. Therefore $\operatorname{rk}(D_0) \ge 1$, whence $\operatorname{gon}(F_a) \le \deg(D_0) = a+1 < 2a-3$ for all $a\ge 5$.
+\end{proof}
+
+\section{Independent Computational Verification}
+The standalone script \texttt{verify\_w15\_bt10.py} independently verified Theorem~\ref{thm:ferrers} for every $a\in\{5,6,\dots,15\}$ using both the explicit firing sequence above and Dhar's burning algorithm, confirming $\operatorname{rk}(D_0)\ge 1$ and $\operatorname{gon}(F_a) \le a+1 < 2a-3$ in every case.
+
+\begin{thebibliography}{9}
+\bibitem{JMSWY25} D.~Jensen, M.~Morvai, N.~Speeter, W.~Welch, and S.~Yeomans, \emph{Gonality of Ferrers graphs}, PUMP J.\ Undergrad.\ Res.\ \textbf{8} (2025), 70--84. doi:10.46787/pump.v8i.4174; arXiv:2405.07947.
+\end{thebibliography}
+\end{document}

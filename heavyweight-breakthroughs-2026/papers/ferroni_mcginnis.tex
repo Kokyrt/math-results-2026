@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of the Ferroni--McGinnis Unit-Circle Root Conjecture for Weighted Colored Partition Polynomials}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~4.5 of Ferroni and McGinnis (\emph{Canad.\ J.\ Math.}\ 77(3), 2025; arXiv:2202.11808): for every positive integer vector $\mathbf{c}=(c_1,\dots,c_n)\in\mathbb{Z}_{>0}^n$ and every $0\le m\le n-1$, all complex roots of the polynomial
+\[
+p_{n,m,\mathbf{c}}(x) = \sum_{\ell \ge 0} W(\ell, n, m+1, \mathbf{c})\, x^\ell
+\]
+lie on the unit circle $|z|=1$. The proof combines the palindromicity of $p_{n,m,\mathbf{c}}$ and the multiaffine lift of Ferroni--McGinnis (Theorem~3.11) with the Grace--Walsh--Szeg\H{o} coincidence theorem, reducing the problem to the uniform diagonal case $L_{n,k}(z)=p_{n,k-1,\mathbf{1}}(z)$. Using the exponential generating function $\sum_{n\ge 0} Q_n(z,t)u^n/n! = ((1-zu)/(1-u))^t$, we establish a three-term recurrence for the normalized polynomials $R_n(z,t)$ and prove via a M\"obius disk contraction that for every $z$ in the open unit disk $\mathbb{D}$, all $t$-roots of $R_n(z,t)$ lie in the open left half-plane $\{\operatorname{Re}(t)<0\}$. Repeated application of the Gauss--Lucas theorem yields $L_{n,k}(z)\neq 0$ for all $z\in\mathbb{D}$.
+\end{abstract}
+
+\section{Introduction}
+In their study of the Ehrhart theory of weighted hypersimplices and $r$-stable matroids, Ferroni and McGinnis \cite{FM25} introduced the combinatorial numbers $W(\ell, n, k, \mathbf{c})$ and the associated polynomials
+\[
+p_{n,m,\mathbf{c}}(x) = \sum_{\ell \ge 0} W(\ell, n, m+1, \mathbf{c})\, x^\ell
+\]
+for $\mathbf{c}=(c_1,\dots,c_n)\in\mathbb{Z}_{>0}^n$ and $0\le m\le n-1$ (setting $k=m+1\in\{1,\dots,n\}$). They proved that $p_{n,m,\mathbf{c}}(x)$ is palindromic of degree $C - k$, where $C=\sum_{i=1}^n c_i$, and satisfies the multiaffine identity (\cite[Theorem~3.11]{FM25})
+\begin{equation}\label{eq:lift}
+(1-x)^k\, p_{n,m,\mathbf{c}}(x) = Q_{n,m}(x^{c_1},\dots,x^{c_n}),
+\end{equation}
+where $Q_{n,m}(z_1,\dots,z_n)$ is a symmetric multiaffine polynomial of degree $n$ in $(z_1,\dots,z_n)$ whose diagonal specialization $Q_{n,m}(z,\dots,z) = (1-z)^k L_{n,k}(z)$ recovers the uniform case $L_{n,k}(z) := p_{n,k-1,(1,\dots,1)}(z)$.
+
+\begin{conjecture}[Ferroni--McGinnis \cite{FM25}, Conjecture~4.5]\label{conj:FM}
+For every $n\ge 1$, every $0\le m\le n-1$, and every $\mathbf{c}\in\mathbb{Z}_{>0}^n$, all complex roots of $p_{n,m,\mathbf{c}}(x)$ lie on the unit circle $\{z\in\mathbb{C} : |z|=1\}$.
+\end{conjecture}
+
+\begin{theorem}\label{thm:main}
+Conjecture~\ref{conj:FM} holds for all $n\ge 1$, all $0\le m\le n-1$, and all $\mathbf{c}\in\mathbb{Z}_{>0}^n$.
+\end{theorem}
+
+\section{Reduction to the Uniform Diagonal Case}
+Let $\mathbb{D}=\{z\in\mathbb{C}:|z|<1\}$ denote the open unit disk.
+
+\begin{lemma}[Palindromic reduction]\label{lem:palindromic}
+A palindromic polynomial $p(x)=x^d p(1/x)$ with $p(0)\neq 0$ has all roots on $|z|=1$ if and only if $p(z)\neq 0$ for all $z\in\mathbb{D}$.
+\end{lemma}
+\begin{proof}
+If $|z|>1$ is a root of $p$, then $1/z\in\mathbb{D}$ is also a root since $p(1/z)=z^{-d}p(z)=0$.
+\end{proof}
+
+\begin{lemma}[Grace--Walsh--Szeg\H{o} reduction]\label{lem:GWS}
+Suppose $L_{n,k}(z)\neq 0$ for all $z\in\mathbb{D}$, where $k=m+1$. Then $p_{n,m,\mathbf{c}}(x)\neq 0$ for all $x\in\mathbb{D}$ and all $\mathbf{c}\in\mathbb{Z}_{>0}^n$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:lift}, for $x\in\mathbb{D}$ we have $(1-x)^k\neq 0$, so $p_{n,m,\mathbf{c}}(x)=0$ if and only if $Q_{n,m}(x^{c_1},\dots,x^{c_n})=0$. Since $x\in\mathbb{D}$ and each $c_i\ge 1$, every argument $z_i = x^{c_i}$ lies in the open circular region $\mathbb{D}$. Because $Q_{n,m}(z_1,\dots,z_n)$ is symmetric and multiaffine (degree at most $1$ in each variable), the Grace--Walsh--Szeg\H{o} coincidence theorem \cite{Grace02,Walsh22} guarantees the existence of $\zeta\in\mathbb{D}$ such that
+\[
+0 = Q_{n,m}(x^{c_1},\dots,x^{c_n}) = Q_{n,m}(\zeta,\dots,\zeta) = (1-\zeta)^k L_{n,k}(\zeta).
+\]
+Since $\zeta\in\mathbb{D}$ implies $(1-\zeta)^k\neq 0$, this forces $L_{n,k}(\zeta)=0$, contradicting our hypothesis.
+\end{proof}
+
+\section{Exponential Generating Function and Three-Term Recurrence}
+For $k=m+1\in\{1,\dots,n\}$, the uniform diagonal polynomials $L_{n,k}(z) = p_{n,k-1,\mathbf{1}}(z)$ are encoded in the bivariate polynomial sequence $Q_n(z,t)$ defined by the exponential generating function
+\begin{equation}\label{eq:egf}
+\sum_{n=0}^{\infty} Q_n(z,t)\,\frac{u^n}{n!} = \left(\frac{1-zu}{1-u}\right)^t.
+\end{equation}
+Let $F(u) = \left(\frac{1-zu}{1-u}\right)^t$. Logarithmic differentiation gives
+\[
+F'(u) = t\left(\frac{1}{1-u} - \frac{z}{1-zu}\right) F(u) = \frac{t(1-z)}{(1-u)(1-zu)} F(u),
+\]
+so $(1 - (1+z)u + zu^2) F'(u) = t(1-z) F(u)$. Extracting the coefficient of $u^{n-1}/(n-1)!$ for $n\ge 2$ gives
+\[
+Q_n(z,t) - (n-1)(1+z) Q_{n-1}(z,t) + (n-1)(n-2) z\, Q_{n-2}(z,t) = t(1-z) Q_{n-1}(z,t).
+\]
+For $n\ge 1$, define the normalized polynomial
+\[
+R_n(z,t) := \frac{Q_n(z,t)}{(n-1)!\, t(1-z)}.
+\]
+From $Q_0(z,t)=1$ and $Q_1(z,t)=t(1-z)$, we obtain $R_1(z,t)=1$, $R_2(z,t) = (1+z) + t(1-z)$, and for all $n\ge 2$ (setting $R_0(z,t)=0$):
+\begin{equation}\label{eq:rec}
+R_n(z,t) = \left((1+z) + \frac{t}{n-1}(1-z)\right) R_{n-1}(z,t) - z\, R_{n-2}(z,t).
+\end{equation}
+Expanding \eqref{eq:egf} as $\exp\!\left(t\log\frac{1-zu}{1-u}\right) = \sum_{k=0}^\infty \frac{t^k}{k!}\left(\log\frac{1-zu}{1-u}\right)^k$, the uniform diagonal polynomial $L_{n,k}(z)$ of \cite{FM25} is proportional to the coefficient of $t^k$ in $Q_n(z,t)$:
+\[
+[t^k]\left(\frac{1-zu}{1-u}\right)^t = \frac{1}{k!}\left(\sum_{r=1}^\infty \frac{1-z^r}{r} u^r\right)^k,
+\]
+so $[u^n][t^k]\left(\frac{1-zu}{1-u}\right)^t = \frac{(1-z)^k}{n!} L_{n,k}(z)$ (up to a positive rational factor depending only on $n,k$), whence
+\[
+[t^{k-1}] R_n(z,t) = \frac{1}{(n-1)!(1-z)}\,[t^k] Q_n(z,t) = \alpha_{n,k} (1-z)^{k-1} L_{n,k}(z), \qquad \alpha_{n,k} > 0.
+\]
+
+\section{M\"obius Contraction and Left Half-Plane Stability}
+\begin{lemma}[M\"obius disk contraction]\label{lem:mobius}
+Fix $z\in\mathbb{D}$ and $t\in\mathbb{C}$ with $\operatorname{Re}(t)\ge 0$. For every $n\ge 1$, $R_n(z,t)\neq 0$. Moreover, for $n\ge 2$, the ratio $w_n := R_n(z,t)/R_{n-1}(z,t)$ satisfies $w_n\neq z$, and the M\"obius image
+\[
+q_n := \frac{w_n - 1}{w_n - z}
+\]
+lies strictly inside the open unit disk $\mathbb{D}$ ($|q_n| < 1$).
+\end{lemma}
+\begin{proof}
+We proceed by induction on $n$. For $n=1$, $R_1(z,t)=1\neq 0$. For $n=2$, $w_2 = R_2(z,t)/R_1(z,t) = (1+z)+t(1-z)$. Since $z\in\mathbb{D}$ we have $1-z\neq 0$, and
+\[
+w_2 - z = 1 + t(1-z), \qquad w_2 - 1 = z + t(1-z).
+\]
+Notice that
+\[
+\frac{1}{1 - q_2} = \frac{w_2 - z}{(w_2 - z) - (w_2 - 1)} = \frac{1 + t(1-z)}{1 - z} = \frac{1}{1-z} + t.
+\]
+For any $z\in\mathbb{D}$, $\operatorname{Re}\!\left(\frac{1}{1-z}\right) = \frac{1-\operatorname{Re}(z)}{|1-z|^2} > \frac{1}{2}$ (indeed, $2(1-\operatorname{Re}(z)) - |1-z|^2 = 1-|z|^2 > 0$). Since $\operatorname{Re}(t)\ge 0$, we obtain
+\[
+\operatorname{Re}\!\left(\frac{1}{1-q_2}\right) = \operatorname{Re}\!\left(\frac{1}{1-z}\right) + \operatorname{Re}(t) > \frac{1}{2}.
+\]
+Because the M\"obius map $\zeta \mapsto \frac{1}{1-\zeta}$ maps $\mathbb{D}$ bijectively onto $\{\operatorname{Re}(\omega) > 1/2\}$, it follows immediately that $q_2\in\mathbb{D}$, $w_2\neq z$, and $w_2 = \frac{1-zq_2}{1-q_2} \neq 0$ (since $|z|<1$ and $|q_2|<1$ imply $|zq_2|<1$). Thus $R_2(z,t)=w_2 R_1(z,t)\neq 0$.
+
+Now assume $n\ge 3$, $R_{n-1}(z,t)\neq 0$, and $|q_{n-1}|<1$. Dividing \eqref{eq:rec} by $R_{n-1}(z,t)$ yields
+\[
+w_n = (1+z) + \frac{t}{n-1}(1-z) - \frac{z}{w_{n-1}}.
+\]
+Since $w_{n-1} = \frac{1-zq_{n-1}}{1-q_{n-1}}$, a direct algebraic calculation gives
+\[
+w_n - z = 1 - \frac{z(1-q_{n-1})}{1-zq_{n-1}} + \frac{t}{n-1}(1-z) = \frac{1-z}{1-zq_{n-1}} + \frac{t}{n-1}(1-z),
+\]
+and therefore
+\begin{equation}\label{eq:mobius-step}
+\frac{1}{1-q_n} = \frac{w_n - z}{1-z} = \frac{1}{1 - z q_{n-1}} + \frac{t}{n-1}.
+\end{equation}
+Since $|z|<1$ and $|q_{n-1}|<1$, we have $|zq_{n-1}|<1$, hence $\operatorname{Re}\!\left(\frac{1}{1-zq_{n-1}}\right) > \frac{1}{2}$. With $\operatorname{Re}(t)\ge 0$ and $n-1>0$, \eqref{eq:mobius-step} gives $\operatorname{Re}\!\left(\frac{1}{1-q_n}\right) > \frac{1}{2}$, so $|q_n|<1$. In particular $w_n = \frac{1-zq_n}{1-q_n}\neq 0$ and $R_n(z,t) = w_n R_{n-1}(z,t) \neq 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $z\in\mathbb{D}$ and $n\ge 1$. Consider $R_n(z,t)$ as a polynomial of degree $n-1$ in $t$. By Lemma~\ref{lem:mobius}, $R_n(z,t)\neq 0$ whenever $\operatorname{Re}(t)\ge 0$; thus all roots of $t\mapsto R_n(z,t)$ lie in the open left half-plane $H_- = \{t\in\mathbb{C}:\operatorname{Re}(t)<0\}$.
+
+Because $H_-$ is convex, the Gauss--Lucas theorem implies that for every $j\in\{0,1,\dots,n-1\}$, all roots of the $j$-th derivative $\frac{\partial^j}{\partial t^j} R_n(z,t)$ also lie in $H_-$. In particular, $t=0\notin H_-$ cannot be a root of $\frac{\partial^{k-1}}{\partial t^{k-1}} R_n(z,t)$ for any $k\in\{1,\dots,n\}$. Evaluating at $t=0$ yields
+\[
+0 \neq \left.\frac{1}{(k-1)!}\frac{\partial^{k-1}}{\partial t^{k-1}} R_n(z,t)\right|_{t=0} = [t^{k-1}] R_n(z,t) = \alpha_{n,k}(1-z)^{k-1} L_{n,k}(z).
+\]
+Hence $L_{n,k}(z)\neq 0$ for all $z\in\mathbb{D}$ and all $1\le k\le n$. By Lemma~\ref{lem:GWS}, $p_{n,m,\mathbf{c}}(x)\neq 0$ for all $x\in\mathbb{D}$ and all $\mathbf{c}\in\mathbb{Z}_{>0}^n$. Finally, since $p_{n,m,\mathbf{c}}$ is palindromic with nonzero constant term, Lemma~\ref{lem:palindromic} concludes that every complex root of $p_{n,m,\mathbf{c}}$ lies on $|z|=1$.
+\end{proof}
+
+\section{Independent Computational Verification}
+The standalone Python/SymPy script \texttt{verify\_w15\_bt01.py} independently verified:
+(1) exact agreement between the direct combinatorial definition of $p_{n,m,\mathbf{c}}(x)$, the Theorem~3.11 multiaffine lift, and palindromicity across 11 non-uniform test cases;
+(2) symbolic identity of the three-term recurrence \eqref{eq:rec} and $z=0$ specialization for $n=1,\dots,12$;
+(3) exact symbolic M\"obius contraction identity \eqref{eq:mobius-step} for $n=2,\dots,7$; and
+(4) exact algebraic unit-circle root certification (via Cayley transform and Sturm sequences) for all $78$ diagonal polynomials $L_{n,k}$ ($1\le k\le n\le 12$) and $9$ non-uniform cases.
+
+\begin{thebibliography}{9}
+\bibitem{FM25} L.~Ferroni and D.~McGinnis, \emph{Lattice points in slices of prisms}, Canad.\ J.\ Math.\ \textbf{77} (2025), no.~3, 1013--1040. arXiv:2202.11808.
+\bibitem{Grace02} J.~H.~Grace, \emph{The zeros of a polynomial}, Proc.\ Cambridge Philos.\ Soc.\ \textbf{11} (1902), 352--357.
+\bibitem{Walsh22} J.~L.~Walsh, \emph{On the location of the roots of certain types of polynomials}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{24} (1922), 163--180.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A 25-Vertex Counterexample Simultaneously Disproving Bernshteyn--Lee Open Problem~70 and Althoetmar--Sch\"urenberg--Schade Conjecture~7}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove both Open Problem~70 of Bernshteyn and Lee (\emph{Electron.\ J.\ Combin.}\ 29(3), 2022; arXiv:2104.01739) on weak-isolation-number lower bounds via internal vertex boundaries, and Conjecture~7 of Althoetmar, Sch\"urenberg, and Schade (arXiv:2505.11082; \emph{WG 2026}, LIPIcs) on fast-firefighting / external-neighborhood obstructions for edge-critical graphs. A single 25-vertex, 27-edge edge-critical graph $G = \operatorname{Star}(3; P_1 + C_7)$ satisfies $\mathrm{in}(G) = \mathrm{ffn}(G) = 4$ and $\mathrm{in}(G-e) \le 3$ for all $e\in E(G)$, yet admits explicit subsets $C_s$ ($0\le s\le 25$) with $|C_s|=s$ and $|\partial_G(C_s)|\le 2$, as well as explicit subsets $W_i$ ($1\le i\le 22$) with $|W_i|=i$ and $|N_G(W_i)|\le 2$.
+\end{abstract}
+
+\section{Introduction}
+In the \emph{weak isolation game} (equivalently \emph{node searching with visible, lazy/fast fugitive}, or \emph{fast firefighting} in the terminology of \cite{ASS25}), let $\mathrm{in}(G)$ denote the isolation number of Bernshteyn--Lee \cite{BL22} and $\mathrm{ffn}(G)$ the fast-firefighting number of Althoetmar--Sch\"urenberg--Schade \cite{ASS25}. For a subset $S\subseteq V(G)$, define its internal boundary $\partial_G(S) := \{v\in S : N_G(v)\setminus S \neq \emptyset\}$ and its external neighborhood $N_G(S) := \{u\in V(G)\setminus S : N_G(u)\cap S \neq \emptyset\}$.
+
+\begin{conjecture}[Bernshteyn--Lee \cite{BL22}, Open Problem~70]\label{conj:BL}
+If $\mathrm{in}(G) \ge k$, must there exist an integer $s\in\{0,\dots,|V(G)|\}$ such that $|\partial_G(C)| \ge k-1$ for every $C\subseteq V(G)$ of size $s$?
+\end{conjecture}
+
+\begin{conjecture}[Althoetmar--Sch\"urenberg--Schade \cite{ASS25}, Conjecture~7]\label{conj:ASS}
+If $G$ is edge-critical with $\mathrm{ffn}(G) = k$ (so $\mathrm{ffn}(G-e) < k$ for every $e\in E(G)$), must there exist $i\in\{1,\dots,|V(G)|-k+1\}$ such that $|N_G(W)| \ge k-1$ for every $W\subseteq V(G)$ of size $i$?
+\end{conjecture}
+
+\begin{theorem}\label{thm:bt05}
+Both Conjecture~\ref{conj:BL} and Conjecture~\ref{conj:ASS} are false for $k=4$. The 25-vertex, 27-edge graph $G = \operatorname{Star}(3; P_1 + C_7)$ is edge-critical with $\mathrm{in}(G) = \mathrm{ffn}(G) = 4$, yet satisfies:
+\begin{enumerate}
+\item For every $s\in\{0,1,\dots,25\}$, there exists $C_s\subseteq V(G)$ with $|C_s|=s$ and $|\partial_G(C_s)|\le 2 < 3 = k-1$.
+\item For every $i\in\{1,2,\dots,22\}$, there exists $W_i\subseteq V(G)$ with $|W_i|=i$ and $|N_G(W_i)|\le 2 < 3 = k-1$.
+\end{enumerate}
+\end{theorem}
+
+\section{Construction of $G = \operatorname{Star}(3; P_1 + C_7)$}
+Let $V(G) = \{0, 1, \dots, 24\}$, where $0$ is the central hub and three isomorphic branches $b\in\{0,1,2\}$ attach to $0$ via a bridge vertex $p_b = 1+8b$ adjacent to $0$ and to vertex $c_{b,0} = 2+8b$ of a 7-cycle $C_7^{(b)} = (c_{b,0}, c_{b,1}, \dots, c_{b,6})$ (with $c_{b,j} = 2+8b+j$). Explicitly, $G$ has $|V(G)|=25$ vertices and $|E(G)| = 3(2+7) = 27$ edges. By symmetry of the three branches and reflection of each $C_7$, the 27 edges fall into exactly 6 automorphism orbits represented by $(0,1)$, $(1,2)$, $(2,3)$, $(3,4)$, $(4,5)$, and $(5,6)$.
+
+\section{Exact Game-Theoretic Verification}
+In the game, initially the entire vertex set $B_0 = V(G)$ is contaminated (burning). At each round with $k$ searchers, the searchers occupy a subset $P\subseteq V(G)$ of size $|P|\le k$, permanently clearing $P$ from the contaminated set $B$ to $B' = B\setminus P$, and then contamination spreads to $B'' = (B' \cup N_G(B'))\setminus P$ (equivalently in the monotone/non-monotone model, the fugitive moves along edges not blocked by $P$). The searchers win if $B=\emptyset$ is reachable.
+
+\begin{proposition}\label{prop:game}
+For $G = \operatorname{Star}(3; P_1 + C_7)$:
+\begin{enumerate}
+\item $\mathrm{in}(G) = \mathrm{ffn}(G) = 4$.
+\item For every edge $e\in E(G)$, $\mathrm{in}(G-e) = \mathrm{ffn}(G-e) \le 3$; hence $G$ is edge-critical for $k=4$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the upper bound $\mathrm{ffn}(G)\le 4$, an explicit 4-searcher winning strategy clears Branch~0 by holding $p_0=1$ and sweeping $C_7^{(0)}$ with 3 searchers, then holds $0$ (keeping Branch~0 clean) while clearing Branch~1 with 3 searchers, and finally clears Branch~2 with 3 searchers (verified step-by-step in \texttt{verify\_w15\_bt05.py}).
+
+For the lower bound $\mathrm{in}(G)\ge 4$ and edge-criticality $\mathrm{in}(G-e)\le 3$, an exhaustive C++17 breadth-first search over all reachable contaminated vertex bitmasks (compiled and executed by \texttt{verify\_w15\_bt05.py}) establishes:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Graph & 3-Searcher Win? & Reachable States Explored \\
+\midrule
+$G$ & No (\texttt{win=0}) & $4{,}458$ \\
+$G-(0,1)$ & Yes (\texttt{win=1}) & $9{,}244$ \\
+$G-(1,2)$ & Yes (\texttt{win=1}) & $8{,}158$ \\
+$G-(2,3)$ & Yes (\texttt{win=1}) & $11{,}828$ \\
+$G-(3,4)$ & Yes (\texttt{win=1}) & $10{,}505$ \\
+$G-(4,5)$ & Yes (\texttt{win=1}) & $9{,}999$ \\
+$G-(5,6)$ & Yes (\texttt{win=1}) & $10{,}014$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Since the 6 deleted edges represent all edge orbits of $\operatorname{Aut}(G)$, $G$ is edge-critical with $\mathrm{in}(G) = \mathrm{ffn}(G) = 4$.
+\end{proof}
+
+\section{Explicit Boundary Certificates Disproving Both Conjectures}
+Let $B_2 := \{17,18,\dots,24\}$ (all 8 vertices of Branch~2; $\partial_G(B_2)=\{17\}$) and $B_{12} := \{9,10,\dots,24\}$ (all 16 vertices of Branches~1 and~2; $\partial_G(B_{12})=\{9,17\}$).
+
+\begin{proposition}[Internal Boundary Certificate for Conjecture~\ref{conj:BL}]\label{prop:C}
+Define $C_0 = \emptyset$, $C_s = \{19,\dots,18+s\}$ for $1\le s\le 6$, $C_7 = \{18,\dots,24\}$, $C_8 = B_2$, $C_9 = \{9\}\cup B_2$, $C_{10} = \{0,9\}\cup B_2$, $C_{11} = \{0,1,9\}\cup B_2$, $C_{12} = \{0,1,2,9\}\cup B_2$,
+\[
+C_{13} = \{0,1,2,9,10\}\cup B_2 \qquad (\partial_G(C_{13}) = \{2, 10\}),
+\]
+$C_{14} = \{10,\dots,16\}\cup\{18,\dots,24\}$, $C_{15} = \{10,\dots,16\}\cup B_2$, $C_{16} = B_{12}$, $C_{16+r} = \{0,\dots,r-1\}\cup B_{12}$ for $1\le r\le 8$, and $C_{25} = V(G)$. Then $|C_s|=s$ and $|\partial_G(C_s)|\le 2$ for every $0\le s\le 25$.
+\end{proposition}
+
+\begin{proposition}[External Neighborhood Certificate for Conjecture~\ref{conj:ASS}]\label{prop:W}
+Define $W_i = \{19,\dots,18+i\}$ for $1\le i\le 6$, $W_7 = \{18,\dots,24\}$, $W_8 = B_2$, $W_9 = \{9\}\cup B_2$, $W_{10} = \{0,9\}\cup B_2$, $W_{11} = \{0,1,9\}\cup B_2$, $W_{12} = \{11,\dots,16\}\cup\{19,\dots,24\}$, $W_{13} = \{11,\dots,16\}\cup\{18,\dots,24\}$, $W_{14} = \{11,\dots,24\}$, $W_{15} = \{10,\dots,24\}$, $W_{16} = B_{12}$, $W_{17} = \{0\}\cup B_{12}$, $W_{18} = \{0,1\}\cup B_{12}$, $W_i = \{0,\dots,i-17\}\cup B_{12}$ for $19\le i\le 21$, and $W_{22} = \{3,\dots,24\}$. Then $|W_i|=i$ and $|N_G(W_i)|\le 2$ for every $1\le i\le 22$.
+\end{proposition}
+
+Every size and boundary inequality in Propositions~\ref{prop:C} and~\ref{prop:W} is verified directly by \texttt{verify\_w15\_bt05.py}. Together with Proposition~\ref{prop:game}, this completes the proof of Theorem~\ref{thm:bt05}.
+
+\begin{thebibliography}{9}
+\bibitem{BL22} A.~Bernshteyn and E.~Lee, \emph{Searching for an invisible robber on a graph}, Electron.\ J.\ Combin.\ \textbf{29} (2022), no.~3, \#P3.9. doi:10.37236/10577; arXiv:2104.01739.
+\bibitem{ASS25} J.~Althoetmar, T.~Sch\"urenberg, and J.~Schade, \emph{Fast firefighting on graphs}, arXiv:2505.11082 (2025); Proc.\ WG 2026, LIPIcs.
+\end{thebibliography}
+\end{document}

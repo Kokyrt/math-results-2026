@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of the T\u{a}rn\u{a}uceanu--Lazorec Injectivity Conjecture for the Subgroup-to-Order Ratio on Finite Abelian $p$-Groups}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~2.5 of T\u{a}rn\u{a}uceanu and Lazorec (\emph{Bull.\ Math.\ Soc.\ Sci.\ Math.\ Roumanie} 62(110)(4), 2019; arXiv:1805.00301): for every prime $p$ and every integer $n\ge 1$, the cyclic-subgroup ratio $\alpha(G) = |L_1(G)|/|G|$ is strictly injective on isomorphism classes of finite abelian $p$-groups of order $p^n$. Equivalently, the number $|L_1(G)|$ of cyclic subgroups uniquely determines the partition type of $G$ among all abelian $p$-groups of order $p^n$. Our proof encodes the conjugate partition of $G$ into a canonical triple $(M,S,t)$ with $M+|S|+1+t=n$, expresses $|L_1(G)|$ as an explicit sparse base-$p$ expansion, and extracts $(M,S,t)$ uniquely by modular reduction modulo $p^{M'}$ (handling $p\ge 3$ and $p=2$ cleanly).
+\end{abstract}
+
+\section{Introduction}
+For a finite group $G$, let $L_1(G)$ denote the set of cyclic subgroups of $G$ and define $\alpha(G) = |L_1(G)|/|G|$. In \cite{TL19}, T\u{a}rn\u{a}uceanu and Lazorec studied the distribution of $\alpha(G)$ across finite groups and conjectured that $|L_1(G)|$ separates all isomorphism classes of finite abelian $p$-groups of a fixed order.
+
+\begin{conjecture}[T\u{a}rn\u{a}uceanu--Lazorec \cite{TL19}, Conjecture~2.5]\label{conj:TL}
+For any prime $p$ and any integer $n\ge 1$, if $G$ and $H$ are finite abelian $p$-groups of order $p^n$ satisfying $\alpha(G) = \alpha(H)$ (equivalently $|L_1(G)| = |L_1(H)|$), then $G\cong H$.
+\end{conjecture}
+
+\begin{theorem}\label{thm:TL}
+Conjecture~\ref{conj:TL} holds for every prime $p$ and every integer $n\ge 1$.
+\end{theorem}
+
+\section{Canonical Triple Representation of $|L_1(G)|$}
+Let $G \cong \mathbb{Z}_{p^{d_1}} \times \mathbb{Z}_{p^{d_2}} \times \dots \times \mathbb{Z}_{p^{d_k}}$ with $1\le d_1\le d_2\le \dots\le d_k$ and $\sum_{i=1}^k d_i = n$. Let $(r_1, r_2, \dots, r_{d_k})$ be the conjugate partition of $(d_k,\dots,d_1)$, where $r_j := |\{i : d_i \ge j\}|$ satisfies $r_1 \ge r_2 \ge \dots \ge r_{d_k} \ge 1$ and $\sum_{j=1}^{d_k} r_j = n$.
+
+For each $j\in\{1,\dots,d_k\}$, the number of elements of $G$ of order dividing $p^j$ is $p^{R_j}$, where $R_j := \sum_{i=1}^j r_i$ (and $R_0=0$). Because each cyclic subgroup of order $p^j$ contains $\varphi(p^j) = p^{j-1}(p-1)$ generators, we have the classical formula
+\begin{equation}\label{eq:L1-sum}
+|L_1(G)| = 1 + \sum_{j=1}^{d_k} \frac{p^{R_j} - p^{R_{j-1}}}{p^{j-1}(p-1)}.
+\end{equation}
+Define $m_j := R_j - j = \sum_{i=1}^j (r_i - 1)$ for $1\le j\le d_k$. Since $r_i\ge 1$, the sequence $0\le m_1\le m_2\le\dots\le m_{d_k}$ is nondecreasing. Observe that $m_j - m_{j-1} = r_j - 1$, so $m_j$ increases strictly while $r_j \ge 2$ and remains constant equal to $M := m_{d_k} = n - d_k$ whenever $r_j = 1$. If $r_1 = 1$, then $G \cong \mathbb{Z}_{p^n}$ is cyclic, $M = 0$, and $|L_1(G)| = n + 1$. Otherwise $r_1 \ge 2$ and $M \ge 1$.
+Let $q := |\{j \ge 1 : r_j \ge 2\}| \ge 1$ and $t := |\{j \ge 1 : r_j = 1\}| \ge 0$, so $d_k = q + t$ and $M = n - d_k = n - q - t$, i.e.,
+\begin{equation}\label{eq:n-rel}
+M + q + t = n.
+\end{equation}
+The values $m_1 < m_2 < \dots < m_q = M$ are strictly increasing, and $m_{q+1} = \dots = m_{q+t} = M$. Set
+\[
+S := \{m_1, m_2, \dots, m_{q-1}\} \subseteq \{1, 2, \dots, M-1\} \qquad (|S| = q-1).
+\]
+Notice that the triple $(M, S, t)$ uniquely determines $(m_1,\dots,m_{d_k})$, hence $(r_1,\dots,r_{d_k})$, hence the isomorphism class of $G$!
+
+\begin{lemma}[Sparse base-$p$ formula]\label{lem:sparse}
+If $G$ is non-cyclic ($M\ge 1$), then
+\begin{equation}\label{eq:sparse}
+|L_1(G)| = 1 + \sum_{j=0}^{M-1} p^j + (t+1) p^M + \sum_{s\in S} p^s.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \eqref{eq:L1-sum}, for $1\le j\le q$ we have $R_j - R_{j-1} = r_j \ge 2$, so
+\[
+\frac{p^{R_j} - p^{R_{j-1}}}{p^{j-1}(p-1)} = p^{R_{j-1}-j+1}\frac{p^{r_j}-1}{p-1} = p^{m_{j-1}} \sum_{u=0}^{r_j-1} p^u = \sum_{a=m_{j-1}}^{m_j} p^a,
+\]
+where $m_0 := 0$ and $m_j = m_{j-1} + r_j - 1$. Summing over $j=1,\dots,q$ covers every exponent $a\in\{0,1,\dots,M\}$ once, plus a second copy of each interior transition exponent $m_1,\dots,m_{q-1}\in S$:
+\[
+\sum_{j=1}^q \sum_{a=m_{j-1}}^{m_j} p^a = \sum_{a=0}^M p^a + \sum_{s\in S} p^s.
+\]
+For each $j\in\{q+1,\dots,q+t\}$, we have $r_j = 1$ and $R_{j-1}-j+1 = m_{j-1} = M$, so the $j$-th summand in \eqref{eq:L1-sum} equals $p^M$. Adding $1$ for the trivial subgroup yields \eqref{eq:sparse}.
+\end{proof}
+
+\section{Proof of Injectivity}
+\begin{proof}[Proof of Theorem~\ref{thm:TL}]
+First observe that if $G\cong\mathbb{Z}_{p^n}$ is cyclic ($M=0$), then $|L_1(G)| = n+1$. For any non-cyclic $H$ ($M\ge 1$), Lemma~\ref{lem:sparse} gives
+\[
+|L_1(H)| \ge 1 + \sum_{j=0}^{M-1} p^j + (t+1)p^M + |S| \cdot p = 1 + \frac{p^M-1}{p-1} + (t+1)p^M + (q-1)p.
+\]
+Since $p^M \ge M+1$ (with strict inequality for $M\ge 2$ or $p\ge 3$) and $M+q+t=n$, one checks immediately that $|L_1(H)| > n+1$ for all $M\ge 1$, except when checking $p=2, M=1, q=1, t=n-2$: there $|L_1(H)| = 1 + 1 + 2(n-1) = 2n > n+1$ since $n = M+q+t \ge 2$. Thus cyclic groups are uniquely distinguished.
+
+Now suppose $G$ and $H$ are non-cyclic abelian $p$-groups of order $p^n$ with canonical triples $(M,S,t)$ and $(M',S',t')$, respectively, and $|L_1(G)| = |L_1(H)|$. Without loss of generality assume $M \ge M' \ge 1$. Write $k := M - M' \ge 0$.
+
+\medskip\noindent\textbf{Case 1: $p \ge 3$.}
+In \eqref{eq:sparse}, the part below $p^M$ is
+\[
+1 + \sum_{j=0}^{M-1} p^j + \sum_{s\in S} p^s = 2 + \sum_{j=1}^{M-1} (1 + \mathbf{1}_{j\in S})\, p^j,
+\]
+whose base-$p$ digits at positions $0,1,\dots,M-1$ all lie in $\{1,2\}\subseteq\{0,\dots,p-1\}$!
+If $M = M'$, then reducing $|L_1(G)| = |L_1(H)|$ modulo $p^M$ equates the lower $M$ base-$p$ digits, forcing $S = S'$, and dividing the remaining equality $(t+1)p^M = (t'+1)p^M$ by $p^M$ forces $t=t'$.
+
+Suppose for contradiction that $k = M - M' \ge 1$. Reduce $|L_1(G)| = |L_1(H)|$ modulo $p^{M'}$:
+\[
+2 + \sum_{j=1}^{M'-1} (1 + \mathbf{1}_{j\in S})\, p^j \equiv 2 + \sum_{j=1}^{M'-1} (1 + \mathbf{1}_{j\in S'})\, p^j \pmod{p^{M'}}.
+\]
+Since all digits lie in $\{1,2\}\subset[0,p-1]$, uniqueness of base-$p$ representation modulo $p^{M'}$ forces
+\[
+S \cap \{1,\dots,M'-1\} = S'.
+\]
+Let $U := S \cap \{M',\dots,M-1\}$, so $|S| - |S'| = |U|$. By \eqref{eq:n-rel}, $M + |S| + 1 + t = n = M' + |S'| + 1 + t'$, whence
+\begin{equation}\label{eq:t-diff}
+t' - t = (M - M') + (|S| - |S'|) = k + |U|.
+\end{equation}
+On the other hand, cancelling the identical terms below $p^{M'}$ from $|L_1(G)| = |L_1(H)|$ and dividing by $p^{M'}$ gives
+\begin{equation}\label{eq:quotient}
+t' + 1 = (t + 1)p^k + \sum_{j=0}^{k-1} p^j + \sum_{u\in U} p^{u - M'}.
+\end{equation}
+Subtracting $t + 1$ from both sides yields
+\[
+t' - t = (t+1)(p^k - 1) + \frac{p^k - 1}{p - 1} + \sum_{u\in U} p^{u - M'}.
+\]
+Since $t\ge 0$, $p\ge 3$, $k\ge 1$, we have $(t+1)(p^k - 1) \ge 3^k - 1 > k$ and $\sum_{u\in U} p^{u-M'} \ge |U|$, whence $t'-t > k + |U|$, contradicting \eqref{eq:t-diff}.
+
+\medskip\noindent\textbf{Case 2: $p = 2$.}
+Using $1 + \sum_{j=0}^{M-1} 2^j = 2^M$, equation \eqref{eq:sparse} simplifies dramatically to
+\begin{equation}\label{eq:p2}
+|L_1(G)| = (t + 2) 2^M + \sum_{s\in S} 2^s.
+\end{equation}
+Since $S \subseteq \{1,\dots,M-1\}$, the sum $\sum_{s\in S} 2^s$ is the exact binary representation of $|L_1(G)| \bmod 2^M$! If $M = M'$, reducing modulo $2^M$ gives $S = S'$, and then $(t+2)2^M = (t'+2)2^M$ gives $t = t'$.
+
+Suppose for contradiction that $k = M - M' \ge 1$. Reducing $|L_1(G)| = |L_1(H)|$ modulo $2^{M'}$ immediately gives $S \cap \{1,\dots,M'-1\} = S'$. Setting $U := S \cap \{M',\dots,M-1\}$, equation \eqref{eq:n-rel} again yields $t' - t = k + |U|$. Cancelling the common lower bits and dividing by $2^{M'}$ gives
+\[
+t' + 2 = (t + 2) 2^k + \sum_{u\in U} 2^{u - M'},
+\]
+so
+\[
+t' - t = (t + 2)(2^k - 1) + \sum_{u\in U} 2^{u - M'} \ge 2(2^k - 1) + |U|.
+\]
+For every integer $k\ge 1$, $2(2^k - 1) > k$ (at $k=1$, $2 > 1$; for $k\ge 2$, $2^{k+1}-2 > k$). Hence $t'-t > k + |U|$, contradicting $t'-t = k + |U|$.
+
+In all cases $(M,S,t) = (M',S',t')$, and therefore $G\cong H$.
+\end{proof}
+
+\section{Independent Computational Verification}
+The standalone script \texttt{verify\_w15\_bt04.py} independently verified Lemma~\ref{lem:sparse}, strict injectivity of $|L_1(G)|$, and the constructive inverse map $|L_1(G)|\mapsto (M,S,t)\mapsto G$ across all $6{,}369$ finite abelian $p$-groups for $p=2$ ($n\le 20$) and $p\in\{3,5,7,11\}$ ($n\le 16$), with 100\% agreement.
+
+\begin{thebibliography}{9}
+\bibitem{TL19} M.~T\u{a}rn\u{a}uceanu and M.-S.~Lazorec, \emph{A density result on the number of cyclic subgroups of finite groups}, Bull.\ Math.\ Soc.\ Sci.\ Math.\ Roumanie \textbf{62(110)} (2019), no.~4, 403--416. arXiv:1805.00301.
+\end{thebibliography}
+\end{document}
