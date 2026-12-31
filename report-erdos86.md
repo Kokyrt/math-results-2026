@@ -25,6 +25,6 @@ For completeness I also have an explicit $C_4$-free subgraph of $Q_9$ with $1{,}
 
 **Caveats.** These are lower bounds only; optimality is not claimed, and the asymptotic question in #86 is untouched. I have not found larger values in the published literature, but I cannot rule out larger values in unpublished tables (e.g. from statistical-physics ground-state computations); if anyone knows of such, I would be glad to hear of it.
 
-**Data.** Edge lists `q10_edges_3318.txt` (3,318 lines) and `q11_edges_7230.txt` (7,230 lines), the $Q_9$ list, the verification script, and the search code are available at [LINK TO BE INSERTED BEFORE POSTING].
+**Data.** Edge lists `q10_edges_3318.txt` (3,318 lines) and `q11_edges_7230.txt` (7,230 lines), the $Q_9$ list, the verification script, and the search code are available at https://github.com/Kokyrt/math-results-2026.
 
 — K. Itsuwa, 31 December 2026

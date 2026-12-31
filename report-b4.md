@@ -24,6 +24,6 @@ Each $A_k$ is a $B_4$-set: all $\binom{k+3}{4}$ four-term sums $a_1+a_2+a_3+a_4$
 
 **Caveats.** These are constructive upper bounds only; optimality (minimality of the diameters) is not claimed. I have not found smaller diameters in the published literature — O'Bryant notes that computations of minimal diameters for $h > 3$ are not known to him — but I cannot rule out unpublished or unindexed tables of $B_4$ diameters.
 
-**Data.** Witness sets, verification scripts and search code: [LINK TO BE INSERTED BEFORE SENDING].
+**Data.** Witness sets, verification scripts and search code: https://github.com/Kokyrt/math-results-2026.
 
 — K. Itsuwa, 31 December 2026
