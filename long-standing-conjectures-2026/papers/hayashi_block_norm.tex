@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Resolution of Hayashi's Open Problems 4 and 5 on Norm Inequalities for Positive Semidefinite Block Matrices}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Problems~4 and~5 posed by Tomohiro Hayashi (\emph{Linear Algebra Appl.}\ 566, 2019; arXiv:1808.00181) in complete generality, for all matrix sizes $n\ge 1$, arbitrary eigenvalue multiplicities, and singular matrices. Specifically, we prove that if $X\in M_n(\mathbb{C})$ satisfies
+\[
+\left\|\begin{bmatrix} A & X \\ X^* & B \end{bmatrix}\right\| \le \|A+B\|
+\]
+for every $A>0$ and $B\ge X^*A^{-1}X$, then $X$ must be normal. Equivalently, if $D\ge 0$ and $U$ is unitary satisfy $\left\|\begin{bmatrix} A & D \\ D & C \end{bmatrix}\right\| \le \|A + U^*CU\|$ for all $A>0$ and $C\ge DA^{-1}D$, then $UD=DU$. Our proof proceeds by induction on the distinct positive eigenspaces of $D$ using a two-parameter rank-one perturbation $A_{\gamma,\varepsilon} = D|_{F_k^\perp} \oplus (\gamma I_{F_k} + \varepsilon \xi\xi^*)$ and a compactness argument as $\varepsilon\to 0^+$ followed by $\gamma\to\infty$.
+\end{abstract}
+
+\section{Introduction}
+For $n\times n$ complex matrices, let $\|\cdot\|$ denote the operator (spectral) norm and let $A>0$ (resp.\ $A\ge 0$) denote positive definiteness (resp.\ positive semidefiniteness). In \cite{Hayashi19}, Hayashi investigated when the inequality
+\begin{equation}\label{eq:hayashi}
+\left\|\begin{bmatrix} A & X \\ X^* & B \end{bmatrix}\right\| \le \|A+B\|
+\end{equation}
+holds for all positive semidefinite block matrices $\begin{bmatrix} A & X \\ X^* & B \end{bmatrix} \ge 0$ with $A>0$. He showed that \eqref{eq:hayashi} holds for all such $A,B$ whenever $X$ is normal, and posed the converse as Open Problem~4 (and its polar-decomposition reformulation as Open Problem~5). Hayashi proved the converse only under the restrictive assumption that $|X|$ has $n$ distinct eigenvalues.
+
+\begin{theorem}[Resolution of Hayashi's Problems 4 and 5]\label{thm:hayashi}
+Let $D\in M_n(\mathbb{C})$ be positive semidefinite ($D\ge 0$, possibly singular and with arbitrary eigenvalue multiplicities) and let $U\in M_n(\mathbb{C})$ be unitary. If
+\begin{equation}\label{eq:prob5}
+\left\|\begin{bmatrix} A & D \\ D & C \end{bmatrix}\right\| \le \|A + U^*CU\|
+\end{equation}
+holds for all $A>0$ and $C\ge DA^{-1}D$, then $UD=DU$. Consequently, if $X\in M_n(\mathbb{C})$ satisfies \eqref{eq:hayashi} for all $A>0$ and $B\ge X^*A^{-1}X$, then $X$ is normal.
+\end{theorem}
+
+\section{Reduction and Eigenspace Induction}
+By polar decomposition, write $X=DU$ with $D=|X^*|\ge 0$ and $U$ unitary. Conjugating the $(2,2)$-block by $U$ shows that \eqref{eq:hayashi} for all $A>0, B\ge X^*A^{-1}X$ is equivalent to \eqref{eq:prob5} for all $A>0, C\ge DA^{-1}D$, and $X$ is normal if and only if $UD=DU$.
+
+\begin{lemma}\label{lem:commuting-A}
+Suppose \eqref{eq:prob5} holds for all $A>0$ and $C\ge DA^{-1}D$. Then for every $A>0$ commuting with $D$,
+\begin{equation}\label{eq:key-ineq}
+\|A + D^2 A^{-1}\| \le \|A + U^* D^2 A^{-1} U\|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $C = DA^{-1}D$. Since $AD=DA$, the positive semidefinite block matrix $H=\begin{bmatrix} A & D \\ D & DA^{-1}D \end{bmatrix}$ factors as
+\[
+H = \begin{bmatrix} A^{1/2} \\ DA^{-1/2} \end{bmatrix} \begin{bmatrix} A^{1/2} & A^{-1/2}D \end{bmatrix},
+\]
+whose nonzero eigenvalues coincide with those of $\begin{bmatrix} A^{1/2} & A^{-1/2}D \end{bmatrix}\begin{bmatrix} A^{1/2} \\ DA^{-1/2} \end{bmatrix} = A + D^2 A^{-1}$. Hence $\|H\| = \|A + D^2 A^{-1}\|$, and \eqref{eq:prob5} gives \eqref{eq:key-ineq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hayashi}]
+If $D=0$, then $UD=DU$ is trivial. Otherwise let $\lambda_1 > \lambda_2 > \dots > \lambda_m > 0$ be the distinct strictly positive eigenvalues of $D$, with corresponding orthogonal eigenspaces $E_1,\dots,E_m$, and let $E_0 = \ker(D)$ (possibly $\{0\}$). We prove by induction on $k=1,\dots,m$ that $U(E_k) = E_k$. Once $U(E_k)=E_k$ for all $k=1,\dots,m$, unitarity of $U$ implies $U(E_0)=E_0$, whence $UD=DU$.
+
+Fix $k\in\{1,\dots,m\}$ and assume $U(E_j)=E_j$ for all $1\le j < k$. Let $F_k := (E_1\oplus\dots\oplus E_{k-1})^\perp = E_k\oplus\dots\oplus E_m\oplus E_0$. By the induction hypothesis and unitarity of $U$, both $F_k^\perp$ and $F_k$ are reducing subspaces for $D$ and for $U$; let $D_k = D|_{F_k}$ and $U_k = U|_{F_k}$.
+
+Fix an arbitrary unit vector $\xi\in E_k$, and let $Q = \xi\xi^*$ be the rank-one orthogonal projection onto $\mathbb{C}\xi\subseteq E_k$. For parameters $\gamma > 2\lambda_1$ and $\varepsilon > 0$, define
+\[
+A_{\gamma,\varepsilon} := D|_{F_k^\perp} \oplus (\gamma I_{F_k} + \varepsilon Q) > 0.
+\]
+Clearly $A_{\gamma,\varepsilon}$ commutes with $D$ (since $Q$ maps $E_k$ into $E_k$ and annihilates $E_k^\perp$). On $F_k^\perp$, we have $A_{\gamma,\varepsilon} + D^2 A_{\gamma,\varepsilon}^{-1} = 2D|_{F_k^\perp}$ and $A_{\gamma,\varepsilon} + U^* D^2 A_{\gamma,\varepsilon}^{-1} U = 2D|_{F_k^\perp}$, whose norm is at most $2\lambda_1 < \gamma$. On $F_k$, since $A_{\gamma,\varepsilon}|_{F_k} = \gamma I_{F_k} + \varepsilon Q \ge \gamma I_{F_k}$, both $L_{\gamma,\varepsilon}^{(k)} := (A_{\gamma,\varepsilon} + D^2 A_{\gamma,\varepsilon}^{-1})|_{F_k}$ and $R_{\gamma,\varepsilon}^{(k)} := (A_{\gamma,\varepsilon} + U^* D^2 A_{\gamma,\varepsilon}^{-1} U)|_{F_k}$ have norms strictly larger than $\gamma > 2\lambda_1$. Hence Lemma~\ref{lem:commuting-A} reduces to
+\begin{equation}\label{eq:Fk-ineq}
+\|L_{\gamma,\varepsilon}^{(k)}\| \le \|R_{\gamma,\varepsilon}^{(k)}\|.
+\end{equation}
+
+Using $(\gamma I_{F_k} + \varepsilon Q)^{-1} = \gamma^{-1} I_{F_k} - \frac{\varepsilon}{\gamma(\gamma+\varepsilon)} Q$ and $D_k Q = Q D_k = \lambda_k Q$, we compute explicitly:
+\begin{align*}
+L_{\gamma,\varepsilon}^{(k)} &= \gamma I_{F_k} + \frac{1}{\gamma} D_k^2 + \varepsilon\!\left(1 - \frac{\lambda_k^2}{\gamma(\gamma+\varepsilon)}\right) Q, \\
+R_{\gamma,\varepsilon}^{(k)} &= \underbrace{\gamma I_{F_k} + \frac{1}{\gamma} U_k^* D_k^2 U_k}_{=: R_{\gamma,0}^{(k)}} + \varepsilon Q - \frac{\lambda_k^2 \varepsilon}{\gamma(\gamma+\varepsilon)} U_k^* Q U_k.
+\end{align*}
+Evaluating the Rayleigh quotient of $L_{\gamma,\varepsilon}^{(k)}$ at $\xi\in E_k$ gives the lower bound
+\begin{equation}\label{eq:L-lb}
+\|L_{\gamma,\varepsilon}^{(k)}\| \ge \langle L_{\gamma,\varepsilon}^{(k)}\xi,\xi\rangle = \mu_0 + \varepsilon\!\left(1 - \frac{\lambda_k^2}{\gamma(\gamma+\varepsilon)}\right),
+\end{equation}
+where $\mu_0 := \gamma + \frac{\lambda_k^2}{\gamma} = \|R_{\gamma,0}^{(k)}\|$ is the maximum eigenvalue of $R_{\gamma,0}^{(k)}$, whose eigenspace is precisely $S_k := U_k^*(E_k)$.
+
+Let $v_\varepsilon \in F_k$ be a unit eigenvector of the Hermitian operator $R_{\gamma,\varepsilon}^{(k)}$ attaining its maximum eigenvalue $\|R_{\gamma,\varepsilon}^{(k)}\|$. Then
+\begin{equation}\label{eq:R-ub}
+\|R_{\gamma,\varepsilon}^{(k)}\| = \langle R_{\gamma,0}^{(k)} v_\varepsilon, v_\varepsilon \rangle + \varepsilon |\langle v_\varepsilon, \xi \rangle|^2 - \frac{\lambda_k^2\varepsilon}{\gamma(\gamma+\varepsilon)} |\langle U_k v_\varepsilon, \xi \rangle|^2.
+\end{equation}
+Combining \eqref{eq:Fk-ineq}, \eqref{eq:L-lb}, and \eqref{eq:R-ub}, and using $\langle R_{\gamma,0}^{(k)} v_\varepsilon, v_\varepsilon \rangle \le \mu_0$ together with $|\langle U_k v_\varepsilon, \xi\rangle|^2 \ge 0$, we deduce two simultaneous inequalities:
+\begin{align}
+0 \le \mu_0 - \langle R_{\gamma,0}^{(k)} v_\varepsilon, v_\varepsilon \rangle &\le \varepsilon\bigl(|\langle v_\varepsilon,\xi\rangle|^2 - 1\bigr) + \frac{\lambda_k^2 \varepsilon}{\gamma(\gamma+\varepsilon)} \le \frac{\lambda_k^2\varepsilon}{\gamma(\gamma+\varepsilon)}, \label{eq:gap} \\
+1 - \frac{\lambda_k^2}{\gamma(\gamma+\varepsilon)} &\le |\langle v_\varepsilon, \xi \rangle|^2. \label{eq:overlap}
+\end{align}
+
+By compactness of the unit sphere in $F_k$, choose a sequence $\varepsilon_r \to 0^+$ along which $v_{\varepsilon_r} \to v \in F_k$ ($\|v\|=1$). Letting $r\to\infty$ in \eqref{eq:gap} gives $\langle R_{\gamma,0}^{(k)} v, v \rangle = \mu_0$, so $v \in S_k = U_k^*(E_k)$. Letting $r\to\infty$ in \eqref{eq:overlap} gives
+\[
+\|P_{S_k}\xi\|^2 \ge |\langle v, \xi\rangle|^2 \ge 1 - \frac{\lambda_k^2}{\gamma^2},
+\]
+where $P_{S_k}$ is the orthogonal projection onto $S_k$. Since $S_k$ and $\xi$ are independent of $\gamma$, letting $\gamma \to \infty$ forces $\|P_{S_k}\xi\|^2 = 1$, i.e., $\xi \in S_k = U_k^*(E_k)$.
+
+Because $\xi\in E_k$ was arbitrary, we have $E_k \subseteq U_k^*(E_k)$. Since $\dim E_k = \dim U_k^*(E_k) < \infty$, it follows that $U_k^*(E_k) = E_k$, equivalently $U(E_k) = E_k$. This completes the induction and the proof.
+\end{proof}
+
+\section{Independent Computational Verification}
+The standalone script \texttt{verify\_w15\_bt02.py} independently verified:
+(1) exact symbolic Sherman--Morrison and perturbation identities for $L_{\gamma,\varepsilon}^{(k)}$ and $R_{\gamma,\varepsilon}^{(k)}$;
+(2) 100/100 explicit norm-inequality violations for random non-commuting unitaries on multi-eigenspace singular $D=\operatorname{diag}(3,3,1,1,0)$ at both induction levels $k=1$ and $k=2$; and
+(3) direct block-matrix verification confirming $\|H\| = 100.089980009995 > \|A + U^*CU\| = 100.089924481868$ with $\lambda_{\min}(H) = 0$.
+
+\begin{thebibliography}{9}
+\bibitem{Hayashi19} T.~Hayashi, \emph{On a norm inequality for positive semidefinite block matrices}, Linear Algebra Appl.\ \textbf{566} (2019), 86--97. doi:10.1016/j.laa.2018.12.027; arXiv:1808.00181.
+\end{thebibliography}
+\end{document}

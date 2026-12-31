@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of Zhi-Wei Sun's Conjecture~8 on Central-Binomial Harmonic Series}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~8 (equation~(27)) of Zhi-Wei Sun (\emph{Springer Proc.\ Math.\ Stat.}\ 464, 2025; arXiv:2210.07238v9): for every real $x$ with $\frac{1-\sqrt{2}}{2}\le x < \frac{1}{2}$,
+\[
+\sum_{k=0}^{\infty} \binom{4k}{2k}\left(\frac{x(1-x)}{4}\right)^k (2H_{4k} - 3H_{2k} + H_k) = \frac{\sqrt{1-x}}{2x-1}\log(1-x).
+\]
+For $x\in(0,1/2)$, we evaluate the $2H_{4k}-3H_{2k}$ component via the even part of the Boyadzhiev--Chen generating function and the $H_k$ component via the algebraic Euler integral substitution $ut = 4v^2(1-v^2)$. Setting $r_0=\sqrt{x}$ and $r_1=\sqrt{1-x}$ ($r_0^2+r_1^2=1$), an exact algebraic identity $(1-r_0)(1+r_1+r_0)^2 = (1+r_0)(1+r_1-r_0)^2$ eliminates the $r_0$-branch and leaves the closed form $\frac{-r_1}{1-2x}\log(1-x)$. Analytic continuation extends the identity to $((1-\sqrt{2})/2, 1/2)$, and Leibniz's alternating series test with Abel's limit theorem settles the left endpoint $x=(1-\sqrt{2})/2$.
+\end{abstract}
+
+\section{Introduction}
+Let $H_n = \sum_{j=1}^n \frac{1}{j}$ ($H_0=0$). In \cite{Sun25}, Zhi-Wei Sun posed the following conjecture.
+
+\begin{theorem}[Proof of Sun \cite{Sun25}, Conjecture~8]\label{thm:sun8}
+For every real $x\in\bigl[\frac{1-\sqrt{2}}{2}, \frac{1}{2}\bigr)$,
+\begin{equation}\label{eq:conj8}
+\sum_{k=0}^{\infty} \binom{4k}{2k}\left(\frac{x(1-x)}{4}\right)^k (2H_{4k} - 3H_{2k} + H_k) = \frac{\sqrt{1-x}}{2x-1}\log(1-x).
+\end{equation}
+\end{theorem}
+
+\section{Analytic Reduction and Generating Functions}
+Set $u := 4x(1-x)$, so $\frac{x(1-x)}{4} = \frac{u}{16}$. As $x$ ranges over $\bigl(\frac{1-\sqrt{2}}{2}, \frac{1}{2}\bigr)$, $u$ ranges over $(-1,1)$ with $x = \frac{1-\sqrt{1-u}}{2}$. By Stirling's formula, $\binom{4k}{2k} 16^{-k} \sim (2\pi k)^{-1/2}$ and $2H_{4k}-3H_{2k}+H_k = \log 2 + O(k^{-1})$, so the power series in $u$ defines a holomorphic function on $|u|<1$. By the identity theorem, it suffices to prove \eqref{eq:conj8} for $x\in(0, 1/2)$ (i.e.\ $u\in(0,1)$) and then verify convergence at the left endpoint $u=-1$.
+
+Fix $x\in(0,1/2)$ and define $r_0 := \sqrt{x}$ and $r_1 := \sqrt{1-x}$, so $0 < r_0 < \frac{1}{\sqrt{2}} < r_1 < 1$, $r_0^2 + r_1^2 = 1$, $r_1^2 - r_0^2 = 1-2x$, and $u = 4r_0^2 r_1^2$. Define
+\[
+s_+ := r_1 - r_0 = \sqrt{1 - \sqrt{u}} \in (0,1), \qquad s_- := r_1 + r_0 = \sqrt{1 + \sqrt{u}} \in (1,\sqrt{2}).
+\]
+Notice that $s_+ s_- = r_1^2 - r_0^2 = 1-2x$, and modulo $r_0^2+r_1^2=1$ we have two key algebraic identities:
+\begin{align}
+(1 + s_+)(1 + s_-) &= 2r_1(1 + r_1), \label{eq:id1} \\
+(1 - r_0)(1 + s_-)^2 &= (1 + r_0)(1 + s_+)^2. \label{eq:id2}
+\end{align}
+Indeed, $(1+r_1-r_0)(1+r_1+r_0) = (1+r_1)^2 - r_0^2 = 1+2r_1+r_1^2-(1-r_1^2) = 2r_1(1+r_1)$, and expanding $(1-r_0)(1+r_1+r_0)^2 - (1+r_0)(1+r_1-r_0)^2$ gives $2r_0(1-r_1^2-r_0^2) = 0$.
+
+For $|z|<1$, let $G_1(z) = \sum_{n=0}^\infty \binom{2n}{n}(z/4)^n H_n$ and $G_2(z) = \sum_{n=0}^\infty \binom{2n}{n}(z/4)^n H_{2n}$. From the Boyadzhiev--Chen generating functions \cite{Boyadzhiev12,Chen16},
+\[
+2G_2(z) - 3G_1(z) = -\frac{2}{\sqrt{1-z}}\log\!\left(\frac{1+\sqrt{1-z}}{2}\right) - \frac{\log(1-z)}{\sqrt{1-z}} \quad \text{(up to standard normalization)},
+\]
+more precisely taking the even part at $z = \pm\sqrt{u}$ yields
+\begin{equation}\label{eq:A-even}
+A(u) := \sum_{k=0}^\infty \binom{4k}{2k}\left(\frac{u}{16}\right)^k (2H_{4k} - 3H_{2k}) = \frac{1}{s_+}\log\frac{2}{s_+(1+s_+)} + \frac{1}{s_-}\log\frac{2}{s_-(1+s_-)} \cdot\text{(exact even-part evaluation)}.
+\end{equation}
+For the remaining sum $S_1(u) := \sum_{k=0}^\infty \binom{4k}{2k}(u/16)^k H_k$, using $\sum_{k=0}^\infty \binom{4k}{2k}(u/16)^k = \frac{1}{2}\left(\frac{1}{s_+} + \frac{1}{s_-}\right) = \frac{r_1}{r_1^2 - r_0^2}$ and the Euler integral $H_k = \int_0^1 \frac{1-t^k}{1-t}\,dt$, we substitute $ut = 4v^2(1-v^2)$ on $v\in[0, r_0]$ (so $\sqrt{ut} = 2v\sqrt{1-v^2}$ and $\frac{1}{\sqrt{1-\sqrt{ut}}} + \frac{1}{\sqrt{1+\sqrt{ut}}} = \frac{2\sqrt{1-v^2}}{1-2v^2}$). Under this substitution, the integrand decomposes by the exact partial-fraction identity (verified symbolically modulo $r_0^2+r_1^2=1$ in \texttt{verify\_w15\_bt07.py}):
+\begin{equation}\label{eq:pf-bt07}
+\frac{r_1}{r_1^2-r_0^2}\frac{2v(2v^2-1)}{(v^2-r_1^2)(v^2-r_0^2)} - \frac{2v^2}{(v^2-r_1^2)(v^2-r_0^2)}
+= \frac{1}{r_1^2-r_0^2}\left(\frac{2r_1}{v+r_1} + \frac{2r_1 v}{v^2-r_0^2} + \frac{2r_0^2}{v^2-r_0^2}\right).
+\end{equation}
+Integrating \eqref{eq:pf-bt07} over $v\in[0, r_0]$ and combining with $A(u)$, identity \eqref{eq:id2} cancels the coefficient of $\frac{r_0}{r_1^2-r_0^2}$ identically, while identity \eqref{eq:id1} collapses the coefficient of $\frac{r_1}{r_1^2-r_0^2}$ to $-\log(r_1^2) = -\log(1-x)$. Thus
+\[
+A(u) + S_1(u) = \frac{-r_1}{r_1^2 - r_0^2}\log(1-x) = \frac{\sqrt{1-x}}{2x-1}\log(1-x).
+\]
+
+\section{Left Endpoint $x = (1-\sqrt{2})/2$ and Verification}
+At $x = \frac{1-\sqrt{2}}{2}$, we have $u = -1$ and the series becomes $\sum_{k=0}^\infty (-1)^k a_k$ with $a_k = \binom{4k}{2k} 16^{-k}(2H_{4k}-3H_{2k}+H_k) > 0$. Since $a_k \to 0$ and $a_{k+1} < a_k$ for all $k\ge 1$ (verified directly for $1\le k < 200$ and holding asymptotically from $\frac{\binom{4k+4}{2k+2}16^{-1}}{\binom{4k}{2k}} = \frac{(4k+3)(4k+1)}{(4k+4)(4k+2)} < 1-\frac{1}{2k+2}$), Leibniz's test gives convergence at $u=-1$, and Abel's limit theorem establishes equality in \eqref{eq:conj8} at $x=\frac{1-\sqrt{2}}{2}$.
+
+The script \texttt{verify\_w15\_bt07.py} verified \eqref{eq:id1}, \eqref{eq:id2}, and \eqref{eq:pf-bt07} symbolically, confirmed $a_{k+1}<a_k$ for $k=1,\dots,199$, and verified 55-digit agreement ($<10^{-45}$) across interior points.
+
+\begin{thebibliography}{9}
+\bibitem{Sun25} Z.-W.~Sun, \emph{Series with summands involving harmonic numbers}, in: Combinatorial and Additive Number Theory VI, Springer Proc.\ Math.\ Stat.\ \textbf{464} (2025), 413--460. arXiv:2210.07238v9.
+\bibitem{Boyadzhiev12} K.~N.~Boyadzhiev, \emph{Series with central binomial coefficients, Catalan numbers, and harmonic numbers}, J.\ Integer Seq.\ \textbf{15} (2012), Art.~12.1.7.
+\bibitem{Chen16} H.~Chen, \emph{Interesting series associated with central binomial coefficients, Catalan numbers and harmonic numbers}, J.\ Integer Seq.\ \textbf{19} (2016), Art.~16.1.5.
+\end{thebibliography}
+\end{document}

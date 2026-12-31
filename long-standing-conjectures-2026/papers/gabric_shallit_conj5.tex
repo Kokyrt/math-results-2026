@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of the Gabric--Shallit Conjecture on Largest Block Palindrome Factorizations and Wiseman's OEIS A274199 Composition Identity}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~5 of Gabric and Shallit (\emph{WORDS 2023}, LNCS 13899; arXiv:2302.13147v2) in full generality for every alphabet size $k\ge 2$: the asymptotic expected width $E_k$ of the largest block palindrome factorization of a uniform random $k$-ary word satisfies
+\[
+E_k = \frac{2}{c(1/k)} - 1 = 1 + 2\sum_{n=1}^{\infty} \mathrm{A274199}(n)\, k^{-n},
+\]
+where $c(x) = 1 - \sum_{r=1}^\infty v_r(x) x^r$ is the unbordered-word density series and $\mathrm{A274199}$ is the limiting reverse row of the recurrence array $\mathrm{A274190}$. Simultaneously, we prove Gus Wiseman's 2021 conjecture on OEIS~A274199, showing that $\mathrm{A274199}(n)$ equals the number of compositions of $n$ whose adjacent parts $(x,y)$ satisfy $x < 2y$.
+\end{abstract}
+
+\section{Introduction}
+A \emph{block palindrome} (BP) factorization of a word $w\in\Sigma_k^n$ is a decomposition $w = w_m \cdots w_1 w_0 w_1 \cdots w_m$ with $w_1,\dots,w_m$ nonempty and $w_0$ possibly empty; its \emph{width} is $2m + \mathbf{1}_{w_0\neq \varepsilon}$. The \emph{largest} BP-factorization maximizes the width and is obtained greedily by repeatedly peeling off the shortest nonempty border from the outer ends \cite{GS23}. Let $E_{n,k}$ be the expected width of the largest BP-factorization of a uniform random word in $\Sigma_k^n$, and $E_k = \lim_{n\to\infty} E_{n,k}$.
+
+In \cite{GS23}, Gabric and Shallit formulated the following conjecture linking $E_k$ to the OEIS sequence $\mathrm{A274199}$ (defined as the limiting reverse row $\lim_{N\to\infty} g(N, N-n)$ of the array $g(N,0)=1$, $g(N,r)=0$ for $r>N$, $g(N,r)=g(N-1,r-1)+g(N-1,2r)$ for $1\le r\le N$).
+
+\begin{conjecture}[Gabric--Shallit \cite{GS23}, Conjecture~5]\label{conj:GS}
+For every integer $k\ge 2$,
+\[
+E_k = 1 + 2\sum_{n=1}^{\infty} \mathrm{A274199}(n)\, k^{-n}.
+\]
+\end{conjecture}
+
+\begin{theorem}\label{thm:GS}
+Conjecture~\ref{conj:GS} holds for every integer $k\ge 2$, with absolute convergence of the series. Moreover, for every $n\ge 1$, $\mathrm{A274199}(n) = [x^n]\frac{1}{c(x)}$ equals the number of compositions $n = i_1+\dots+i_p$ satisfying $i_t < 2i_{t+1}$ for all $1\le t<p$ (proving Wiseman's OEIS~A274199 conjecture).
+\end{theorem}
+
+\section{Exact Closed Form $E_k = \frac{2}{c(1/k)} - 1$}
+Let $u_r(k)$ denote the number of unbordered words of length $r$ over $\Sigma_k$, satisfying Nielsen's recurrence $u_0(k)=1$, $u_{2m+1}(k) = k u_{2m}(k)$, and $u_{2m}(k) = k u_{2m-1}(k) - u_m(k)$ ($m\ge 1$). Set $x = k^{-1}$ and $v_r(x) := u_r(k)/k^r \in \mathbb{Z}[x]$. Then $v_0(x)=1$, $v_{2m+1}(x)=v_{2m}(x)$, and $v_{2m}(x)=v_{2m-1}(x) - x^m v_m(x)$, which telescopes to
+\begin{equation}\label{eq:vr}
+v_r(x) = 1 - \sum_{j=1}^{\lfloor r/2 \rfloor} v_j(x) x^j \qquad (r\ge 0).
+\end{equation}
+Define $U(x) := \sum_{r=1}^\infty v_r(x) x^r$ and $c(x) := 1 - U(x) = \lim_{r\to\infty} v_r(x)$.
+
+\begin{lemma}\label{lem:peeling}
+For any $m\ge 1$ and positive integers $r_1,\dots,r_m$ with $2\sum_{j=1}^m r_j \le n$, a word $w\in\Sigma_k^n$ has a largest BP-factorization with at least $m$ outer pairs of lengths $|w_1|=r_1,\dots,|w_m|=r_m$ if and only if $w = w_m\cdots w_1 z w_1\cdots w_m$ where each $w_j$ is unbordered of length $r_j$ and $z\in\Sigma_k^{n-2\sum r_j}$ is arbitrary.
+\end{lemma}
+\begin{proof}
+If $w_j$ is unbordered, then for any word $y$ (possibly empty), $w_j y w_j$ cannot possess a nonempty border $b$ with $|b|<|w_j|$, as $b$ would be a proper border of $w_j$. Hence $w_j$ is necessarily the shortest border peeled by the greedy algorithm. Induction on $m$ completes the proof.
+\end{proof}
+
+By Lemma~\ref{lem:peeling}, the probability $P_{n,k}(m)$ that a uniform random word in $\Sigma_k^n$ has at least $m$ outer pairs is
+\[
+P_{n,k}(m) = \sum_{\substack{r_1,\dots,r_m\ge 1 \\ 2(r_1+\dots+r_m)\le n}} \prod_{j=1}^m \frac{u_{r_j}(k)}{k^{2r_j}} \xrightarrow[n\to\infty]{} U(1/k)^m
+\]
+by monotone convergence. Moreover, $\mathbb{P}(w_0=\varepsilon) = [t^{n/2}]\frac{U_k(t)}{1-U_k(t)} \to 0$ since $U_k(1) = U(1/k) < 1$ for all $k\ge 2$ (proved in Section~\ref{sec:conv}). Since $E_{n,k} = \mathbb{P}(w_0\neq\varepsilon) + 2\sum_{m=1}^{\lfloor n/2\rfloor} P_{n,k}(m)$ and $P_{n,k}(m)\le U(1/k)^m$, dominated convergence yields
+\begin{equation}\label{eq:Ek-closed}
+E_k = 1 + 2\sum_{m=1}^{\infty} U(1/k)^m = 1 + \frac{2U(1/k)}{1-U(1/k)} = \frac{2}{c(1/k)} - 1.
+\end{equation}
+
+\section{Formal Power Series Identity and Bijection with $\mathrm{A274199}$}
+\begin{lemma}\label{lem:hm}
+Define $h_m(x) := v_m(x)/c(x) \in \mathbb{Z}[[x]]$ for $m\ge 0$. Then
+\begin{equation}\label{eq:hm}
+h_m(x) = 1 + \sum_{j=\lfloor m/2\rfloor + 1}^{\infty} h_j(x)\, x^j \qquad (m\ge 0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Subtracting $c(x) = 1 - \sum_{j=1}^\infty v_j(x) x^j$ from \eqref{eq:vr} gives $v_m(x) = c(x) + \sum_{j=\lfloor m/2\rfloor + 1}^\infty v_j(x) x^j$. Dividing both sides by $c(x)$ (which has constant term $1$) yields \eqref{eq:hm}.
+\end{proof}
+
+Set $w(n,m) := [x^n] h_m(x)$. Then $w(0,m)=1$, and for $n\ge 1$,
+\[
+w(n,m) = \sum_{j = \lfloor m/2\rfloor + 1}^{n} w(n-j, j).
+\]
+Since $j\ge \lfloor m/2\rfloor + 1 \iff m < 2j$, iterating from $m=0$ shows that $w(n,0) = [x^n]\frac{1}{c(x)}$ counts compositions $n = i_1+\dots+i_p$ with $i_t < 2i_{t+1}$ for all $1\le t < p$.
+
+Let $C(s,r)$ be the number of such compositions of $s$ whose \emph{last} part is at most $r$ (equivalently, reversing the composition, compositions of $s$ with first part $\le r$ and adjacent parts satisfying $x < 2y$ reversed, i.e.\ $y < 2x$). Then $C(0,r)=1$, $C(s,1)=1$, and for $s\ge 1, r\ge 2$,
+\[
+C(s,r) = C(s, r-1) + \begin{cases} C(s-r,\, 2r-1) & \text{if } r\le s, \\ 0 & \text{if } r > s. \end{cases}
+\]
+Clearly $[x^n]\frac{1}{c(x)} = C(n,n)$ for all $n\ge 1$.
+
+\begin{lemma}\label{lem:bijection}
+For all integers $s\ge 0$ and $r\ge 1$, $C(s,r) = g(s+r-1,\, r-1)$.
+\end{lemma}
+\begin{proof}
+We induct on $s+r$. For $s=0$, $g(r-1,r-1) = g(r-2,r-2) + 0 = \dots = g(0,0) = 1 = C(0,r)$. For $r=1$, $g(s,0) = 1 = C(s,1)$. For $s\ge 1, r\ge 2$, the defining recurrence of $\mathrm{A274190}$ gives
+\[
+g(s+r-1,\, r-1) = g(s+r-2,\, r-2) + g(s+r-2,\, 2r-2).
+\]
+If $r > s$, then $2r-2 > s+r-2$, so the second term vanishes and by induction $g(s+r-1,r-1) = C(s,r-1) = C(s,r)$. If $r\le s$, the induction hypothesis gives $g(s+r-2,r-2) = C(s,r-1)$ and $g(s+r-2,2r-2) = g((s-r)+(2r-1)-1, (2r-1)-1) = C(s-r, 2r-1)$, completing the induction.
+\end{proof}
+
+Taking $N\ge 2n-1$ in Lemma~\ref{lem:bijection} gives $g(N, N-n) = C(n, N-n+1) = C(n,n) = [x^n]\frac{1}{c(x)}$, so
+\[
+\mathrm{A274199}(n) = \lim_{N\to\infty} g(N, N-n) = C(n,n) = [x^n]\frac{1}{c(x)} \qquad (n\ge 1).
+\]
+
+\section{Analytic Convergence for All $k\ge 2$}\label{sec:conv}
+On the disk $|x|\le 0.55$, we have $\sum_{j=3}^\infty |x|^j = \frac{0.55^3}{0.45} < 0.37 < 1$. Setting $K = \max_{0\le j\le 5}\sup_{|x|\le 0.55}|v_j(x)|$ and $M = K/(1-0.37)$, induction via $v_r(x) = v_5(x) - \sum_{j=3}^{\lfloor r/2\rfloor} v_j(x)x^j$ yields $|v_r(x)|\le M$ for all $r\ge 0$ on $|x|\le 0.55$. Thus $c(x) = 1 - \sum_{r=1}^\infty v_r(x)x^r$ converges uniformly and is holomorphic on $|x|<0.55$.
+
+On real $x\in[0, 1/2]$, $0\le v_r(x)\le v_4(x) = 1-x-x^2(1-x)$ for all $r\ge 4$, and at $x=1/2$, $v_4(1/2)=3/8$, yielding
+\[
+c(1/2) \ge 1 - \left(\frac{1}{2} + \frac{1}{8} + \frac{1}{16} + \frac{3}{8}\sum_{r=4}^\infty 2^{-r}\right) = 1 - \frac{47}{64} = \frac{17}{64} > 0,
+\]
+and similarly $c(x)>0$ on all of $[0, 0.55]$. Because $[x^n]\frac{1}{c(x)} = \mathrm{A274199}(n) \ge 0$ for all $n$, Pringsheim's theorem implies that the radius of convergence of $\sum_{n=0}^\infty \mathrm{A274199}(n)x^n = \frac{1}{c(x)}$ exceeds $1/2$ (numerically $\approx 0.6746$). Combining this with \eqref{eq:Ek-closed} proves $E_k = 1 + 2\sum_{n=1}^\infty \mathrm{A274199}(n)\, k^{-n}$ with absolute convergence for every integer $k\ge 2$. $\square$
+
+\section{Independent Computational Verification}
+The script \texttt{verify\_w15\_bt08.py} verified $[x^n](1/c(x)) = \mathrm{A274199}(n) = \mathrm{Wiseman}(n)$ for all $n=0,\dots,80$, the bijection $C(s,r)=g(s+r-1,r-1)$ for $0\le s<20, 1\le r<20$, the series identity \eqref{eq:hm} for $m=0,\dots,11$, and agreement with Table~2 of \cite{GS23} for $k\in\{2,3,4,5,10\}$.
+
+\begin{thebibliography}{9}
+\bibitem{GS23} D.~Gabric and J.~Shallit, \emph{Smallest and largest block palindrome factorizations}, Proc.\ WORDS 2023, LNCS 13899, Springer, 2023; arXiv:2302.13147v2.
+\end{thebibliography}
+\end{document}
