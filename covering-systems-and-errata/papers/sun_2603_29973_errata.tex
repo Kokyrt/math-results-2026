@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{mathptmx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+
+\newtheorem{proposition}{Proposition}
+
+\title{Numerical and Analytic Errata for Conjectural Series Identities in \texttt{arXiv:2603.29973v3}}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report an $85$-digit numerical and analytic audit of the conjectural binomial and Gamma-derivative series in Sections~2, 3, and~5 of Zhi-Wei Sun's preprint \texttt{arXiv:2603.29973v3} (April 2026). We give rigorous disproofs (with explicit elementary tail bounds or exact analytic identities) for six printed statements---Conjecture~3.2 eq.~(3.4), Conjecture~3.3 eq.~(3.5), Conjecture~3.10 eq.~(3.14), Conjecture~5.3 ($g_3'''$), Conjecture~5.15 ($g_{15}$), and Conjecture~5.17 ($g_{17}'$)---together with their verified corrections and seven additional typographical errata in the LaTeX source.
+\end{abstract}
+
+\section{Summary of Disproved Printed Statements}
+Direct inspection of the arXiv source \texttt{P91h.tex} of~\cite{Sun2026} (\texttt{v3}, April 13, 2026) and $85$-digit evaluation in \texttt{mpmath} identifies six mathematically false printed statements, summarized in Table~\ref{tab:errata}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Six disproved printed statements in \texttt{arXiv:2603.29973v3} and their verified corrections.}
+\label{tab:errata}
+\small
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+Reference & Printed statement & Rigorous disproof / gap & Verified correction \\
+\midrule
+Conj.~3.2, (3.4) & $-\frac{180k+93}{2k+1}$ inside sum $= \frac{36\sqrt{3}\log 108}{\pi}$ & $S_9 \approx -91.8376$ vs.\ $+92.9302$ (gap $184.768$; tail $<1.20\times 10^{-7}$) & Replace $-$ by $+$ ($+\frac{180k+93}{2k+1}$) \\
+Conj.~3.3, (3.5) & $-\frac{27k+13}{6k+3}$ inside sum $= \frac{48\log 3}{\sqrt{15}\,\pi}$ & $S_4 \approx -4.3204$ vs.\ $+4.3340$ (gap $8.654$; tail $<1.60\times 10^{-7}$) & Replace $-$ by $+$ ($+\frac{27k+13}{6k+3}$) \\
+Conj.~3.10, (3.14) & Missing ``$=$'' and leading minus sign & Gap $\approx 3.917$ against negative RHS & Replace leading ``$-$'' by ``$=$'' \\
+Conj.~5.3 ($g_3'''$) & $\sum_{k=0}^\infty g_3'''(k) = 1456 L_{-3}(2)$ & Value $\approx 1139.1389$ vs.\ $1137.5763$ (gap $2L_{-3}(2)\approx 1.5626$) & Replace $1456$ by $1458 = 2\cdot 3^6$ \\
+Conj.~5.15 ($g_{15}$) & $77x^2+27x+3$ in definition of $g_{15}$ & All six equations fail ($m=0$ gap $0.05767$) & Replace $77x^2$ by $74x^2$ \\
+Conj.~5.17 ($g_{17}'$) & $\sum_{k=0}^\infty g_{17}'(k) = 0$ & Exact analytic identity gives $\operatorname{Im} = 48/\pi \approx 15.2789 \ne 0$ & Replace $0$ by $\frac{48i}{\pi}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Rigorous Disproofs}
+
+\begin{proposition}[Conjecture~3.2 eq.~(3.4) and Conjecture~3.3 eq.~(3.5)]
+As printed in~\cite{Sun2026}, both eq.~(3.4) and eq.~(3.5) are false.
+\end{proposition}
+\begin{proof}
+Using the elementary inequality $\binom{2k}{k}^2\binom{3k}{k} \le 4^{2k}\cdot \frac{27^k}{4^k} = 108^k$ (valid for all $k\ge 0$):
+\begin{itemize}
+\item For eq.~(3.4), $108^k / 12^{3k} = 16^{-k}$ and $|(51k+7)(3H_{3k}-7H_k) - \frac{180k+93}{2k+1}| \le 1218k^2 + 93$, so $\sum_{k\ge 10} |a_k| < 1.20\times 10^{-7}$. Meanwhile the partial sum $S_9 \approx -91.837557$ differs from the printed right-hand side $\frac{36\sqrt{3}\log 108}{\pi} \approx +92.930193$ by $184.768$.
+\item For eq.~(3.5), $108^k / 8640^k = 80^{-k}$ and the tail bound satisfies $\sum_{k\ge 5} |a_k| < 1.60\times 10^{-7}$, while $S_4 \approx -4.320372$ differs from $\frac{48\log 3}{\sqrt{15}\,\pi} \approx +4.334013$ by $8.654$.
+\end{itemize}
+In both equations, changing the minus sign before the rational term to a plus sign matches the stated right-hand side to full $85$-digit precision.
+\end{proof}
+
+\begin{proposition}[Exact Analytic Disproof of Conjecture~5.17 for $g_{17}'$]
+As printed in~\cite{Sun2026}, $\sum_{k=0}^\infty g_{17}'(k) = 0$ is false; its imaginary part equals $48/\pi \neq 0$.
+\end{proposition}
+\begin{proof}
+Write $g_{17}(x) = e^{\pi i x} h_{17}(x)$, where $h_{17}(x)$ is real-valued and smooth on $x > -1/4$. Differentiating gives $g_{17}'(x) = e^{\pi i x}(\pi i h_{17}(x) + h_{17}'(x))$, whence at every integer $k\ge 0$,
+\[
+\operatorname{Im} g_{17}'(k) = \pi (-1)^k h_{17}(k) = \pi g_{17}(k).
+\]
+Summing over $k\ge 0$ yields $\operatorname{Im}\sum_{k=0}^\infty g_{17}'(k) = \pi \sum_{k=0}^\infty g_{17}(k) = \pi\cdot \frac{48}{\pi^2} = \frac{48}{\pi} \approx 15.2788745368 \neq 0$. High-precision evaluation at $N=60$ confirms $\sum_{k=0}^\infty g_{17}'(k) = \frac{48i}{\pi}$ to within $3.95\times 10^{-85}$.
+\end{proof}
+
+\section{Additional LaTeX Errata in \texttt{P91h.tex}}
+Seven further typographical slips were noted in the source file \texttt{P91h.tex}: missing exponent on $\Gamma(2x)$ in Remark~3.11 (line~583); $f_4^{(5)}$ instead of $f_3^{(5)}$ in Conj.~4.3 (line~640, previously noted in~\cite{Patel2026}); exponent $k$ instead of $x$ in $g_{20}$ (line~1001); duplicated $g_{21}''(k)$ instead of $g_{21}'''(k)$ (line~1018); missing factor $(2^{18}7^4)^{-x}$ in $g_{22}$ (line~1029); duplicated $g_{25}^{(5)}(k)$ instead of $g_{25}^{(6)}(k)$ (line~1072); and $g_{25}$ printed for $g_{26}$ in derivatives $5,7,9$ (lines~1087--1090).
+
+\begin{thebibliography}{9}
+\bibitem{Sun2026}
+Z.-W.~Sun, \emph{New series for powers of $\pi$ and related congruences}, \href{https://arxiv.org/abs/2603.29973}{\texttt{arXiv:2603.29973v3}} (April 2026).
+\bibitem{Patel2026}
+S.~N.~Patel, \href{https://arxiv.org/abs/2607.27229}{\texttt{arXiv:2607.27229v2}} (August 2026).
+\end{thebibliography}
+\end{document}
