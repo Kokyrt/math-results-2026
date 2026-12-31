@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ii}{\mathrm{i}}
+
+\title{Maximising the Largest Hermitian Eigenvalue of a Tournament}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an $n$-tournament $T$ with Hermitian adjacency matrix $A(T) = (J - I) + \ii S$, Sahoo (\texttt{arXiv:2612.48747}) conjectured that the largest eigenvalue satisfies $\lambda_1(T) \le \lambda_1(T_n) = \cot\frac{\pi}{4n} - 1$, with equality if and only if $T$ is transitive. We prove this conjecture for all $n \ge 1$ by exploiting the sign-flip invariance of the skew-symmetric Rayleigh contribution $Q(x) = 2\sum_{p<q}|\operatorname{Im}(\bar x_p x_q)|$, which forces every maximiser of the variational functional $F(x)$ into an open half-plane with no zero coordinates.
+\end{abstract}
+
+\section{Introduction}
+Let $T$ be a tournament on $n \ge 1$ vertices with skew-symmetric adjacency matrix $S = (s_{pq})$, where $s_{pq} = +1$ if $p \to q$, $s_{pq} = -1$ if $q \to p$, and $s_{pp} = 0$. Following Sahoo~\cite{Sahoo2026}, consider the Hermitian adjacency matrix
+\[
+A(T) := (J - I) + \ii S,
+\]
+whose $(p,q)$-entry is $1+\ii$ if $p \to q$, $1-\ii$ if $q \to p$, and $0$ if $p=q$. Let $\lambda_1(T)$ denote the largest eigenvalue of $A(T)$, and let $T_n$ denote the transitive $n$-tournament ($p \to q \iff p < q$).
+
+Sahoo~\cite[Theorem~\texttt{thm:trans}(b), Proposition~\texttt{prop:transvec}, Proposition~\texttt{prop:var}]{Sahoo2026} established that:
+\begin{enumerate}
+    \item $\lambda_1(T_n) = \cot\frac{\pi}{4n} - 1$ is a simple eigenvalue of $A(T_n)$, with unit eigenvector
+    \[
+    x^\star := n^{-1/2}(\zeta, \zeta^2, \dots, \zeta^n)^\top, \qquad \zeta := e^{-\ii\pi/(2n)};
+    \]
+    \item the maximum $M_n := \max_{T} \lambda_1(T)$ over all $n$-tournaments admits the variational characterization
+    \begin{equation}\label{eq:var}
+    M_n = \max_{|x|=1} F(x), \qquad F(x) := |\mathbf{1}^\top x|^2 - 1 + Q(x), \qquad Q(x) := 2\sum_{1 \le p < q \le n} |\operatorname{Im}(\bar x_p x_q)|,
+    \end{equation}
+    where $\mathbf{1} = (1,\dots,1)^\top \in \mathbb{C}^n$ and $|x| = (\sum_{p=1}^n |x_p|^2)^{1/2}$.
+\end{enumerate}
+In~\cite[Conjecture~\texttt{conj:ext}]{Sahoo2026}, Sahoo conjectured that $T_n$ uniquely maximises $\lambda_1(T)$:
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 1$ and every $n$-tournament $T$,
+\[
+\lambda_1(T) \le \lambda_1(T_n) = \cot\frac{\pi}{4n} - 1,
+\]
+with equality if and only if $T$ is transitive. Equivalently, $F(x) \le F(x^\star)$ for every unit vector $x \in \mathbb{C}^n$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+For $n = 1$, the unique tournament $T_1$ is transitive with $\lambda_1(T_1) = 0 = \cot\frac{\pi}{4} - 1$ and $F(x) = 0$ for all $|x|=1$. Assume $n \ge 2$ henceforth. Since the unit sphere $\mathbb{S}^{2n-1} \subset \mathbb{C}^n$ is compact and $F$ is continuous, $M_n = \max_{|x|=1} F(x)$ is attained.
+
+\begin{lemma}[Open right half-plane]\label{lem:rhp}
+Let $x \in \mathbb{S}^{2n-1}$ maximise $F$, rotated by a global phase $e^{\ii\theta}$ so that $S := \mathbf{1}^\top x \in \mathbb{R}_{\ge 0}$. Then every nonzero coordinate $x_k$ satisfies $\operatorname{Re}(x_k) > 0$, and in particular $S > 0$.
+\end{lemma}
+\begin{proof}
+Global phase rotation $x \mapsto e^{\ii\theta} x$ leaves $|x|$, $|\mathbf{1}^\top x|$, and $Q(x)$ invariant, so the rotated vector still maximises $F$. Suppose $x_k \ne 0$ and $\operatorname{Re}(x_k) \le 0$ for some $k \in \{1,\dots,n\}$. Let $x' \in \mathbb{S}^{2n-1}$ be obtained from $x$ by replacing $x_k$ with $-x_k$ and leaving all other coordinates unchanged. For every $q \ne k$,
+\[
+|\operatorname{Im}(\overline{(-x_k)} x_q)| = |-\operatorname{Im}(\bar x_k x_q)| = |\operatorname{Im}(\bar x_k x_q)|,
+\]
+so $Q(x') = Q(x)$. On the other hand, $\mathbf{1}^\top x' = S - 2x_k$, whence
+\[
+F(x') - F(x) = |S - 2x_k|^2 - S^2 = -4S\operatorname{Re}(x_k) + 4|x_k|^2 > 0,
+\]
+since $S \ge 0$, $\operatorname{Re}(x_k) \le 0$, and $|x_k| > 0$. This contradicts the maximality of $x$. Because $|x|=1$, at least one entry $x_j$ is nonzero, so $S = \sum_{p=1}^n \operatorname{Re}(x_p) \ge \operatorname{Re}(x_j) > 0$.
+\end{proof}
+
+\begin{lemma}[No zero coordinates]\label{lem:nonzero}
+Every maximiser $x \in \mathbb{S}^{2n-1}$ of $F$ satisfies $x_k \ne 0$ for all $k \in \{1,\dots,n\}$.
+\end{lemma}
+\begin{proof}
+Rotate $x$ so that $S := \mathbf{1}^\top x > 0$ (Lemma~\ref{lem:rhp}), and suppose $x_k = 0$ for some $k$. For $\varepsilon > 0$, define $x(\varepsilon) := (x + \varepsilon e_k)/\sqrt{1+\varepsilon^2} \in \mathbb{S}^{2n-1}$, where $e_k$ is the $k$-th standard basis vector. Since $\mathbf{1}^\top(x + \varepsilon e_k) = S + \varepsilon$ and $x_k = 0$ implies
+\[
+Q(x + \varepsilon e_k) = Q(x) + 2\varepsilon \sum_{q \ne k} |\operatorname{Im}(x_q)|,
+\]
+we obtain
+\begin{align*}
+F(x(\varepsilon)) - F(x)
+&= \frac{(S+\varepsilon)^2 + Q(x) + 2\varepsilon\sum_{q\ne k}|\operatorname{Im}(x_q)|}{1+\varepsilon^2} - \bigl(S^2 + Q(x)\bigr) \\
+&= \frac{\varepsilon}{1+\varepsilon^2}\left(2S + 2\sum_{q\ne k}|\operatorname{Im}(x_q)| - \varepsilon\bigl(S^2 + Q(x) - 1\bigr)\right).
+\end{align*}
+Because $S > 0$, the parenthetical factor is strictly positive for all sufficiently small $\varepsilon > 0$, giving $F(x(\varepsilon)) > F(x)$ and contradicting the maximality of $x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $x^\circ \in \mathbb{S}^{2n-1}$ maximise $F$, rotated so that $\mathbf{1}^\top x^\circ > 0$. By Lemmas~\ref{lem:rhp} and~\ref{lem:nonzero}, every entry $x_p^\circ$ is nonzero with $\operatorname{Re}(x_p^\circ) > 0$, so its argument satisfies $\phi_p := \arg(x_p^\circ) \in (-\frac{\pi}{2}, \frac{\pi}{2})$. Relabel the coordinates so that
+\[
+\frac{\pi}{2} > \phi_1 \ge \phi_2 \ge \cdots \ge \phi_n > -\frac{\pi}{2},
+\]
+and let $T'$ be the transitive tournament on $\{1,\dots,n\}$ with $p \to q$ whenever $p < q$ (so $s'_{pq} = +1$ for all $p < q$, and $T' \cong T_n$). For every $1 \le p < q \le n$, we have $\phi_q - \phi_p \in (-\pi, 0]$, so $\sin(\phi_q - \phi_p) \le 0$ and
+\[
+\operatorname{Im}(\bar x_p^\circ x_q^\circ) = |x_p^\circ||x_q^\circ|\sin(\phi_q - \phi_p) \le 0.
+\]
+Hence $-s'_{pq}\operatorname{Im}(\bar x_p^\circ x_q^\circ) = |\operatorname{Im}(\bar x_p^\circ x_q^\circ)|$ for all $p < q$. Evaluating the Rayleigh quotient of $A(T')$ at $x^\circ$ gives
+\[
+M_n = F(x^\circ) = (x^\circ)^* A(T') x^\circ \le \lambda_1(T') = \lambda_1(T_n) \le M_n.
+\]
+Thus $M_n = \lambda_1(T_n) = \cot\frac{\pi}{4n} - 1$. Since $F(x^\star) = (x^\star)^* A(T_n) x^\star = \lambda_1(T_n)$, this is equivalent to $F(x) \le F(x^\star)$ for all unit vectors $x \in \mathbb{C}^n$.
+
+It remains to characterize equality. Clearly $\lambda_1(T) = \lambda_1(T_n)$ if $T$ is transitive. Conversely, suppose $T$ is an $n$-tournament with $\lambda_1(T) = \lambda_1(T_n) = M_n$, and let $x \in \mathbb{S}^{2n-1}$ be a unit eigenvector of $A(T)$ for $\lambda_1(T)$, rotated so that $\mathbf{1}^\top x \ge 0$. Then
+\[
+M_n = \lambda_1(T) = x^* A(T) x = |\mathbf{1}^\top x|^2 - 1 - 2\sum_{p<q} s_{pq}\operatorname{Im}(\bar x_p x_q) \le F(x) \le M_n.
+\]
+Therefore:
+\begin{enumerate}
+    \item[(i)] $x$ maximises $F$ on $\mathbb{S}^{2n-1}$; and
+    \item[(ii)] $s_{pq}\operatorname{Im}(\bar x_p x_q) \le 0$ for all $1 \le p < q \le n$.
+\end{enumerate}
+By Lemmas~\ref{lem:rhp} and~\ref{lem:nonzero}, every entry of $x$ is nonzero with $\phi_p := \arg(x_p) \in (-\frac{\pi}{2}, \frac{\pi}{2})$. Relabel the vertices of $T$ so that $\frac{\pi}{2} > \phi_1 \ge \dots \ge \phi_n > -\frac{\pi}{2}$, and let $T'$ be the transitive tournament with $p \to q$ for all $p < q$. As above, $x^* A(T') x = F(x) = M_n = \lambda_1(T')$. Since $A(T')$ is Hermitian, $x$ is a unit eigenvector of $A(T')$ for its largest eigenvalue $\lambda_1(T')$. Because $\lambda_1(T') = \lambda_1(T_n)$ is simple with unit eigenvector $x^\star$, there exists $\gamma \in \mathbb{R}$ such that $x = e^{\ii\gamma} x^\star$. Consequently, for every pair $1 \le p < q \le n$,
+\[
+\bar x_p x_q = \frac{1}{n}\zeta^{q-p} = \frac{1}{n} e^{-\ii(q-p)\pi/(2n)} \implies \operatorname{Im}(\bar x_p x_q) = -\frac{1}{n}\sin\frac{(q-p)\pi}{2n} < 0,
+\]
+since $0 < \frac{(q-p)\pi}{2n} < \frac{\pi}{2}$. Condition~(ii) therefore forces $s_{pq} = +1$ for all $1 \le p < q \le n$, so $T = T'$ is transitive.
+\end{proof}
+
+\begin{remark}
+The accompanying script \texttt{verify\_bt8\_sahoo\_2612\_48747.py} numerically verifies the transitive spectrum and simplicity gap for $n \le 30$, the sign-flip and zero-entry identities of Lemmas~\ref{lem:rhp}--\ref{lem:nonzero}, and the theorem exhaustively over all $2^{\binom{n}{2}}$ labelled tournaments for $n \le 5$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Sahoo2026}
+G.~Sahoo,
+\emph{Hermitian spectra and determinants of tournaments},
+arXiv:2612.48747 [math.CO], December 2026.
+\end{thebibliography}
+
+\end{document}

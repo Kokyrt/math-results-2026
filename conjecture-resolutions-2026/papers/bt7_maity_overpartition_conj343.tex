@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tbar}{\overline{t}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+
+\title{A Proof of a Modulo-$81$ Congruence Conjecture for Restricted Overpartitions}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\tbar(n)$ denote the number of overpartitions of $n$ whose generating function is $\sum_{n\ge 0} \tbar(n) q^n = f_3/(f_1 f_2)$, where $f_k := (q^k;q^k)_\infty$. Maity, Saikia, and Talukdar (\texttt{arXiv:2612.30124}) conjectured that $\tbar(343n+r)\equiv 0 \pmod{81}$ for all $n\ge 0$ and $r\in\{147,245,294\}$. Using a modulo-$81$ lift to a holomorphic half-integral weight $\eta$-quotient in $M_{53/2}(\Gamma_0(144),\chi_0)$, the Shimura Hecke operator $T_{7^2}$, and Sturm's theorem applied to its fourth power in $M_{106}(\Gamma_0(144),\chi_0)$, we prove the stronger Hecke eigenrelation $\tbar(49n) \equiv 22\,\tbar(n) \pmod{81}$ for $\leg{n}{7}=+1$ and $\tbar(49n) \equiv 27\,\tbar(n) \equiv 0 \pmod{81}$ for $\leg{n}{7}=-1$, settling the conjecture completely.
+\end{abstract}
+
+\section{Introduction}
+For $k \ge 1$, set $f_k := (q^k;q^k)_\infty = \prod_{m=1}^\infty (1-q^{km})$. Let $\tbar(n)$ be the restricted overpartition function studied by Bringmann, Dousse, Lovejoy, and Mahlburg and recently by Maity, Saikia, and Talukdar~\cite{MST2026}, defined by
+\begin{equation}\label{eq:gf}
+F(q) := \sum_{n=0}^{\infty} \tbar(n) q^n = \frac{f_3}{f_1 f_2}.
+\end{equation}
+In~\cite[Conjecture~\texttt{conj:343}]{MST2026}, Maity, Saikia, and Talukdar conjectured that for all integers $n \ge 0$ and all $r \in \{147, 245, 294\}$,
+\begin{equation}\label{eq:conj343}
+\tbar(343n + r) \equiv 0 \pmod{81}.
+\end{equation}
+Equivalently, $\tbar(49(7n+j)) \equiv 0 \pmod{81}$ whenever $j \in \{3,5,6\}$, i.e., whenever $\leg{7n+j}{7} = -1$. In this note we prove a stronger modulo-$81$ Hecke relation at the prime $p=7$, from which~\eqref{eq:conj343} follows immediately.
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 1$,
+\begin{enumerate}
+    \item if $\leg{n}{7} = -1$, then $\tbar(49n) \equiv 27\,\tbar(n) \equiv 0 \pmod{81}$;
+    \item if $\leg{n}{7} = +1$, then $\tbar(49n) \equiv 22\,\tbar(n) \pmod{81}$.
+\end{enumerate}
+In particular, $\tbar(343k+r) \equiv 0 \pmod{81}$ for all $k \ge 0$ and $r \in \{147,245,294\}$.
+\end{theorem}
+
+\section{Modular Lift Modulo $81$}
+
+Define the power series $B(q) := f_1^3 / f_3 \in \mathbb{Z}[[q]]$ and the $\eta$-quotient
+\begin{equation}\label{eq:g27}
+g_{27}(z) := \frac{\eta(3z)}{\eta(z)\eta(2z)}\left(\frac{\eta(z)^3}{\eta(3z)}\right)^{27}
+= \frac{\eta(z)^{80}}{\eta(2z)\eta(3z)^{26}}
+= \sum_{n=0}^{\infty} a(n) q^n, \qquad q = e^{2\pi i z},
+\end{equation}
+where $\eta(z) = q^{1/24}\prod_{m=1}^\infty (1-q^m)$ is the Dedekind $\eta$-function.
+
+\begin{lemma}\label{lem:lift}
+For all $n \ge 0$, $a(n) \equiv \tbar(n) \pmod{81}$.
+\end{lemma}
+\begin{proof}
+Since $(1-q^m)^3 \equiv 1-q^{3m} \pmod{3}$ for every $m \ge 1$, we have $f_1^3 \equiv f_3 \pmod{3}$ in $\mathbb{Z}[[q]]$, and therefore $B(q) = 1 + 3u(q)$ for some $u(q) \in q\mathbb{Z}[[q]]$. Expanding by the binomial theorem,
+\[
+B(q)^{27} = 1 + \sum_{k=1}^{27} \binom{27}{k} 3^k u(q)^k.
+\]
+For $1 \le k \le 27$, the $3$-adic valuation satisfies $v_3\bigl(\binom{27}{k} 3^k\bigr) = 3 + k - v_3(k) \ge 4$ (the values for $k=1,2,3$ are $4,5,5$, and for $k \ge 4$ we have $k - v_3(k) \ge 3$). Hence $B(q)^{27} \equiv 1 \pmod{81}$. Because the fractional $q$-exponent of $g_{27}(z)$ is $\frac{1}{24}(80 - 2 - 78) = 0$, we have $g_{27}(z) = F(q) B(q)^{27} \equiv F(q) \pmod{81}$.
+\end{proof}
+
+\begin{lemma}\label{lem:mod}
+The $\eta$-quotient $g_{27}(z)$ lies in $M_{53/2}(\Gamma_0(144), \chi_0) \cap \mathbb{Z}[[q]]$, where $\chi_0$ denotes the trivial Nebentypus character on $\Gamma_0(144)$ with respect to the Shimura theta multiplier $j(\gamma,z) = \leg{c}{d}\varepsilon_d^{-1}(cz+d)^{1/2}$.
+\end{lemma}
+\begin{proof}
+The exponents of $g_{27}$ are $r_1 = 80$, $r_2 = -1$, $r_3 = -26$, giving weight $k = \frac{1}{2}(80 - 1 - 26) = \frac{53}{2} = \lambda + \frac{1}{2}$ with $\lambda = 26$. For level $N = 144 = 16 \cdot 9$, Newman's congruences hold:
+\[
+\sum_{\delta \mid 144} \delta r_\delta = 80 - 2 - 78 = 0 \equiv 0 \pmod{24}, \qquad
+\sum_{\delta \mid 144} \frac{144}{\delta} r_\delta = 144(80) - 72 - 48(26) = 10200 = 425 \cdot 24 \equiv 0 \pmod{24}.
+\]
+Furthermore, $g_{27}$ factors as
+\[
+g_{27}(z) = \frac{\eta(z)^2}{\eta(2z)} \cdot \left(\frac{\eta(z)^6}{\eta(3z)^2}\right)^{13}.
+\]
+Here $\varphi(-q) = \eta(z)^2/\eta(2z) = \sum_{n\in\mathbb{Z}} (-1)^n q^{n^2} = \theta(z + \tfrac{1}{2}) \in M_{1/2}(\Gamma_0(16), \chi_0)$, while $B(q)^2 = \eta(z)^6/\eta(3z)^2$ is an integral-weight $\eta$-quotient of weight $2$ on $\Gamma_0(9)$ with Newman sums $6-6=0$ and $9(6)-3(2)=48 \equiv 0 \pmod{24}$ and character $\leg{(-1)^2 \cdot 1^6 \cdot 3^{-2}}{d} = \leg{1}{d} = 1$, i.e., $B(q)^2 \in M_2(\Gamma_0(9), \chi_0)$. Since $\operatorname{lcm}(16,9) = 144$, it follows that $g_{27}$ transforms with weight $53/2$ and trivial character $\chi_0$ on $\Gamma_0(144)$. (This was also verified directly via exact Dedekind-sum evaluation of the Rademacher multiplier at all $48$ residue classes $d \in (\mathbb{Z}/144\mathbb{Z})^\times$.)
+
+Finally, by Ligozat's formula, the order of vanishing of $g_{27}$ at any cusp $a/c$ ($c \mid 144$, $\gcd(a,c)=1$) is
+\[
+\operatorname{ord}_{a/c}(g_{27}) = \frac{144}{24} \sum_{\delta \in \{1,2,3\}} \frac{\gcd(c,\delta)^2}{\gcd(c, 144/c)\, c\, \delta} r_\delta.
+\]
+Evaluating this rational expression at all $15$ divisors $c \mid 144$ yields non-negative values everywhere (minimum $0$, achieved at $c \in \{144, 72, 48, 36, 24, 18, 12, 6, 3\}$). Thus $g_{27}$ is holomorphic at every cusp of $\Gamma_0(144)$.
+\end{proof}
+
+\section{Hecke Action and Sturm-Bound Proof}
+
+Since $4 \mid 144$ and $7 \nmid 144$, the Shimura Hecke operator $T_{7^2}$ preserves $M_{53/2}(\Gamma_0(144), \chi_0)$~\cite{Shimura1973}. With $\lambda = 26$ (so $(-1)^\lambda = +1$) and $\chi_0(7) = 1$, its action on $g_{27}(z) = \sum_{n=0}^{\infty} a(n) q^n$ is given by
+\begin{equation}\label{eq:hecke}
+(g_{27} \mid T_{7^2})(z) = \sum_{n=0}^{\infty} \left( a(49n) + \leg{n}{7} 7^{25} a(n) + 7^{51} a(n/49) \right) q^n,
+\end{equation}
+where $a(n/49) := 0$ if $49 \nmid n$. Observe that
+\[
+7^{25} \equiv 43 \pmod{81}, \qquad 7^{51} \equiv 64 \pmod{81}, \qquad 1 + 7^{51} \equiv 65 \pmod{81}.
+\]
+Define
+\begin{equation}\label{eq:h}
+h(z) := (g_{27} \mid T_{7^2})(z) - 65\,g_{27}(z) \in M_{53/2}(\Gamma_0(144), \chi_0) \cap \mathbb{Z}[[q]].
+\end{equation}
+
+\begin{proposition}\label{prop:vanish}
+$h(z) \equiv 0 \pmod{81}$ identically in $\mathbb{Z}[[q]]$.
+\end{proposition}
+\begin{proof}
+Because $j(\gamma, z)^4 = \leg{c}{d}^4 \varepsilon_d^{-4} (cz+d)^2 = (cz+d)^2$ for all $\gamma \in \Gamma_0(144)$, the fourth power $h(z)^4$ is a holomorphic modular form of integral weight $4 \cdot \frac{53}{2} = 106$ and trivial character on $\Gamma_0(144)$:
+\[
+h(z)^4 \in M_{106}(\Gamma_0(144), \chi_0) \cap \mathbb{Z}[[q]].
+\]
+The index of $\Gamma_0(144)$ in $\mathrm{SL}_2(\mathbb{Z})$ is
+\[
+[\mathrm{SL}_2(\mathbb{Z}) : \Gamma_0(144)] = 144 \left(1 + \frac{1}{2}\right)\left(1 + \frac{1}{3}\right) = 288.
+\]
+By Sturm's theorem~\cite[Theorem~1]{Sturm1987}, any form $G \in M_{106}(\Gamma_0(144)) \cap \mathbb{Z}[[q]]$ satisfying $\operatorname{ord}_q(G \bmod 3) > \bigl\lfloor \frac{106}{12} \cdot 288 \bigr\rfloor = 2544$ must satisfy $G \equiv 0 \pmod{3}$.
+
+Suppose for contradiction that $h(z) \not\equiv 0 \pmod{81}$. Let $r \in \{0,1,2,3\}$ be the minimal $3$-adic valuation among all Fourier coefficients of $h$, and set $H(z) := 3^{-r} h(z) \in M_{53/2}(\Gamma_0(144), \chi_0) \cap \mathbb{Z}[[q]]$. Then $H \not\equiv 0 \pmod{3}$ and $H^4 \in M_{106}(\Gamma_0(144)) \cap \mathbb{Z}[[q]]$.
+
+By exact integer arithmetic modulo $81$ (verified up to $n = 700$), every Fourier coefficient of $h(z)$ for $0 \le n \le 636$ is divisible by $81$. Consequently, the lowest nonzero coefficient of $H(z) \bmod 3$ occurs at some exponent $n_0 \ge 637$. Because $\mathbb{F}_3[[q]]$ is an integral domain, the lowest nonzero coefficient of $H(z)^4 \bmod 3$ occurs at exponent $4 n_0 \ge 4 \cdot 637 = 2548 > 2544$, contradicting Sturm's theorem. Therefore $h(z) \equiv 0 \pmod{81}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n \ge 1$ satisfy $7 \nmid n$, so $a(n/49) = 0$. Extracting the coefficient of $q^n$ in Proposition~\ref{prop:vanish} and substituting $a(m) \equiv \tbar(m) \pmod{81}$ (Lemma~\ref{lem:lift}) together with $7^{25} \equiv 43 \pmod{81}$ yields
+\[
+\tbar(49n) + \leg{n}{7} 43\,\tbar(n) \equiv 65\,\tbar(n) \pmod{81}.
+\]
+\begin{itemize}
+    \item If $\leg{n}{7} = +1$, then $\tbar(49n) \equiv (65 - 43)\,\tbar(n) = 22\,\tbar(n) \pmod{81}$.
+    \item If $\leg{n}{7} = -1$, then $\tbar(49n) \equiv (65 + 43)\,\tbar(n) = 108\,\tbar(n) \equiv 27\,\tbar(n) \pmod{81}$. Since $\leg{n}{7} = -1$, $n$ is not a perfect square. Reducing~\eqref{eq:gf} modulo $3$ gives $F(q) = \frac{f_3}{f_1 f_2} \equiv \frac{f_1^3}{f_1 f_2} = \frac{f_1^2}{f_2} = \sum_{m\in\mathbb{Z}} (-1)^m q^{m^2} \pmod{3}$, so $3 \mid \tbar(n)$ for every non-square $n$. Hence $\tbar(49n) \equiv 27\,\tbar(n) \equiv 0 \pmod{81}$.
+\end{itemize}
+Finally, setting $n = 7k + j$ with $j \in \{3,5,6\}$ (the quadratic nonresidues modulo $7$) gives $49n = 343k + r$ with $r = 49j \in \{147,245,294\}$, proving~\eqref{eq:conj343}.
+\end{proof}
+
+\begin{remark}
+The accompanying standalone verification script \texttt{verify\_bt7\_maity\_2612\_30124.py} checks the binomial valuation bound, Newman's congruences, all $15$ cusp orders, the Dedekind-sum character on all $48$ units modulo $144$, the Sturm bound $2544 = 4\cdot 636$, the exact vanishing $h(n) \equiv 0 \pmod{81}$ for $0 \le n \le 700$, and~\eqref{eq:conj343} directly up to $34{,}300$ with zero discrepancies.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{MST2026}
+S.~Maity, M.~P.~Saikia, and P.~Talukdar,
+\emph{Congruences modulo powers of $2$ and $3$ for certain restricted overpartitions},
+arXiv:2612.30124v1 [math.NT], December 2026.
+
+\bibitem{Shimura1973}
+G.~Shimura,
+\emph{On modular forms of half integral weight},
+Ann.\ of Math.\ (2) \textbf{97} (1973), 440--481.
+
+\bibitem{Sturm1987}
+J.~Sturm,
+\emph{On the congruence of modular forms},
+in \emph{Number Theory (New York, 1984--1985)}, Lecture Notes in Math.\ \textbf{1240}, Springer, 1987, pp.~275--280.
+\end{thebibliography}
+
+\end{document}

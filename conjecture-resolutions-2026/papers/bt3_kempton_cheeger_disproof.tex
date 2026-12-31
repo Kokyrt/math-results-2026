@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{25,65,120}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Counterexamples to the Nordhaus--Gaddum Cheeger Constant Conjecture of Kempton, Muthuprakash, and Zaitzeff}}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~1 of M.~Kempton, S.~Muthuprakash, and X.~Zaitzeff (\emph{Nordhaus--Gaddum upper bounds for graph connectivity parameters}, arXiv:2606.12751, 2026), which asserts that for every $n$-vertex graph $G \neq S_n$, $\max\{h(G), h(G^c)\} \le h(K_3 \vee E_{n-3})$, where $h(G)$ denotes the Cheeger constant (conductance). By exact computation of $h(K_n)$ and $h(K_3 \vee E_{n-3})$, we show that $G = K_n$ strictly violates the conjectured upper bound at $n \in \{5, 7, 9, 13\}$, with exact gaps $+1/28$, $+1/15$, $+1/40$, and $+1/132$, respectively. We also identify additional counterexamples of the form $K_t \vee E_{n-t}$ at $n \in \{7, 9, 13\}$.
+\end{abstract}
+
+\section{Introduction and Conjecture}
+
+For a finite simple graph $G = (V, E)$ with no isolated vertices, the Cheeger constant (conductance) is defined by
+\[
+h(G) \;=\; \min_{\emptyset \neq X \subsetneq V} \frac{|\partial(X, \overline{X})|}{\min\{\operatorname{vol}(X),\, \operatorname{vol}(\overline{X})\}},
+\]
+where $\partial(X, \overline{X})$ is the set of edges between $X$ and $\overline{X} = V \setminus X$, and $\operatorname{vol}(X) = \sum_{v \in X} \deg_G(v)$. For a disconnected graph $G$ (or a graph with isolated vertices), $h(G) = 0$.
+
+In~\cite[Conjecture~1]{KMZ2026}, Kempton, Muthuprakash, and Zaitzeff conjectured the following Nordhaus--Gaddum-type upper bound for the Cheeger constant:
+\begin{quote}
+\emph{If $G \neq S_n$, then $\max\{h(G), h(G^c)\} \le h(K_3 \vee E_{n-3})$.}
+\end{quote}
+Here $S_n = K_1 \vee E_{n-1}$ is the star on $n$ vertices and $K_3 \vee E_{n-3}$ is the join of a triangle $K_3$ with an independent set of size $n-3$. Note that the complement $(K_3 \vee E_{n-3})^c = E_3 \sqcup K_{n-3}$ is disconnected, so graphs with disconnected complements (including $G = K_n$ with $G^c = E_n$) are explicitly within the scope of Conjecture~1.
+
+\section{Exact Cheeger Constants and Counterexamples}
+
+\begin{proposition}\label{prop:Kn}
+For every integer $n \ge 2$,
+\[
+h(K_n) \;=\; \frac{\lceil n/2 \rceil}{n-1}.
+\]
+\end{proposition}
+
+\begin{proof}
+For any nonempty proper subset $X \subsetneq V(K_n)$ of size $k = |X|$ with $1 \le k \le \lfloor n/2 \rfloor$, we have $\operatorname{vol}(X) = k(n-1) \le (n-k)(n-1) = \operatorname{vol}(\overline{X})$ and $|\partial(X, \overline{X})| = k(n-k)$. Hence
+\[
+\frac{|\partial(X, \overline{X})|}{\min\{\operatorname{vol}(X), \operatorname{vol}(\overline{X})\}} \;=\; \frac{n-k}{n-1},
+\]
+which is minimized at $k = \lfloor n/2 \rfloor$, giving $(n - \lfloor n/2 \rfloor)/(n-1) = \lceil n/2 \rceil / (n-1)$.
+\end{proof}
+
+\begin{proposition}\label{prop:K3E}
+For every integer $n \ge 4$, the Cheeger constant of $G_n = K_3 \vee E_{n-3}$ is
+\[
+h(K_3 \vee E_{n-3}) \;=\; \min_{\substack{0 \le a \le 3,\; 0 \le b \le n-3 \\ (a,b) \notin \{(0,0),(3,n-3)\}}} \frac{a(3-a) + a(n-3-b) + (3-a)b}{\min\{a(n-1)+3b,\; 6(n-2) - a(n-1) - 3b\}}.
+\]
+\end{proposition}
+
+\begin{proof}
+In $G_n = K_3 \vee E_{n-3}$, every vertex in $K_3$ has degree $n-1$, every vertex in $E_{n-3}$ has degree $3$, and the total volume is $3(n-1) + 3(n-3) = 6(n-2)$. For any subset $X$ containing $a$ vertices of $K_3$ and $b$ vertices of $E_{n-3}$, we have $\operatorname{vol}(X) = a(n-1) + 3b$ and $|\partial(X, \overline{X})| = a(3-a) + a(n-3-b) + (3-a)b$, depending only on $(a, b)$.
+\end{proof}
+
+\begin{theorem}\label{thm:disproof}
+Conjecture~1 of~\cite{KMZ2026} is false. Specifically, for $n \in \{5, 7, 9, 13\}$, the complete graph $G = K_n \neq S_n$ satisfies
+\[
+\max\{h(K_n),\, h(K_n^c)\} \;=\; h(K_n) \;>\; h(K_3 \vee E_{n-3}),
+\]
+with exact values given in Table~\ref{tab:ce}.
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact Cheeger constants of $K_n$ and $K_3 \vee E_{n-3}$ at the four counterexample orders $n \in \{5, 7, 9, 13\}$.}
+\label{tab:ce}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $h(K_n)$ & $h(K_3 \vee E_{n-3})$ & Minimizing $(a,b)$ & Gap $h(K_n) - h(K_3 \vee E_{n-3})$ \\
+\midrule
+$5$  & $3/4$  & $5/7$   & $(1,1)$ & $+1/28$  \\
+$7$  & $2/3$  & $3/5$   & $(1,3)$ & $+1/15$  \\
+$9$  & $5/8$  & $3/5$   & $(1,4)$ & $+1/40$  \\
+$13$ & $7/12$ & $19/33$ & $(1,7)$ & $+1/132$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Since $K_n^c = E_n$ has $h(K_n^c) = 0$, $\max\{h(K_n), h(K_n^c)\} = h(K_n)$. We verify each order directly via Propositions~\ref{prop:Kn} and~\ref{prop:K3E} (every upper bound on $h(K_3 \vee E_{n-3})$ follows from the single cut $(a, b)$ exhibited):
+\begin{itemize}
+\item $n = 5$: $h(K_5) = 3/4$. In $K_3 \vee E_2$ ($\operatorname{vol} = 18$), $(a,b) = (1,1)$ gives $\operatorname{vol}(X) = 4 + 3 = 7 < 11$ and $|\partial(X, \overline{X})| = 2 + 1 + 2 = 5$, so $h(K_3 \vee E_2) \le 5/7 < 3/4$ (gap $+1/28$).
+\item $n = 7$: $h(K_7) = 2/3$. In $K_3 \vee E_4$ ($\operatorname{vol} = 30$), $(a,b) = (1,3)$ gives $\operatorname{vol}(X) = 6 + 9 = 15$ and $|\partial(X, \overline{X})| = 2 + 1 + 6 = 9$, so $h(K_3 \vee E_4) \le 9/15 = 3/5 < 2/3$ (gap $+1/15$).
+\item $n = 9$: $h(K_9) = 5/8$. In $K_3 \vee E_6$ ($\operatorname{vol} = 42$), $(a,b) = (1,4)$ gives $\operatorname{vol}(X) = 8 + 12 = 20 < 22$ and $|\partial(X, \overline{X})| = 2 + 2 + 8 = 12$, so $h(K_3 \vee E_6) \le 12/20 = 3/5 < 5/8$ (gap $+1/40$).
+\item $n = 13$: $h(K_{13}) = 7/12$. In $K_3 \vee E_{10}$ ($\operatorname{vol} = 66$), $(a,b) = (1,7)$ gives $\operatorname{vol}(X) = 12 + 21 = 33$ and $|\partial(X, \overline{X})| = 2 + 3 + 14 = 19$, so $h(K_3 \vee E_{10}) \le 19/33 < 7/12$ (gap $+1/132$).
+\end{itemize}
+In all four cases, the exhibited cut already certifies $h(K_3 \vee E_{n-3}) < h(K_n)$, and exhaustive evaluation over all $2^n - 2$ nonempty proper subsets confirms exact equality in Table~\ref{tab:ce}.
+\end{proof}
+
+\begin{remark}[Additional non-complete counterexamples]
+Exact evaluation also yields non-complete counterexamples of the form $K_t \vee E_{n-t}$:
+\begin{itemize}
+\item $n = 7$: $h(K_4 \vee E_3) = 5/8 > 3/5$ and $h(K_5 \vee E_2) = 11/17 > 3/5$;
+\item $n = 9$: $h(K_7 \vee E_2) = 19/31 > 3/5$;
+\item $n = 13$: $h(K_{11} \vee E_2) = 41/71 > 19/33$.
+\end{itemize}
+\end{remark}
+
+\section{Computational Verification and Scope}
+
+The standalone exact-rational Python script \texttt{verify\_bt3\_kempton\_2606\_12751.py} independently evaluates $h(K_n)$ and $h(K_3 \vee E_{n-3})$ by exhaustive enumeration over all $2^n - 2$ subsets for $4 \le n \le 14$, confirms Propositions~\ref{prop:Kn}--\ref{prop:K3E} and all four counterexamples in Table~\ref{tab:ce} as well as the additional $K_t \vee E_{n-t}$ counterexamples, and checks that $h(K_n) \le h(K_3 \vee E_{n-3})$ for $14 \le n \le 100$.
+
+\noindent\textbf{Claim Scope and Unconfirmed Items.}
+Theorem~\ref{thm:disproof} disproves Conjecture~1 of~\cite{KMZ2026} verbatim. Whether counterexamples exist for $n \ge 14$ (from non-complete graphs) or under an additional hypothesis requiring both $G$ and $G^c$ to be connected remains open and is not claimed here.
+
+\begin{thebibliography}{9}
+\bibitem{KMZ2026}
+M. Kempton, S. Muthuprakash, and X. Zaitzeff, \emph{Nordhaus--Gaddum upper bounds for graph connectivity parameters}, arXiv:2606.12751 (2026), \url{https://arxiv.org/abs/2606.12751}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{25,65,120}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Proof of Sun's $q$-Log-Convexity Conjecture for the Franel Polynomials $\sum_{k=0}^n \binom{n}{k}^3 q^k$}}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the first assertion of Conjecture~1.1(i) of Zhi-Wei Sun (\emph{A family of polynomials and related congruences and series}, arXiv:2505.02767v4, \emph{Front. Comb. Number Theory} \textbf{2} (2026), 1--22): the sequence of Franel polynomials $F_n(q) = \sum_{k=0}^n \binom{n}{k}^3 q^k$ is $q$-log-convex for $n \ge 8$, meaning that every coefficient of $F_{n-1}(q)F_{n+1}(q) - F_n(q)^2$ is nonnegative for all $n \ge 9$ (sharp, since $[q^2](F_7(q)F_9(q) - F_8(q)^2) = -84$). For $0 \le r \le 17$, exact symbolic expansion in $v = n - \max(9, r)$ has strictly nonnegative coefficients. For $n \ge r \ge 18$, we combine an exact positive even Taylor lower bound, an exact degree-$6$ discrete Stein moment identity, likelihood-ratio dominance by a discrete Gaussian, Poisson summation tail bounds, and exact bivariate polynomial positivity in $(s, d) = (r/2 - 9,\, n - r)$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $F_n(q) = \sum_{k=0}^n \binom{n}{k}^3 q^k$ be the $n$-th Franel polynomial, and set
+\[
+C(n, r) \;:=\; [q^r]\bigl(F_{n-1}(q)F_{n+1}(q) - F_n(q)^2\bigr) \;=\; \sum_{j=0}^r \left[\binom{n-1}{j}^3\binom{n+1}{r-j}^3 - \binom{n}{j}^3\binom{n}{r-j}^3\right].
+\]
+In~\cite[Conjecture~1.1(i)]{Sun2026}, Sun conjectured that $(F_n(q))_{n \ge 8}$ is $q$-log-convex, i.e., $C(n, r) \ge 0$ for all $n \ge 9$ and $0 \le r \le 2n$. The threshold $n \ge 8$ is sharp because $C(8, 2) = -84 < 0$.
+
+\begin{theorem}\label{thm:sun}
+For every integer $n \ge 9$ and every integer $0 \le r \le 2n$, we have $C(n, r) \ge 0$, with strict inequality for all $1 \le r \le 2n - 1$.
+\end{theorem}
+
+By the palindromic symmetry $q^n F_n(q^{-1}) = F_n(q)$, we have $C(n, 2n-r) = C(n, r)$, so it suffices to prove Theorem~\ref{thm:sun} for $0 \le r \le n$.
+
+\section{Case 1: Small Degrees $0 \le r \le 17$}
+
+For each fixed $r \in \{0, 1, \dots, 17\}$, set $n_0 = \max(9, r)$ and substitute $n = n_0 + v$ ($v \in \mathbb{Z}_{\ge 0}$). Then $C(n_0 + v, r) \in \mathbb{Q}[v]$ is a polynomial in $v$. Exact symbolic expansion (verified in \texttt{verify\_bt4\_sun\_2505\_02767.py}) shows that $C(n, 0) = 0$ identically, and for every $1 \le r \le 17$:
+\begin{itemize}
+\item every coefficient of $C(n_0 + v, r)$ as a polynomial in $v$ is strictly nonnegative;
+\item the constant term $C(n_0, r)$ is strictly positive.
+\end{itemize}
+Hence $C(n, r) > 0$ for all $1 \le r \le 17$ and all $n \ge \max(9, r)$.
+
+\section{Case 2: Uniform Proof for $n \ge r \ge 18$}
+
+Assume $n \ge r \ge 18$. Define the shifted parameters
+\[
+\mu := \frac{r}{2} \ge 9, \qquad A := n - \mu \ge \mu \ge 9, \qquad M := \mu + \frac{1}{2}, \qquad B := A + \frac{1}{2}, \qquad \sigma^2 := \frac{MB}{6(M+B)} \ge \frac{19}{24}.
+\]
+Let $w_j := \binom{n}{j}^3 \binom{n}{r-j}^3$ ($0 \le j \le r$), $W := \sum_{j=0}^r w_j > 0$, and let $J$ be a random variable on $\{0, \dots, r\}$ with $\mathbb{P}(J = j) = w_j / W$. Put $T := J - \mu$. Since $w_{r-j} = w_j$, the distribution of $T$ is symmetric about $0$ ($T \stackrel{d}{=} -T$).
+
+For each $j = \mu + t$ with $|t| \le \mu$, writing $n = \mu + A$ and $r = 2\mu$, we have
+\[
+\frac{\binom{n-1}{j}^3 \binom{n+1}{r-j}^3}{w_j} \;=\; \left(\frac{n+1}{n}\right)^3 \left(\frac{A - t}{A + 1 + t}\right)^3 =: R(t).
+\]
+By symmetry $T \stackrel{d}{=} -T$,
+\[
+\frac{C(n, r)}{W} \;=\; \mathbb{E}[K(T)], \qquad K(t) := \frac{R(t) + R(-t)}{2} - 1.
+\]
+
+\begin{lemma}[Positive even Taylor lower bound]\label{lem:taylor}
+For all $|t| < A + 1$, $K(t) = g_0 + \sum_{m=1}^\infty g_{2m} t^{2m}$ with $g_{2m} > 0$ for every $m \ge 1$. In particular, since $|T| \le \mu \le A < A + 1$,
+\[
+\frac{C(n, r)}{W} \;\ge\; g_0 + g_2\,\mathbb{E}[T^2] + g_4\,\mathbb{E}[T^4].
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\beta = A + 1 \ge 10$ and $c = 2\beta - 1 = 2A + 1$. Then $\frac{A - t}{\beta + t} = -1 + \frac{c}{\beta + t}$, so
+\[
+\left(\frac{A-t}{\beta+t}\right)^3 \;=\; -1 + \frac{3c}{\beta+t} - \frac{3c^2}{(\beta+t)^2} + \frac{c^3}{(\beta+t)^3}.
+\]
+Expanding in powers of $t/\beta$ (convergent for $|t| < \beta$) and averaging $t$ with $-t$, the coefficient of $t^{2m}$ ($m \ge 1$) in $K(t)$ is
+\[
+g_{2m} \;=\; \left(\frac{n+1}{n}\right)^3 \frac{3c\beta^2 - 3c^2(2m+1)\beta + c^3(2m+1)(m+1)}{\beta^{2m+3}}.
+\]
+Substituting $\beta = 1 + y$ ($y \ge 0$) and $m = 1 + k$ ($k \ge 0$), the numerator bracket expands into a polynomial in $(y, k)$ with strictly nonnegative coefficients and strictly positive constant term (verified symbolically in \texttt{verify\_bt4\_sun\_2505\_02767.py}). Thus $g_{2m} > 0$ for all $m \ge 1$.
+\end{proof}
+
+\begin{lemma}[Exact discrete Stein moment identity]\label{lem:stein}
+For the symmetric random variable $T = J - \mu$,
+\[
+c_0 + c_2\,\mathbb{E}[T^2] + c_4\,\mathbb{E}[T^4] + c_6\,\mathbb{E}[T^6] \;=\; 0,
+\]
+where
+\begin{align*}
+c_0 &= -A^3\mu^3, & c_2 &= 3A\mu\bigl(2A^2\mu - A^2 + 2A\mu^2 - 3A\mu - \mu^2\bigr), \\
+c_4 &= 2A^3 + 18A^2\mu - 3A^2 + 18A\mu^2 - 9A\mu + 2\mu^3 - 3\mu^2, & c_6 &= 6A + 6\mu - 1.
+\end{align*}
+For all $A \ge \mu \ge 9$, we have $c_0 < 0$ and $c_2, c_4, c_6 > 0$. Eliminating $\mathbb{E}[T^2]$ in Lemma~\ref{lem:taylor} yields
+\[
+\frac{C(n, r)}{W} \;\ge\; A_0 + A_4\,\mathbb{E}[T^4] + A_6\,\mathbb{E}[T^6],
+\]
+where $A_0 = g_0 - g_2 c_0 / c_2$, $A_4 = g_4 - g_2 c_4 / c_2$, and $A_6 = -g_2 c_6 / c_2 < 0$.
+\end{lemma}
+
+\begin{proof}
+From the adjacent ratio $w_{j+1}(j+1)^3(n-r+j+1)^3 = w_j(n-j)^3(r-j)^3$, multiplying by $(j - \mu + \tfrac{1}{2})$ and summing over $j = 0, \dots, r-1$ gives, upon reindexing $j' = j+1$ on the left (and noting boundary terms vanish at $j = r$ and $j' = 0$),
+\[
+\sum_{j=0}^r w_j \left[\left(t - \tfrac{1}{2}\right)(A+t)^3(\mu+t)^3 - \left(t + \tfrac{1}{2}\right)(A-t)^3(\mu-t)^3\right] \;=\; 0 \qquad (t = j - \mu).
+\]
+The bracket is an even polynomial in $t$ of degree $6$ with exact coefficients $c_0, c_2, c_4, c_6$ above. Substituting $\mu = 9 + s$, $A = 9 + s + d$ ($s, d \ge 0$) makes $-c_0, c_2, c_4, c_6$ polynomials in $(s, d)$ with all coefficients strictly positive.
+\end{proof}
+
+\begin{lemma}[Likelihood-ratio dominance by discrete Gaussian]\label{lem:lrd}
+Let $Z_d$ be the discrete Gaussian random variable on $\mathbb{Z} - \mu$ with weights $\tilde{w}_t = \exp(-t^2/(2\sigma^2))$. Then for every integer $p \ge 1$, $\mathbb{E}[T^{2p}] \le \mathbb{E}[Z_d^{2p}]$.
+\end{lemma}
+
+\begin{proof}
+For $t = j - \mu$ with $x := t + \tfrac{1}{2} > 0$ (and $x < M \le B$),
+\[
+\frac{w_{j+1}}{w_j} \;=\; \left(\frac{(M - x)(B - x)}{(M + x)(B + x)}\right)^3.
+\]
+Taking logarithms and using $\operatorname{artanh}(u) = \sum_{m \ge 0} \frac{u^{2m+1}}{2m+1} \ge u$ for $0 \le u < 1$, we obtain
+\[
+\ln\frac{w_{j+1}}{w_j} \;=\; -6\left[\operatorname{artanh}\!\left(\frac{x}{M}\right) + \operatorname{artanh}\!\left(\frac{x}{B}\right)\right] \;\le\; -6x\left(\frac{1}{M} + \frac{1}{B}\right) \;=\; -\frac{x}{\sigma^2} \;=\; \ln\frac{\tilde{w}_{t+1}}{\tilde{w}_t}.
+\]
+Hence the ratio $\mathbb{P}(|T| = u) / \mathbb{P}(|Z_d| = u)$ is nonincreasing in $u \ge 0$, so $|T|$ is stochastically dominated by $|Z_d|$, giving $\mathbb{E}[T^{2p}] \le \mathbb{E}[Z_d^{2p}]$ for all $p \ge 1$.
+\end{proof}
+
+\begin{lemma}[Poisson summation moment bounds]\label{lem:poisson}
+For $\sigma^2 \ge \frac{19}{24}$ and any shift $\delta \in \{0, \tfrac{1}{2}\}$,
+\[
+\mathbb{E}[Z_d^4] \;\le\; 3(1 + 10^{-3})\sigma^4, \qquad \mathbb{E}[Z_d^6] \;\le\; 15(1 + 10^{-3})\sigma^6.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $s := 2\pi^2\sigma^2 \ge s_0 := \frac{19\pi^2}{12} \approx 15.626874$. By Poisson summation, for $p \in \{0, 2, 3\}$,
+\[
+\sum_{k \in \mathbb{Z} + \delta} k^{2p} e^{-k^2/(2\sigma^2)} \;=\; \sqrt{2\pi}\,\sigma^{2p+1} \left[(2p-1)!! + 2\sum_{m=1}^\infty (-1)^{2m\delta} (-1)^p \operatorname{He}_{2p}(2\pi m \sigma)\, e^{-m^2 s}\right],
+\]
+where $\operatorname{He}_0(y) = 1$, $\operatorname{He}_4(y) = y^4 - 6y^2 + 3$, and $\operatorname{He}_6(y) = y^6 - 15y^4 + 45y^2 - 15$. For every $m \ge 1$, $y^2 = 4\pi^2 m^2 \sigma^2 = 2m^2 s \ge 2s_0 > 31.25 > 15$, which immediately implies $0 < \operatorname{He}_4(y) < y^4$ and $0 < \operatorname{He}_6(y) < y^6$. Since $y^{2p} e^{-m^2 s} = (2m^2 s)^p e^{-m^2 s}$ is strictly decreasing in $s$ for $s \ge s_0$, evaluating at $s = s_0$ gives
+\[
+\frac{\mathbb{E}[Z_d^4]}{3\sigma^4} \;\le\; 1.000107 < 1.001, \qquad \frac{\mathbb{E}[Z_d^6]}{15\sigma^6} \;\le\; 1.000666 < 1.001. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Bivariate positivity]\label{lem:bivar}
+With $\varepsilon = 10^{-3}$, define the two rational functions of $(\mu, A)$:
+\[
+F_{\mathrm{drop}} := A_0 + 15(1+\varepsilon)A_6\sigma^6, \qquad F_{\mathrm{both}} := A_0 + 3(1+\varepsilon)A_4\sigma^4 + 15(1+\varepsilon)A_6\sigma^6.
+\]
+Under the substitution $\mu = 9 + s$, $A = 9 + s + d$ ($s, d \ge 0$), both $F_{\mathrm{drop}}$ and $F_{\mathrm{both}}$ are quotients of polynomials in $(s, d)$ with strictly positive coefficients and strictly positive constant terms.
+\end{lemma}
+
+\begin{proof}
+Exact symbolic expansion in SymPy (\texttt{verify\_bt4\_sun\_2505\_02767.py}) shows:
+\begin{itemize}
+\item $F_{\mathrm{both}}(s, d)$ has $88$ monomial terms in its numerator and $117$ in its denominator, with $0$ negative coefficients;
+\item $F_{\mathrm{drop}}(s, d)$ has $63$ monomial terms in its numerator and $88$ in its denominator, with $0$ negative coefficients. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sun}]
+Case~1 covers $0 \le r \le 17$. For $n \ge r \ge 18$, Lemmas~\ref{lem:stein}--\ref{lem:poisson} give, since $A_6 < 0$:
+\begin{itemize}
+\item if $A_4 \ge 0$, dropping $A_4\mathbb{E}[T^4] \ge 0$ yields $C(n, r)/W \ge F_{\mathrm{drop}} > 0$;
+\item if $A_4 < 0$, bounding both $\mathbb{E}[T^4]$ and $\mathbb{E}[T^6]$ yields $C(n, r)/W \ge F_{\mathrm{both}} > 0$.
+\end{itemize}
+By Lemma~\ref{lem:bivar}, both $F_{\mathrm{drop}}$ and $F_{\mathrm{both}}$ are strictly positive for all $s, d \ge 0$. Hence $C(n, r) > 0$.
+\end{proof}
+
+\section{Computational Verification and Scope}
+
+The standalone script \texttt{verify\_bt4\_sun\_2505\_02767.py} independently verifies: (1) direct exact integer computation of $C(8,2) = -84$ and $C(n, r) > 0$ for all $9 \le n \le 35$, $1 \le r \le 2n-1$; (2) Case~1 polynomials for $0 \le r \le 17$; and (3) every symbolic identity, sign check, Poisson tail bound, and bivariate positivity assertion in Lemmas~\ref{lem:taylor}--\ref{lem:bivar}.
+
+\noindent\textbf{Claim Scope and Unconfirmed Items.}
+Theorem~\ref{thm:sun} completely resolves the first assertion of Conjecture~1.1(i) in~\cite{Sun2026}. The remaining assertions of Conjecture~1.1 in~\cite{Sun2026} (e.g., for $S_n^{(2)}(q)$ and $S_n^{(3)}(q)$) are not addressed here.
+
+\begin{thebibliography}{9}
+\bibitem{Sun2026}
+Z.-W. Sun, \emph{A family of polynomials and related congruences and series}, arXiv:2505.02767v4 (2026); \emph{Frontiers in Combinatorics and Number Theory} \textbf{2} (2026), 1--22, \url{https://arxiv.org/abs/2505.02767}.
+\end{thebibliography}
+
+\end{document}

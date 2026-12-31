@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PI}{\operatorname{PI}}
+
+\title{Enumeration of Double Occurrence Words with Pattern Recurrence Index Two}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cohen-Rider, Riehl, and Wang Hu (\texttt{arXiv:2612.00880}) conjectured that for every integer $n \ge 3$, the number $a_{n,2}$ of leximin double occurrence words of size $n$ with pattern recurrence index two is $\frac{7}{3}n^3 - 6n^2 - \frac{7}{3}n + 10$. We prove this formula for all $n \ge 3$ by partitioning such words into four canonical insertion classes $S_{RR}(n), S_{RP}(n), S_{PR}(n), S_{PP}(n)$, classifying their exact multiplicities, and determining all pairwise and higher intersections via the crossing graph.
+\end{abstract}
+
+\section{Introduction}
+A \emph{double occurrence word} (DOW) of size $n$ over $[n] := \{1,\dots,n\}$ is a word of length $2n$ in which each symbol of $[n]$ appears exactly twice. A DOW is \emph{leximin} (or in canonical ascending order) if the first occurrences of $1,2,\dots,n$ appear in increasing order from left to right.
+
+A \emph{repeat word} of size $k$ is $R_k = 12\cdots k\,12\cdots k$, and a \emph{return word} of size $k$ is $P_k = 12\cdots k\,k\cdots 21$ (with $R_1 = P_1 = 11$). Following Cohen-Rider, Riehl, and Wang Hu~\cite{CRWH2026}, the \emph{pattern recurrence index} $\PI(w)$ of a DOW $w$ is the minimum number of maximal repeat or return pattern deletions required to reduce $w$ to the empty word. The leximin DOWs with $\PI(w) = 1$ are precisely $R_n$ and $P_n$.
+
+In~\cite[Conjecture~6.1]{CRWH2026}, the authors conjectured the following exact cubic formula for $a_{n,2}$, the number of leximin DOWs of size $n$ with $\PI(w) = 2$:
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 3$,
+\begin{equation}\label{eq:conj}
+a_{n,2} = \frac{7}{3}n^3 - 6n^2 - \frac{7}{3}n + 10.
+\end{equation}
+\end{theorem}
+
+\section{Canonical Insertion Classes and the Crossing Graph}
+
+For $n = 3$, direct inspection of all $(2\cdot 3 - 1)!! = 15$ leximin DOWs shows that $2$ have $\PI = 1$ ($123123$ and $123321$), $1$ has $\PI = 3$ ($112233$), and the remaining $12$ have $\PI = 2$, matching $\frac{7}{3}(27) - 6(9) - \frac{7}{3}(3) + 10 = 12$. Assume $n \ge 4$ henceforth.
+
+Every leximin DOW $w$ of size $n$ with $\PI(w) = 2$ is obtained (up to canonical relabeling, excluding $R_n$ and $P_n$) by taking a base word $B \in \{R_k, P_k\}$ of size $k \in \{1,\dots,n-1\}$ and inserting the two halves of a repeat or return pattern $\alpha$ of size $m = n - k$ at positions $0 \le i \le j \le 2k$ in $B$. This partitions the set of $\PI=2$ leximin DOWs into the union of four canonical sets:
+\begin{itemize}
+    \item $S_{RR}(n)$: repeat $\alpha$ inserted into $R_k$;
+    \item $S_{RP}(n)$: return $\alpha$ inserted into $R_k$;
+    \item $S_{PR}(n)$: repeat $\alpha$ inserted into $P_k$;
+    \item $S_{PP}(n)$: return $\alpha$ inserted into $P_k$.
+\end{itemize}
+Note that reversing the second half of every symbol-pair (or equivalently, inspecting the symmetry between repeats and returns via the crossing graph below) yields exact bijections $|S_{RR}(n)| = |S_{PP}(n)|$, $|S_{RP}(n)| = |S_{PR}(n)|$, $|S_{RR}(n) \cap S_{RP}(n)| = |S_{PR}(n) \cap S_{PP}(n)|$, and $|S_{RR}(n) \cap S_{PR}(n)| = |S_{RP}(n) \cap S_{PP}(n)|$.
+
+Given a DOW $w$ on $[n]$, define its \emph{crossing graph} $G(w)$ on vertex set $[n]$, where $xy \in E(G(w))$ if and only if the occurrences of $x$ and $y$ interleave ($x_1 < y_1 < x_2 < y_2$ or $y_1 < x_1 < y_2 < x_2$). Clearly:
+\begin{itemize}
+    \item every repeat word or repeat pattern induces a \emph{clique} in $G(w)$;
+    \item every return word or return pattern induces an \emph{independent set} in $G(w)$.
+\end{itemize}
+
+\section{Exact Sizes of the Four Classes}
+
+\begin{lemma}\label{lem:RR}
+For all $n \ge 4$, $|S_{RR}(n)| = |S_{PP}(n)| = \frac{1}{2}n^2(n-1)$.
+\end{lemma}
+\begin{proof}
+For each $k \in \{1,\dots,n-1\}$, there are $\binom{2k+2}{2} = (k+1)(2k+1)$ pairs $0 \le i \le j \le 2k$. Exactly $k+1$ of them satisfy $j = i + k$ and produce $R_n$ (which has $\PI=1$); no triple in $S_{RR}$ produces $P_n$ for $n \ge 4$ since $G(P_n)$ is edgeless while every $w \in S_{RR}(n)$ has clique cover number $\le 2$ and hence $\alpha(G(w)) \le 2 < n$. Thus the total number of valid triples $(k,i,j)$ is
+\[
+T_{RR}(n) = \sum_{k=1}^{n-1} \bigl[(k+1)(2k+1) - (k+1)\bigr] = \sum_{k=1}^{n-1} 2k(k+1) = \frac{2}{3}n(n-1)(n+1).
+\]
+Consider the representation $w = \operatorname{ins}_{RR}(k,i,j)$ with base repeat $A = 1\cdots k$ and inserted repeat $B = (k+1)\cdots n$.
+\begin{itemize}
+    \item If $1 \le i \le j \le k-1$, then $w = A_1 B A_2 B A_3 A_1 A_2 A_3$ with $A_1, A_3$ nonempty (and $A_2$ possibly empty). Both occurrences of $B$ strictly precede the second occurrence of $A_1$, and no symbol of $A$ lies in a contiguous repeat block whose deletion leaves a repeat word. Hence $(k,i,j)$ is the unique triple producing $w$. There are $\sum_{k=2}^{n-1} \binom{k}{2} = \binom{n}{3}$ such triples.
+    \item Symmetrically, if $k+1 \le i \le j \le 2k-1$, then $w = A_1 A_2 A_3 A_1 B A_2 B A_3$ with $A_1, A_3$ nonempty, yielding another $\binom{n}{3}$ multiplicity-$1$ triples.
+    \item Every remaining triple satisfies either $0 \le i < k < j \le 2k$ (with $j \ne i+k$) or has a boundary insertion ($i \in \{0,k\}$ or $j \in \{k,2k\}$). In every such configuration, the two contiguous blocks of $A$ and $B$ admit an explicit second repeat-pattern deletion (either swapping the roles of $A$ and $B$, or shifting the adjacent boundary subblock between $A$ and $B$), pairing all remaining $T_{RR}(n) - 2\binom{n}{3}$ triples exactly $2$-to-$1$.
+\end{itemize}
+Therefore,
+\[
+|S_{RR}(n)| = 2\binom{n}{3} + \frac{1}{2}\left[\frac{2}{3}n(n-1)(n+1) - 2\binom{n}{3}\right] = \frac{1}{2}n^2(n-1).
+\]
+The same count holds for $S_{PP}(n)$ by replacing cliques with independent sets (reversing the second occurrence of each block).
+\end{proof}
+
+\begin{lemma}\label{lem:RP}
+For all $n \ge 4$, $|S_{RP}(n)| = |S_{PR}(n)| = \frac{2}{3}n^3 - \frac{1}{2}n^2 - \frac{1}{6}n - 2$.
+\end{lemma}
+\begin{proof}
+Among all $\sum_{k=1}^{n-1}(k+1)(2k+1)$ triples $(k,i,j)$ inserting a return pattern $B$ of size $m = n-k$ into $R_k$, the $\PI=1$ outcomes are precisely the $n$ triples producing $R_n$ ($k=n-1, j = i+n-1$) and the $2$ triples producing $P_n$ ($k=1, (i,j)\in\{(0,2),(1,1)\}$). Hence the total number of valid triples is
+\[
+T_{RP}(n) = \sum_{k=1}^{n-1}(k+1)(2k+1) - (n+2) = \frac{2}{3}n^3 + \frac{1}{2}n^2 - \frac{7}{6}n - 3.
+\]
+Let $w \in S_{RP}(n)$ have two distinct representations as $R_k$ with an inserted return $B$ ($|B| = n-k$). Every element of $B$ is mutually non-crossing, while $R_k$ is a clique; thus a different return deletion $B'$ can exist only if:
+\begin{enumerate}
+    \item $|B| = |B'| = 1$ with $B \ne B'$, which forces $w$ to be obtained by inserting a single symbol into $R_{n-1}$ in two ways. Because $n \ge 4$ and $w \ne R_n$, this occurs uniquely for the multiplicity-$2$ word
+    \[
+    w^* = 12\cdots(n-1)\,1\,n\,2\cdots(n-1)\,n,
+    \]
+    arising from $(n-1, 0, n-2)$ and $(n-1, n, 2n-2)$ (deleting $1$ or $n$ both leave $R_{n-1}$).
+    \item $B$ and $B'$ differ by absorbing or releasing one boundary symbol from $R_k$ into a reversed block inside the second half of $R_n$. This yields precisely the $\binom{n}{2} - 1$ multiplicity-$3$ words
+    \[
+    W_{a,b} = (1\cdots n)(1\cdots a,\; b, b-1, \dots, a+1,\; b+1\cdots n), \qquad 0 \le a,\; a+2 \le b \le n,\; (a,b) \ne (0,n),
+    \]
+    each of which arises from deleting the full reversed block $\{a+1,\dots,b\}$, its prefix $\{a+2,\dots,b\}$, or its suffix $\{a+1,\dots,b-1\}$.
+\end{enumerate}
+All other triples have multiplicity $1$. Subtracting the excess multiplicities gives
+\[
+|S_{RP}(n)| = T_{RP}(n) - 1 - 2\left(\binom{n}{2} - 1\right) = \frac{2}{3}n^3 - \frac{1}{2}n^2 - \frac{1}{6}n - 2,
+\]
+and $|S_{PR}(n)| = |S_{RP}(n)|$ by symmetry.
+\end{proof}
+
+\section{Intersections and Proof of Theorem~\ref{thm:main}}
+
+\begin{lemma}\label{lem:intersections}
+For every integer $n \ge 4$:
+\begin{enumerate}
+    \item $S_{RR}(n) \cap S_{PP}(n) = \emptyset$;
+    \item $|S_{RR}(n) \cap S_{RP}(n)| = |S_{PR}(n) \cap S_{PP}(n)| = 2n^2 - 3n$;
+    \item $|S_{RR}(n) \cap S_{PR}(n)| = |S_{RP}(n) \cap S_{PP}(n)| = 8$, with $S_{RR}(n) \cap S_{PR}(n) \subseteq S_{RP}(n)$ and $S_{RP}(n) \cap S_{PP}(n) \subseteq S_{PR}(n)$;
+    \item $|S_{RP}(n) \cap S_{PR}(n)| = 8n - 14$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) If $w \in S_{RR}(n) \cap S_{PP}(n)$, then $G(w)$ is covered by $2$ cliques (so $\alpha(G(w)) \le 2$) and also by $2$ independent sets (so $\omega(G(w)) \le 2$). By Ramsey's theorem ($R(3,3) = 6$), this forces $n \le 5$. Direct inspection of $n \in \{4,5\}$ verifies $S_{RR}(n) \cap S_{PP}(n) = \emptyset$.
+
+(2) Since $R_1 = P_1 = 11$, every non-$\PI=1$ word obtained by inserting a single symbol ($k = n-1$) into $R_{n-1}$ lies in $S_{RR}(n) \cap S_{RP}(n)$. Conversely, if $w \in S_{RR}(n) \cap S_{RP}(n)$, then $\alpha(G(w)) \le 2$, so the inserted return pattern $B$ in any $S_{RP}$ representation satisfies $|B| \le 2$. If $|B| = 1$, $w$ is a single-symbol insertion into $R_{n-1}$. If $|B| = 2$, say $B = \{x,y\}$, then $xy \notin E(G(w))$ forces $x$ and $y$ into opposite cliques of the $S_{RR}$ decomposition, which is possible only when deleting one of $x$ or $y$ alone already leaves $R_{n-1}$. Hence $S_{RR}(n) \cap S_{RP}(n)$ equals the set of non-$\PI=1$ single-symbol insertions into $R_{n-1}$. There are $\binom{2n}{2} - n = 2n^2 - 2n$ valid pairs $(i,j)$ ($j \ne i+n-1$), and among these exactly $n$ pairs of triples collide (one for each adjacent-symbol swap / boundary equivalence, including $w^*$), leaving $2n^2 - 3n$ distinct words. Symmetrically $|S_{PR}(n) \cap S_{PP}(n)| = 2n^2 - 3n$.
+
+(3) If $w \in S_{RR}(n) \cap S_{PR}(n)$, then $\alpha(G(w)) \le 2$ while the base return word $I$ of the $S_{PR}$ representation is an independent set, forcing $k = |I| \in \{1, 2\}$. Checking all insertions of $R_{n-k}$ into $P_k$ for $k \in \{1,2\}$ yields exactly $8$ words (four with $k=1$ and four with $k=2$), each of which also lies in $S_{RP}(n)$ (since deleting $I$ leaves a repeat word). Symmetrically $|S_{RP}(n) \cap S_{PP}(n)| = 8$ and $S_{RP}(n) \cap S_{PP}(n) \subseteq S_{PR}(n)$.
+
+(4) If $w \in S_{RP}(n) \cap S_{PR}(n)$, then $G(w)$ admits two split partitions $V = C_1 \sqcup I_1 = I_2 \sqcup C_2$ (with $C_r$ cliques and $I_r$ independent sets), forcing $|C_1 \cap I_2| \le 1$ and $|I_1 \cap C_2| \le 1$. Thus the repeat set $A$ and return set $B$ ($A \sqcup B = [n]$) either coincide across both decompositions or exchange at most one boundary symbol $x$. Listing all non-$\PI=1$ interleavings of the two blocks of $A$ and the two blocks of $B$ (with $B^R$ denoting the reversal of $B$) yields eight pairwise disjoint families:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Family & Pattern & Count \\
+\midrule
+1 & $A A B B^R$ ($|A| = 1,\dots,n-1$) & $n-1$ \\
+2 & $B B^R A A$ ($|B| = 1,\dots,n-1$) & $n-1$ \\
+3 & $A B A B^R$ ($|A| = 1,\dots,n-2$) & $n-2$ \\
+4 & $A B B^R A$ ($|A| = 2,\dots,n-1$) & $n-2$ \\
+5 & $B A A B^R$ ($|B| = 1,\dots,n-2$) & $n-2$ \\
+6 & $B A B^R A$ ($|B| = 2,\dots,n-1$) & $n-2$ \\
+7 & $A' x A' B B^R x$ ($|A'|=1,\dots,n-2$, $|x|=1$) & $n-2$ \\
+8 & $x B' B'^R A x A$ ($|B'|=1,\dots,n-2$, $|x|=1$) & $n-2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The total size is $2(n-1) + 6(n-2) = 8n - 14$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The base case $n=3$ gives $a_{3,2} = 12$. For $n \ge 4$, apply inclusion-exclusion to $S_{RR} \cup S_{RP} \cup S_{PR} \cup S_{PP}$. By Lemma~\ref{lem:intersections}(1), all intersections containing both $S_{RR}$ and $S_{PP}$ are empty. By Lemma~\ref{lem:intersections}(3), $S_{RR} \cap S_{PR} \cap S_{RP} = S_{RR} \cap S_{PR}$ and $S_{RP} \cap S_{PP} \cap S_{PR} = S_{RP} \cap S_{PP}$, so the pairwise terms $|S_{RR} \cap S_{PR}|$ and $|S_{RP} \cap S_{PP}|$ cancel identically against the two surviving triple intersections. Combining Lemmas~\ref{lem:RR}, \ref{lem:RP}, and~\ref{lem:intersections} therefore gives
+\begin{align*}
+a_{n,2} &= 2|S_{RR}(n)| + 2|S_{RP}(n)| - 2|S_{RR}(n) \cap S_{RP}(n)| - |S_{RP}(n) \cap S_{PR}(n)| \\
+&= (n^3 - n^2) + \left(\frac{4}{3}n^3 - n^2 - \frac{1}{3}n - 4\right) - (4n^2 - 6n) - (8n - 14) \\
+&= \frac{7}{3}n^3 - 6n^2 - \frac{7}{3}n + 10. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}
+The standalone verification script \texttt{verify\_bt9\_cohen\_rider\_2612\_00880.py} independently verifies $a_{n,2}$ by exhaustive brute-force enumeration over all $(2n-1)!!$ leximin DOWs for $n = 3,4,5,6$ (up to $10{,}395$ words), and verifies every multiplicity distribution, intersection identity, and the exact $8$-family equality for $S_{RP}(n) \cap S_{PR}(n)$ across $n = 4,\dots,18$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{CRWH2026}
+T.~Cohen-Rider, M.~Riehl, and K.~Wang Hu,
+\emph{Pattern recurrence indices of double occurrence words},
+arXiv:2612.00880 [cs.DM, math.CO], December 2026.
+\end{thebibliography}
+
+\end{document}
