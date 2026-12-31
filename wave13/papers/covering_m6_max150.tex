@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{mathptmx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{A Disproof of Klein's Conjecture on Distinct Covering Systems with Minimum Modulus $6$}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $M(m)$ denote the smallest possible maximum modulus of a finite covering system of $\mathbb{Z}$ with distinct moduli all at least $m$. Klein (\emph{Integers} \textbf{26}, A38, 2026; \texttt{arXiv:2508.18062}) proved $M(5)=108$, constructed a covering system showing $M(6)\le 168$, and conjectured that $M(6)=168$. We disprove this conjecture by exhibiting an explicit, irredundant $55$-class distinct covering system of $\mathbb{Z}$ with minimum modulus $6$, maximum modulus $150$, and least common multiple $1{,}663{,}200 = 2^5\cdot 3^3\cdot 5^2\cdot 7\cdot 11$, thereby establishing $M(6)\le 150$.
+\end{abstract}
+
+\section{Introduction}
+A \emph{distinct covering system} of $\mathbb{Z}$ is a finite collection of congruence classes $\{a_i \pmod{m_i}\}_{i=1}^k$ with pairwise distinct integers $2 \le m_1 < m_2 < \dots < m_k$ whose union is $\mathbb{Z}$. Determining the minimum possible largest modulus $M(m)$ among all distinct covering systems with $m_1 \ge m$ is a classical problem initiated by Krukenberg and refined by Dalton and Trifonov.
+
+Recently, Klein~\cite{Klein2026} settled the case $m=5$ by proving $M(5)=108$, determined the minimal least common multiple $L_{\min}(5)=1440$ and $L_{\min}(6)=5040$, exhibited a distinct covering system (due to O.~Trifonov) with $m_1 = 6$ and $m_k = 168$, and posed Conjecture~1 asserting that every distinct covering system with minimum modulus $6$ has maximum modulus at least $168$.
+
+\section{Main Result}
+\begin{theorem}\label{thm:main}
+There exists an irredundant distinct covering system of $\mathbb{Z}$ consisting of $55$ congruence classes with minimum modulus $6$, maximum modulus $150$, least common multiple $L = 1{,}663{,}200 = 2^5\cdot 3^3\cdot 5^2\cdot 7\cdot 11$, and reciprocal sum $\sum_{i=1}^{55} 1/m_i = 14612/7425 \approx 1.96794613$. In particular, $M(6) \le 150$, disproving Conjecture~1 of~\cite{Klein2026}.
+\end{theorem}
+
+\begin{proof}
+Consider the $55$ congruence classes listed in Table~\ref{tab:system}. Their moduli are pairwise distinct integers in $[6,150]$ with $m_1=6$, $m_{55}=150$, and $\operatorname{lcm}(m_1,\dots,m_{55}) = 1{,}663{,}200$. Because each class is periodic modulo $L=1{,}663{,}200$, the collection covers $\mathbb{Z}$ if and only if every integer $n \in \{0,1,\dots,L-1\}$ satisfies $n \equiv a_i \pmod{m_i}$ for at least one $i$. Direct enumeration over $[0, L-1]$ (implemented in the accompanying standalone verifier \texttt{verify\_m6\_max150.py}) confirms that $0$ residues remain uncovered and that every class uniquely covers at least $16$ residues modulo $L$, so the system is irredundant.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{The $55$-class irredundant distinct covering system with $m_1=6$, $m_{55}=150$, and $L=1{,}663{,}200$.}
+\label{tab:system}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$3 \pmod{6}$ & $0 \pmod{7}$ & $0 \pmod{8}$ & $5 \pmod{9}$ & $8 \pmod{10}$ \\
+$7 \pmod{11}$ & $7 \pmod{12}$ & $12 \pmod{14}$ & $1 \pmod{15}$ & $12 \pmod{16}$ \\
+$17 \pmod{18}$ & $2 \pmod{20}$ & $1 \pmod{21}$ & $20 \pmod{22}$ & $13 \pmod{24}$ \\
+$0 \pmod{25}$ & $20 \pmod{27}$ & $18 \pmod{28}$ & $6 \pmod{30}$ & $25 \pmod{32}$ \\
+$11 \pmod{33}$ & $9 \pmod{35}$ & $11 \pmod{36}$ & $20 \pmod{40}$ & $2 \pmod{42}$ \\
+$34 \pmod{44}$ & $11 \pmod{45}$ & $1 \pmod{48}$ & $10 \pmod{50}$ & $11 \pmod{54}$ \\
+$5 \pmod{55}$ & $52 \pmod{56}$ & $30 \pmod{60}$ & $29 \pmod{63}$ & $32 \pmod{66}$ \\
+$34 \pmod{70}$ & $62 \pmod{72}$ & $70 \pmod{75}$ & $17 \pmod{77}$ & $52 \pmod{80}$ \\
+$62 \pmod{84}$ & $70 \pmod{88}$ & $26 \pmod{90}$ & $73 \pmod{96}$ & $47 \pmod{99}$ \\
+$90 \pmod{100}$ & $99 \pmod{105}$ & $29 \pmod{108}$ & $30 \pmod{110}$ & $4 \pmod{112}$ \\
+$50 \pmod{120}$ & $8 \pmod{126}$ & $2 \pmod{132}$ & $94 \pmod{140}$ & $130 \pmod{150}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Remarks on the Remaining Gap}
+By Klein's prime-power pruning lemma~\cite{Klein2026}, any prime power $p^a$ dividing a modulus in a covering system with all moduli $\le B$ must satisfy $p^a(p+1) \le B$. Consequently, for $B \le 149$, no modulus may be divisible by $25$ (since $25\cdot 6 = 150$), and the surviving candidate set for $m_1=6, B \le 149$ collapses to $52$ moduli bounded by $144$ with least common multiple $332{,}640 = 2^5\cdot 3^3\cdot 5\cdot 7\cdot 11$. Multi-start coordinate-descent searches on this $52$-modulus set ($8{,}400$ restarts) stalled at a minimum of $24$ uncovered residues out of $332{,}640$, leaving the exact determination of $M(6) \in [108, 150]$ (and in particular whether $M(6)=150$) open.
+
+\begin{thebibliography}{9}
+\bibitem{Klein2026}
+J.~Klein, \emph{On a conjecture of Krukenberg and a problem of Dalton and Trifonov}, Integers \textbf{26} (2026), Paper No.~A38; \href{https://arxiv.org/abs/2508.18062}{\texttt{arXiv:2508.18062}}.
+\end{thebibliography}
+\end{document}
