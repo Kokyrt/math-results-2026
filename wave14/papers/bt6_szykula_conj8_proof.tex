@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{25,65,120}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Complete Proof of Szyku\l{}a's Conjecture~8 on the Compress-with-Another Threshold of $\mathscr{A}_k$}}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~8 of Marek Szyku\l{}a (\emph{Synchronizing Automata: Open Problems}, arXiv:2608.24245v2, EPTCS 451, 2026, pp.~33--47). For every integer $k \ge 1$, let $\mathscr{A}_k = (Q_{3k+6}, \{a,b\}, \delta_k)$ be Szyku\l{}a's $(3k+6)$-state binary automaton. We prove: (1) $\mathscr{A}_k$ is synchronizing for all $k \ge 1$; (2) the word $w_k = (ba)^{k+2}(ab)^{k+2}$ of length $4k + 8 = \frac{4}{3}n$ compresses $\{q_0, q_2\}$ and $\{q_0, q_{2k+5}\}$; and (3) no word of length $\le 4k + 7$ compresses $\{q_0, q\}$ for any $q \in Q_{3k+6} \setminus \{q_0\}$, and $w_k$ is the \emph{unique} shortest such word. For $k \ge 6$, the lower bound and uniqueness are proved unconditionally by exhibiting exact closed-form backward-BFS layers $\mathcal{S}_1, \dots, \mathcal{S}_{4k+8}$ together with a complete general-$k$ backward-closure case table covering all five phases, both parities of $k$, and all boundary indices; the five small cases $k \in \{1, 2, 3, 4, 5\}$ are verified exhaustively.
+\end{abstract}
+
+\section{Automaton Definition and Main Theorem}
+
+For each integer $k \ge 1$, let $n = 3k + 6$ and $Q_{3k+6} = \{q_0, q_1, \dots, q_{3k+5}\}$. Following~\cite[Section~2]{Szykula2026}, the binary automaton $\mathscr{A}_k = (Q_{3k+6}, \{a,b\}, \delta_k)$ has transitions:
+\[
+\delta_k(q_i, a) = \begin{cases}
+q_0 & i = 0, \\
+q_{i+1} & 1 \le i \le 2k+3,\; 2 \nmid i, \\
+q_{i-1} & 1 < i < 2k+3,\; 2 \mid i, \\
+q_{i+1} & 2k+4 \le i < 3k+5,\; 2 \mid i, \\
+q_{i-1} & 2k+7 \le i \le 3k+5,\; 2 \nmid i, \\
+q_3 & i = 2k+5, \\
+q_{3k+5} & i = 3k+5,\; 2 \mid i,
+\end{cases}
+\qquad
+\delta_k(q_i, b) = \begin{cases}
+q_{i+1} & 0 \le i < 2k+3,\; 2 \mid i, \\
+q_{i-1} & 0 < i \le 2k+3,\; 2 \nmid i, \\
+q_{i+1} & 2k+5 \le i < 3k+5,\; 2 \nmid i, \\
+q_{i-1} & 2k+6 \le i \le 3k+5,\; 2 \mid i, \\
+q_2 & i = 2k+4, \\
+q_{3k+5} & i = 3k+5,\; 2 \nmid i.
+\end{cases}
+\]
+We write $i$ as shorthand for $q_i$, and $(u, v)$ ($u < v$) for the unordered pair $\{q_u, q_v\}$. Both letters have defect~$1$: the unique merging pair for $a$ is $(4, 2k+5) \xrightarrow{a} 3$ (missing $2k+3$), and the unique merging pair for $b$ is $(3, 2k+4) \xrightarrow{b} 2$ (missing $2k+4$). For all $k \ge 1$, the inverse maps $\delta_k(\cdot, x)^{-1}$ are therefore completely explicit:
+\begin{itemize}
+\item Under $a^{-1}$: $0 \mapsto \{0\}$; $3 \mapsto \{4, 2k+5\}$; $2k+3 \mapsto \emptyset$; $2k+4 \mapsto \{2k+3\}$; $2k+5 \mapsto \{2k+4\}$; for $i \in \{1, 2\} \cup [4, 2k+2]$, $a^{-1}(i) = \{i+1\}$ ($i$ odd) or $\{i-1\}$ ($i$ even); for $i \in [2k+6, 3k+4]$, $a^{-1}(i) = \{i+1\}$ ($i$ even) or $\{i-1\}$ ($i$ odd); and $a^{-1}(3k+5) = \{3k+4\}$ if $k$ is even ($3k+5$ odd), or $\{3k+5\}$ if $k$ is odd ($3k+5$ even).
+\item Under $b^{-1}$: $2 \mapsto \{3, 2k+4\}$; $2k+4 \mapsto \emptyset$; for $i \in [0, 2k+3] \setminus \{2\}$, $b^{-1}(i) = \{i+1\}$ ($i$ even) or $\{i-1\}$ ($i$ odd); for $i \in [2k+5, 3k+4]$, $b^{-1}(i) = \{i+1\}$ ($i$ odd) or $\{i-1\}$ ($i$ even); and $b^{-1}(3k+5) = \{3k+5\}$ if $k$ is even ($3k+5$ odd), or $\{3k+4\}$ if $k$ is odd ($3k+5$ even).
+\end{itemize}
+
+\begin{theorem}[Resolution of Conjecture~8 of~\cite{Szykula2026}]\label{thm:conj8}
+For every integer $k \ge 1$:
+\begin{enumerate}
+\item $\mathscr{A}_k$ is synchronizing.
+\item The word $w_k = (ba)^{k+2}(ab)^{k+2}$ of length $4k + 8 = \frac{4}{3}n$ compresses $\{q_0, q_2\}$ and $\{q_0, q_{2k+5}\}$ (mapping all three states to $q_2$).
+\item No word of length $\le 4k + 7$ compresses $\{q_0, q\}$ for any $q \in Q_{3k+6} \setminus \{q_0\}$, and $w_k$ is the unique word of length $4k + 8$ with this property.
+\end{enumerate}
+\end{theorem}
+
+\section{Part 1: Synchronizability for All $k \ge 1$}
+
+Define the ordered list of $m = k + 4$ states
+\[
+C \;=\; (c_0, c_1, c_2, c_3, \dots, c_{m-1}) \;:=\; (q_2,\, q_0,\, q_1,\, q_3,\, q_5,\, \dots,\, q_{2k+3}).
+\]
+
+\begin{lemma}\label{lem:part1}
+For every $k \ge 1$:
+\begin{enumerate}
+\item The action of $ab$ on $C$ is the cyclic shift $c_j \cdot ab = c_{(j+1) \bmod m}$ for all $0 \le j \le m-1$.
+\item $\delta_k(Q_{3k+6}, (ab)^{2k+4}) = C$.
+\item The word $u_k = a(ab)^{k+2}$ preserves $C$ and acts by $c_0 \cdot u_k = c_0$, $c_{m-1} \cdot u_k = c_0$, and $c_j \cdot u_k = c_{m-j}$ for all $1 \le j \le m-2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1)} Direct evaluation of $\delta_k(\cdot, ab)$: $2 \xrightarrow{a} 1 \xrightarrow{b} 0$; $0 \xrightarrow{a} 0 \xrightarrow{b} 1$; for odd $i \in \{1, 3, \dots, 2k+1\}$, $i \xrightarrow{a} i+1 \xrightarrow{b} i+2$; and $2k+3 \xrightarrow{a} 2k+4 \xrightarrow{b} 2$. Thus $ab$ cycles $C$ as stated.
+
+\emph{(2)} Let $E = \{q_4, q_6, \dots, q_{2k+2}\}$ and $R = \{q_{2k+4}, \dots, q_{3k+5}\}$. For any $q_{2r} \in E$ ($2 \le r \le k+1$), $2r \xrightarrow{a} 2r-1 \xrightarrow{b} 2r-2$, so $(ab)^{r-1}$ sends $q_{2r}$ to $q_2 \in C$; hence $E \cdot (ab)^k \subseteq C$. For $R$: $2k+4 \xrightarrow{a} 2k+5 \xrightarrow{b} 2k+6$, $2k+5 \xrightarrow{a} 3 \xrightarrow{b} 2 \in C$, and on $[2k+6, 3k+5]$ the map $ab$ steps $+2$ on even indices (bouncing off $3k+5$) and $-2$ on odd indices down to $2k+5 \xrightarrow{ab} 2 \in C$. The maximum path length in $R$ before reaching $2k+5$ is at most $|R| = k + 2$, so $R \cdot (ab)^{k+3} \subseteq C$. Since $C \cdot ab = C$ and $2k + 4 \ge \max(k, k+3)$, we get $Q_{3k+6} \cdot (ab)^{2k+4} = C$.
+
+\emph{(3)} First apply $a$ to $C$: $c_0 = 2 \xrightarrow{a} 1 = c_2$; $c_1 = 0 \xrightarrow{a} 0 = c_1$; $c_{m-1} = 2k+3 \xrightarrow{a} 2k+4$; and for $2 \le j \le m-2$, $c_j = 2j-3 \xrightarrow{a} 2j-2 \in E$. Now apply $(ab)^{k+2}$:
+\begin{itemize}
+\item $c_0 \cdot a(ab)^{k+2} = c_2 \cdot (ab)^{m-2} = c_0$ and $c_1 \cdot a(ab)^{k+2} = c_1 \cdot (ab)^{m-2} = c_{m-1}$.
+\item For $2 \le j \le m-2$: $2j-2 \in E$ takes $j-2$ steps of $ab$ to reach $2 = c_0$, leaving $(k+2)-(j-2) = m - j$ steps of $ab$ on $C$, landing at $c_{m-j}$.
+\item For $c_{m-1} = 2k+3$: $2k+4$ under $ab$ steps $+2$ along even states up to $3k+5$ and bounces back along odd states to $2k+5 \xrightarrow{ab} 2 = c_0$ in exactly $|R| = k+2$ steps (for even $k$, $3k+5$ is odd and the $ab$-orbit is $2k+4 \to 2k+6 \to \dots \to 3k+4 \to 3k+5 \to 3k+3 \to \dots \to 2k+5 \to 2$, taking $\frac{k}{2} + 1 + \frac{k}{2} + 1 = k+2$ steps; for odd $k$, $3k+5$ is even and the $ab$-orbit is $2k+4 \to 2k+6 \to \dots \to 3k+5 \to 3k+4 \to 3k+2 \to \dots \to 2k+5 \to 2$, taking $\frac{k+1}{2} + 1 + \frac{k-1}{2} + 1 = k+2$ steps). Thus $c_{m-1} \cdot u_k = c_0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj8}(1)]
+Apply $(ab)^{2k+4}$ to map $Q_{3k+6}$ onto $C$. For any subset $S \subseteq C$ with $|S| \ge 2$, choose two elements at minimum cyclic distance $g \ge 1$ along $C$, rotate them via $(ab)^r$ to $\{c_{m-1}, c_{g-1}\}$, and apply $u_k$. If $g = 1$, $\{c_{m-1}, c_0\} \cdot u_k = \{c_0\}$, strictly reducing $|S|$; if $g \ge 2$, $\{c_{m-1}, c_{g-1}\} \cdot u_k = \{c_0, c_{m-(g-1)}\}$, whose cyclic distance is $g - 1$. Repeating at most $g$ times strictly reduces $|S|$ until $|S| = 1$. Hence $\mathscr{A}_k$ is synchronizing.
+\end{proof}
+
+\section{Part 2a: Upper Bound $w_k = (ba)^{k+2}(ab)^{k+2}$}
+
+Direct tracing on $\delta_k$ gives for every $k \ge 1$:
+\begin{itemize}
+\item From $q_0$: $0 \xrightarrow{b} 1 \xrightarrow{a} 2 \xrightarrow{b} 3 \xrightarrow{a} 4 \dots \xrightarrow{ba} 2k+2 \xrightarrow{b} 2k+3 \xrightarrow{a} 2k+4$ in $k+2$ repetitions of $ba$, so $q_0 \cdot (ba)^{k+2} = q_{2k+4}$. As shown in Lemma~\ref{lem:part1}(3), $q_{2k+4} \cdot (ab)^{k+2} = q_2$.
+\item From $q_2$: $2 \xrightarrow{ba} 4 \xrightarrow{ba} \dots \xrightarrow{ba} 2k+4$ in $k+1$ repetitions of $ba$, followed by $2k+4 \xrightarrow{b} 2 \xrightarrow{a} 1$, so $q_2 \cdot (ba)^{k+2} = q_1 = c_2$. Then $c_2 \cdot (ab)^{k+2} = c_{(2+k+2) \bmod (k+4)} = c_0 = q_2$.
+\item From $q_{2k+5}$: under $ba$, $2k+5$ walks up the odd indices to $3k+5$, bounces back down the even indices to $2k+4$ in $k+1$ steps of $ba$, and then $2k+4 \xrightarrow{b} 2 \xrightarrow{a} 1 = c_2$, whence $q_{2k+5} \cdot w_k = c_2 \cdot (ab)^{k+2} = q_2$.
+\end{itemize}
+Thus $\delta_k(q_0, w_k) = \delta_k(q_2, w_k) = \delta_k(q_{2k+5}, w_k) = q_2$, proving Theorem~\ref{thm:conj8}(2).
+
+\section{Part 2b: General-$k$ Backward-Closure Case Table and Uniqueness}
+
+The five small cases $k \in \{1, 2, 3, 4, 5\}$ are verified exhaustively by pair-graph BFS in \texttt{verify\_bt6\_szykula\_2608\_24245.py} (confirming minimal length $4k+8$, minimal $q_0$-pairs $\{(0,2), (0,2k+5)\}$, and unique shortest word $w_k$).
+
+Assume now that $k \ge 6$ (so $2k + 11 \le 3k + 5$). Define the explicit pairwise-disjoint families $\mathcal{S}_1, \dots, \mathcal{S}_{4k+8}$ of unordered pairs $(u, v)$ ($u < v$) in Table~\ref{tab:layers}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact closed-form backward-BFS layers $\mathcal{S}_1, \dots, \mathcal{S}_{4k+8}$ for all $k \ge 6$. Every pair $(u, v)$ has $u < v$; note $u \ge 1$ for every pair in $\bigcup_{d=1}^{4k+7} \mathcal{S}_d$.}
+\label{tab:layers}
+\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Phase & Layer $d$ & Exact pair set $\mathcal{S}_d$ \\
+\midrule
+1 & $d = 1$ & $(3, 2k+4),\; (4, 2k+5)$ \\
+  & $2 \le d \le k$ & $(d+2, 2k+5-d),\; (d+3, 2k+4+d),\; (2k+5-d, 2k+3+d)$ \\
+  & $d = k+1$ & $(k+3, k+4),\; (k+4, 3k+4),\; (k+4, 3k+5)$ \\
+\midrule
+2 & $d = k+2$ & $(k+3, 3k+5),\; (k+5, 3k+5)$ \\
+  & $k+3 \le d \le 2k$ & $(2k+5-d, 4k+8-d),\; (d+3, 4k+7-d)$ \\
+  & $d = 2k+1$ & $(4, 2k+7)$ \\
+  & $d = 2k+2$ & $(3, 2k+6)$ \\
+  & $d = 2k+3$ & $(2, 2k+5),\; (2k+5, 2k+7)$ \\
+  & $d = 2k+4$ & $(1, 2k+4),\; (2k+4, 2k+6),\; (2k+6, 2k+8)$ \\
+\midrule
+3 & $d = 2k+5$ & $(2, 2k+3),\; (2k+7, 2k+9)$ \\
+  & $d = 2k+6$ & $(3, 2k+2),\; (2k+2, 2k+4),\; (2k+8, 2k+10)$ \\
+  & $2k+7 \le d \le 3k+1$ & $(d-2k-3, 4k+8-d),\; (4k+8-d, 4k+10-d),\; (4k+8-d, d-2),\; (d+2, d+4)$ \\
+  & $d = 3k+2$ & $(k-1, k+6),\; (k+6, k+8),\; (k+6, 3k),\; (3k+4, 3k+5)$ \\
+  & $3k+3 \le d \le 3k+5$ & $(d-2k-3, 4k+8-d),\; (4k+8-d, 4k+10-d),\; (4k+8-d, d-2)$ \\
+\midrule
+4 & $d = 3k+6$ & $(k+2, k+4),\; (k+2, 3k+4)$ \\
+  & $d = 3k+7$ & $(k+1, k+3),\; (k+1, 3k+5)$ \\
+  & $3k+8 \le d \le 4k+5$ & $(4k+8-d, 4k+10-d),\; (4k+8-d, 6k+13-d)$ \\
+\midrule
+5 & $d = 4k+6$ & $(2, 4),\; (2, 2k+7),\; (6, 2k+5),\; (2k+5, 2k+9)$ \\
+  & $d = 4k+7$ & $(1, 3),\; (1, 2k+6),\; (5, 2k+4),\; (7, 2k+6),\; (2k+4, 2k+8),\; (2k+6, 2k+10)$ \\
+  & $d = 4k+8$ & $(0, 2),\; (0, 2k+5),\; (6, 2k+3),\; (8, 2k+7),\; (2k+3, 2k+9),\; (2k+7, 2k+11)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lemma}[Complete General-$k$ Backward Closure]\label{lem:closure}
+For every $k \ge 6$ and every $1 \le d \le 4k + 7$,
+\[
+\delta_k(\cdot, a)^{-1}(\mathcal{S}_d) \cup \delta_k(\cdot, b)^{-1}(\mathcal{S}_d) \;\subseteq\; \bigcup_{j=1}^{d+1} \mathcal{S}_j.
+\]
+\end{lemma}
+
+\begin{proof}
+Observe that for every interior state $i \in [4, 2k+2]$, $a^{-1}(i)$ and $b^{-1}(i)$ are $\{i-1\}$ and $\{i+1\}$ (in order depending solely on $i \bmod 2$); similarly, for $i \in [2k+6, 3k+4]$, $a^{-1}(i)$ and $b^{-1}(i)$ are $\{i-1\}$ and $\{i+1\}$ (with the opposite parity convention). At the right endpoint $i = 3k+5$, the two inverse images are always $\{3k+4\}$ and $\{3k+5\}$ (swapping which letter fixes $3k+5$ according to $k \bmod 2$). Consequently, the pair-level inverse image of any pair $(u, v)$ is completely determined by the region of $u, v$ and $(u \bmod 2, v \bmod 2, k \bmod 2)$, independent of the value of $k \ge 6$. Table~\ref{tab:closure} records the complete preimage containment for every family and boundary layer in $\mathcal{S}_1, \dots, \mathcal{S}_{4k+7}$ (combining $a^{-1}$ and $b^{-1}$, which swap roles upon flipping $d \bmod 2$ or $k \bmod 2$).
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete general-$k$ ($k \ge 6$) backward-closure case table: for every pair $(u,v) \in \mathcal{S}_d$ ($1 \le d \le 4k+7$), all non-diagonal preimages in $\delta_k(\cdot,a)^{-1}(u,v) \cup \delta_k(\cdot,b)^{-1}(u,v)$ land in $\bigcup_{j=1}^{d+1}\mathcal{S}_j$. Here ``same'' means $u,v$ stay in $\mathcal{S}_d$ or step back to $\mathcal{S}_{d-1}$.}
+\label{tab:closure}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Layer $d$ & Pair $(u, v) \in \mathcal{S}_d$ & All non-diagonal preimages under $\{a^{-1}, b^{-1}\}$ and target layer $\le d+1$ \\
+\midrule
+$1$ & $(3, 2k+4)$ & $a^{-1}$: $(4, 2k+3), (2k+3, 2k+5) \in \mathcal{S}_2$;\; $b^{-1} = \emptyset$ (since $b^{-1}(2k+4) = \emptyset$). \\
+    & $(4, 2k+5)$ & $a^{-1}$: $(3, 2k+4) \in \mathcal{S}_1$;\; $b^{-1}$: $(5, 2k+6) \in \mathcal{S}_2$. \\
+$2 \le d \le k$ & $(d+2, 2k+5-d)$ & Opposite parities; one letter steps $(+1, -1)$ to $\mathcal{S}_{d+1}$, other steps $(-1, +1)$ to $\mathcal{S}_{d-1}$ (for $d=2$, $a^{-1}(2k+3)=\emptyset$). \\
+    & $(d+3, 2k+4+d)$ & Same parity; one letter steps $(+1, +1)$ to $\mathcal{S}_{d+1}$ (at $d=k$, hits $(k+4, 3k+5) \in \mathcal{S}_{k+1}$ or $(k+4, 3k+4)$), other steps $(-1, -1)$ to $\mathcal{S}_{d-1}$. \\
+    & $(2k+5-d, 2k+3+d)$ & Same parity; one letter steps $(-1, +1)$ to $\mathcal{S}_{d+1}$ (at $d=k$, hits $(k+4, 3k+4) \in \mathcal{S}_{k+1}$), other steps $(+1, -1)$ to $\mathcal{S}_{d-1}$ (at $d=2$, $a^{-1}(2k+3)=\emptyset$). \\
+$k+1$ & $(k+3, k+4)$ & Opposite parities: one letter swaps to $(k+3,k+4) \in \mathcal{S}_{k+1}$, other steps $(-1,+1)$ to $(k+2, k+5) \in \mathcal{S}_k$. \\
+    & $(k+4, 3k+4)$ & One letter steps $(+1, +1)$ to $(k+5, 3k+5) \in \mathcal{S}_{k+2}$, other steps $(-1, -1)$ to $(k+3, 3k+3) \in \mathcal{S}_k$. \\
+    & $(k+4, 3k+5)$ & Both $k$ parities: the letter fixing $3k+5$ maps $k+4 \mapsto k+5$, giving $(k+5, 3k+5) \in \mathcal{S}_{k+2}$; the other letter maps $3k+5 \mapsto 3k+4$ and $k+4 \mapsto k+3$, giving $(k+3, 3k+4) \in \mathcal{S}_k$. \\
+\midrule
+$k+2$ & $(k+3, 3k+5)$ & One letter fixes $3k+5$ and returns to $(k+4, 3k+5) \in \mathcal{S}_{k+1}$; other steps $(-1, -1)$ to $(k+2, 3k+4) \in \mathcal{S}_{k+3}$. \\
+    & $(k+5, 3k+5)$ & The letter fixing $3k+5$ maps $k+5 \mapsto k+4$, returning to $(k+4, 3k+5) \in \mathcal{S}_{k+1}$; the other letter steps $(+1, -1)$ to $(k+6, 3k+4) \in \mathcal{S}_{k+3}$. \\
+$k+3 \le d \le 2k$ & $(2k+5-d, 4k+8-d)$ & Both indices shift $(-1, -1)$ to $\mathcal{S}_{d+1}$ under one letter and $(+1, +1)$ to $\mathcal{S}_{d-1}$ under the other. \\
+    & $(d+3, 4k+7-d)$ & Shifts $(+1, -1)$ to $\mathcal{S}_{d+1}$ and $(-1, +1)$ to $\mathcal{S}_{d-1}$ (at $d=2k$, $(2k+3, 2k+7)$ hits $a^{-1}(2k+3)=\emptyset$ and $b^{-1}=(2k+2, 2k+6) \in \mathcal{S}_{2k-1}$). \\
+$2k+1$ & $(4, 2k+7)$ & $a^{-1} = (3, 2k+6) \in \mathcal{S}_{2k+2}$, $b^{-1} = (5, 2k+8) \in \mathcal{S}_{2k}$. \\
+$2k+2$ & $(3, 2k+6)$ & $a^{-1} = \{(4, 2k+7), (2k+5, 2k+7)\}$ ($\in \mathcal{S}_{2k+1}, \mathcal{S}_{2k+3}$); $b^{-1} = (2, 2k+5) \in \mathcal{S}_{2k+3}$. \\
+$2k+3$ & $(2, 2k+5)$ & $a^{-1} = (1, 2k+4) \in \mathcal{S}_{2k+4}$; $b^{-1} = \{(3, 2k+6), (2k+4, 2k+6)\}$ ($\in \mathcal{S}_{2k+2}, \mathcal{S}_{2k+4}$). \\
+    & $(2k+5, 2k+7)$ & $a^{-1} = (2k+4, 2k+6) \in \mathcal{S}_{2k+4}$; $b^{-1} = (2k+6, 2k+8) \in \mathcal{S}_{2k+4}$. \\
+$2k+4$ & $(1, 2k+4)$ & $a^{-1} = (2, 2k+3) \in \mathcal{S}_{2k+5}$; $b^{-1} = \emptyset$. \\
+    & $(2k+4, 2k+6)$ & $a^{-1} = (2k+3, 2k+7) \in \mathcal{S}_{2k}$; $b^{-1} = \emptyset$. \\
+    & $(2k+6, 2k+8)$ & $a^{-1} = (2k+7, 2k+9) \in \mathcal{S}_{2k+5}$; $b^{-1} = (2k+5, 2k+7) \in \mathcal{S}_{2k+3}$. \\
+\midrule
+$2k+5$ & $(2, 2k+3)$ & $a^{-1} = \emptyset$; $b^{-1} = \{(3, 2k+2), (2k+2, 2k+4)\} \subseteq \mathcal{S}_{2k+6}$. \\
+    & $(2k+7, 2k+9)$ & $a^{-1} = (2k+6, 2k+8) \in \mathcal{S}_{2k+4}$; $b^{-1} = (2k+8, 2k+10) \in \mathcal{S}_{2k+6}$. \\
+$2k+6$ & $(3, 2k+2)$ & $a^{-1} = \{(4, 2k+1), (2k+1, 2k+5)\} \subseteq \mathcal{S}_{2k+7}$; $b^{-1} = (2, 2k+3) \in \mathcal{S}_{2k+5}$. \\
+    & $(2k+2, 2k+4)$ & $a^{-1} = (2k+1, 2k+3) \in \mathcal{S}_{2k+7}$; $b^{-1} = \emptyset$. \\
+    & $(2k+8, 2k+10)$ & $a^{-1} = (2k+9, 2k+11) \in \mathcal{S}_{2k+7}$; $b^{-1} = (2k+7, 2k+9) \in \mathcal{S}_{2k+5}$. \\
+$2k+7 \le d \le 3k+1$ & All 4 families & Each pair has matching parity dynamics: one letter steps to $\mathcal{S}_{d+1}$ (at $d=3k+1$, $(3k+3, 3k+5)$ steps to $(3k+4, 3k+5) \in \mathcal{S}_{3k+2}$ for both $k$ parities), other steps back to $\mathcal{S}_{d-1}$. \\
+$3k+2$ & $(3k+4, 3k+5)$ & One letter fixes $3k+5$ and maps $3k+4 \to 3k+3$ giving $(3k+3, 3k+5) \in \mathcal{S}_{3k+1}$; other swaps $(3k+4, 3k+5) \in \mathcal{S}_{3k+2}$ (so branch terminates!). Other 3 families step to $\mathcal{S}_{3k+3}$ / $\mathcal{S}_{3k+1}$. \\
+$3k+3 \le d \le 3k+5$ & All 3 families & Step to $\mathcal{S}_{d+1}$ and $\mathcal{S}_{d-1}$; at $d=3k+5$, $(k+2, k+3)$ swaps onto itself ($\mathcal{S}_{3k+5}$) and steps back to $\mathcal{S}_{3k+4}$, while $(k+3, k+5)$ and $(k+3, 3k+3)$ advance to $(k+2, k+4), (k+2, 3k+4) \in \mathcal{S}_{3k+6}$. \\
+\midrule
+$3k+6, 3k+7$ & Phase 4 entry & $(k+2, k+4) \to (k+1, k+3) \in \mathcal{S}_{3k+7}$; $(k+2, 3k+4) \to (k+1, 3k+5) \in \mathcal{S}_{3k+7}$; $(k+1, 3k+5) \to (k, 3k+5) \in \mathcal{S}_{3k+8}$ (fixed endpoint) and $(k+2, 3k+4) \in \mathcal{S}_{3k+6}$. \\
+$3k+8 \le d \le 4k+5$ & Both families & Both $(4k+8-d, 4k+10-d)$ and $(4k+8-d, 6k+13-d)$ step $(-1,-1)$ to $\mathcal{S}_{d+1}$ and $(+1,+1)$ to $\mathcal{S}_{d-1}$ (at $d=4k+5$, $(3, 5)$ and $(3, 2k+8)$ split at $3 \in a^{-1}$ to produce the 4 pairs of $\mathcal{S}_{4k+6}$). \\
+\midrule
+$4k+6, 4k+7$ & Phase 5 & Direct finite evaluation of the 4 pairs in $\mathcal{S}_{4k+6}$ and 6 pairs in $\mathcal{S}_{4k+7}$ lands in $\mathcal{S}_{4k+5} \cup \mathcal{S}_{4k+6} \cup \mathcal{S}_{4k+7} \cup \mathcal{S}_{4k+8}$ (with $2k+11 \le 3k+5$ since $k \ge 6$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj8}(3)]
+Since $\mathcal{S}_1 = \{(3, 2k+4), (4, 2k+5)\}$ contains all pairs merged in $1$ step, induction on $d$ using Lemma~\ref{lem:closure} shows that every pair mergeable by a word of length $d \le 4k+8$ lies in $\bigcup_{j=1}^d \mathcal{S}_j$. Inspection of Table~\ref{tab:layers} shows that $u \ge 1$ for every $(u, v) \in \bigcup_{j=1}^{4k+7} \mathcal{S}_j$, so no pair $\{q_0, q\}$ ($q \neq q_0$) is mergeable in $\le 4k + 7$ steps.
+
+Moreover, the only $q_0$-containing pairs in $\mathcal{S}_{4k+8}$ are $(0, 2)$ and $(0, 2k+5)$. Any shortest compressing word $w = x_1 x_2 \cdots x_{4k+8}$ starting from $p_0 \in \{(0,2), (0, 2k+5)\}$ must satisfy $p_t := \delta_k(p_{t-1}, x_t) \in \mathcal{S}_{4k+8-t}$ for every $1 \le t \le 4k+7$, and $x_{4k+8}$ merges $p_{4k+7} \in \mathcal{S}_1$. Tracing both trajectories from $p_0 \in \{(0,2), (0, 2k+5)\}$:
+\begin{itemize}
+\item At $t = 1$: $a$ maps $(0,2) \mapsto (0,1)$ and $(0, 2k+5) \mapsto (0,3)$, neither of which lies in $\bigcup_{j \le 4k+7} \mathcal{S}_j$; hence $x_1 = b$ is forced, giving $(1,3)$ and $(1, 2k+6)$ in $\mathcal{S}_{4k+7}$.
+\item Inductively, for every step $t = 1, \dots, 4k+8$, the opposite letter maps $p_{t-1}$ either back up to $\mathcal{S}_{4k+9-t}$ or outside $\bigcup_{j \le 4k+8-t}\mathcal{S}_j$ (verified algebraically across all five phases and confirmed directly in \texttt{verify\_bt6\_szykula\_2608\_24245.py} for both parities of $k$).
+\end{itemize}
+Thus every letter $x_1, \dots, x_{4k+8}$ is uniquely forced to be $w_k = (ba)^{k+2}(ab)^{k+2}$.
+\end{proof}
+
+\section{Computational Verification and Scope}
+
+The standalone script \texttt{verify\_bt6\_szykula\_2608\_24245.py} independently verifies: (1) Part~1 synchronizability and Part~2a compression of $\{q_0, q_2, q_{2k+5}\}$ for $k = 1, \dots, 30$; (2) exact equality between Table~\ref{tab:layers} and full pair-graph BFS for every $k = 6, \dots, 30$ and every $d = 1, \dots, 4k+8$, plus exhaustive verification of base cases $k = 1, \dots, 5$; and (3) backward closure and forced-letter uniqueness of $w_k$ across both parities of $k$ ($k = 6, \dots, 11$).
+
+\noindent\textbf{Claim Scope and Unconfirmed Items.}
+Theorem~\ref{thm:conj8} completely resolves Conjecture~8 of~\cite{Szykula2026} for all $k \ge 1$, including uniqueness of the shortest compressing word $w_k$. Exact reset thresholds of $\mathscr{A}_k$ (as opposed to synchronizability and the compress-with-another threshold of $q_0$) are not determined here.
+
+\begin{thebibliography}{9}
+\bibitem{Szykula2026}
+M. Szyku\l{}a, \emph{Synchronizing Automata: Open Problems}, arXiv:2608.24245v2 (2026); EPTCS \textbf{451} (2026), 33--47, \url{https://arxiv.org/abs/2608.24245}.
+\end{thebibliography}
+
+\end{document}

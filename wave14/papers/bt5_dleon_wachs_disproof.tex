@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{25,65,120}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Disproof of the Real-Rootedness Conjecture for Differences of Weighted Bond Poset M\"obius Polynomials}}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~5(2) of R.~S. Gonz\'alez D'Le\'on and M.~L. Wachs (\emph{Weighted bond posets and a new chromatic symmetric function}, arXiv:2608.08692v2, 2026), which asserts that whenever $G$ is a graph on $n$ vertices with $k$ connected components and $H \subseteq G$ is a spanning subgraph with the same $k$ connected components, the polynomial $(-1)^{n-k}(\mu_G(t) - \mu_H(t))$ is real-rooted. We construct an explicit infinite family of counterexamples $G_c = K_3^{\sqcup c}$ and $H_c = P_3^{\sqcup c}$ ($n = 3c$, $k = c$) for every integer $c \ge 3$, proving that $(-1)^{2c}(\mu_{G_c}(t) - \mu_{H_c}(t))$ has exactly $2(c-1)$ non-real roots when $c$ is odd and $2(c-2)$ non-real roots when $c$ is even (starting at $c = 3$, $n = 9$, where the reciprocal factor $7u^2 + 37u + 49$ has discriminant $\Delta = -3 < 0$). Every member of the family remains $\gamma$-positive, leaving Conjecture~4(2) of~\cite{GDW2026} intact.
+\end{abstract}
+
+\section{Introduction and Conjecture}
+
+For a finite simple graph $G = (V, E)$, let $\mathcal{W}\Pi_G$ denote the weighted bond poset introduced by Gonz\'alez D'Le\'on and Wachs~\cite{GDW2026}: its elements are weighted partitions $\{(B_1, w_1), \dots, (B_m, w_m)\}$ of $V$ into connected induced subgraphs $G[B_i]$ with integer weights $0 \le w_i \le |B_i| - 1$, ordered by merging two blocks $(B_i, w_i)$ and $(B_j, w_j)$ whose union induces a connected subgraph into $(B_i \cup B_j, w)$ with $w \in \{w_i + w_j, w_i + w_j + 1\}$. The weighted M\"obius polynomial is
+\[
+\mu_G(t) \;:=\; \sum_{x \in \max(\mathcal{W}\Pi_G)} \mu_{\mathcal{W}\Pi_G}(\hat{0}, x)\, t^{w(x)},
+\]
+where $w(x) = \sum_i w_i$ is the total weight of the maximal element $x$. For a disjoint union $G = G_1 \sqcup G_2$, the poset decomposes as a direct product $\mathcal{W}\Pi_{G_1 \sqcup G_2} \cong \mathcal{W}\Pi_{G_1} \times \mathcal{W}\Pi_{G_2}$, so the M\"obius polynomial is multiplicative:
+\begin{equation}\label{eq:mult}
+\mu_{G_1 \sqcup G_2}(t) \;=\; \mu_{G_1}(t)\,\mu_{G_2}(t).
+\end{equation}
+
+In~\cite[Conjecture~5(2)]{GDW2026}, Gonz\'alez D'Le\'on and Wachs conjectured:
+\begin{quote}
+\emph{If $G$ is a graph on $n$ vertices with $k$ connected components and $H \subseteq G$ is a subgraph on $n$ vertices with $k$ connected components, then $(-1)^{n-k}(\mu_G(t) - \mu_H(t))$ is real-rooted.}
+\end{quote}
+
+\section{Infinite Family of Counterexamples}
+
+\begin{lemma}\label{lem:K3P3}
+For the triangle $K_3$ and the $3$-vertex path $P_3$,
+\[
+\mu_{K_3}(t) \;=\; 2t^2 + 5t + 2, \qquad \mu_{P_3}(t) \;=\; t^2 + 3t + 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Direct evaluation of the M\"obius function $\mu(\hat{0}, x)$ on $\mathcal{W}\Pi_{K_3}$ and $\mathcal{W}\Pi_{P_3}$ (independently verified from the poset definition in \texttt{verify\_bt5\_dleon\_wachs\_2608\_08692.py}) gives maximal-element M\"obius values $(2, 5, 2)$ for weights $(0, 1, 2)$ in $K_3$, and $(1, 3, 1)$ for weights $(0, 1, 2)$ in $P_3$.
+\end{proof}
+
+\begin{theorem}\label{thm:disproof}
+For every integer $c \ge 3$, let $G_c = K_3^{\sqcup c}$ and $H_c = P_3^{\sqcup c}$ ($n = 3c$ vertices, $k = c$ connected components, $H_c \subseteq G_c$). Then
+\[
+P_c(t) \;:=\; (-1)^{n-k}\bigl(\mu_{G_c}(t) - \mu_{H_c}(t)\bigr) \;=\; (2t^2 + 5t + 2)^c - (t^2 + 3t + 1)^c
+\]
+is \textbf{not} real-rooted. Specifically, $P_c(t)$ has exactly $2(c-1)$ non-real roots when $c$ is odd and exactly $2(c-2)$ non-real roots when $c$ is even.
+\end{theorem}
+
+\begin{proof}
+Since $n - k = 2c$ is even, $(-1)^{n-k} = +1$. By~\eqref{eq:mult} and Lemma~\ref{lem:K3P3}, $P_c(t) = (2t^2+5t+2)^c - (t^2+3t+1)^c$. Introducing the rational variable $z = \frac{t}{(1+t)^2}$, we observe the exact identities
+\[
+2t^2 + 5t + 2 \;=\; (1+t)^2(2 + z), \qquad t^2 + 3t + 1 \;=\; (1+t)^2(1 + z),
+\]
+whence
+\[
+P_c(t) \;=\; (1+t)^{2c}\bigl((2+z)^c - (1+z)^c\bigr) \;=\; (1+t)^{2c} \sum_{i=0}^{c-1} \binom{c}{i}(2^{c-i} - 1)\,z^i.
+\]
+Thus $P_c(t)$ has a root at $t = -1$ of multiplicity $2$ (coming from the leading $(1+t)^2$ after clearing $z^{c-1} = t^{c-1}/(1+t)^{2c-2}$), and its remaining $2(c-1)$ roots are the solutions of $t/(1+t)^2 = z_j$ where $z_1, \dots, z_{c-1}$ are the roots of $(2+z)^c = (1+z)^c$.
+
+Writing $\frac{2+z}{1+z} = e^{2\pi i j / c}$ ($1 \le j \le c-1$) and solving for $z$ yields
+\[
+z_j \;=\; -1 + \frac{1}{e^{2\pi i j/c} - 1} \;=\; -\frac{3}{2} - \frac{i}{2}\cot\!\left(\frac{\pi j}{c}\right).
+\]
+Notice that for any real $t \in \mathbb{R} \setminus \{-1\}$, $t/(1+t)^2 \in \mathbb{R}$. Therefore, whenever $\operatorname{Im}(z_j) \neq 0$, neither of the two roots $t$ of the quadratic $z_j t^2 + (2z_j - 1)t + z_j = 0$ can be real.
+\begin{itemize}
+\item If $c \ge 3$ is odd, $\cot(\pi j/c) \neq 0$ for all $1 \le j \le c-1$, giving $2(c-1) \ge 4$ non-real roots.
+\item If $c \ge 4$ is even, $\cot(\pi j/c) = 0$ occurs only at $j = c/2$ (where $z_{c/2} = -3/2$ gives two real roots $t = (-4 \pm \sqrt{7})/3$), while the remaining $c - 2$ indices $j \neq c/2$ yield $2(c-2) \ge 4$ non-real roots.
+\end{itemize}
+In particular, at the smallest counterexample $c = 3$ ($n = 9, k = 3$):
+\[
+P_3(t) \;=\; (t+1)^2\bigl(7t^4 + 37t^3 + 63t^2 + 37t + 7\bigr).
+\]
+Dividing the quartic factor by $t^2$ and setting $u = t + t^{-1}$ yields $7u^2 + 37u + 49$, whose discriminant is $\Delta = 37^2 - 4 \cdot 7 \cdot 49 = 1369 - 1372 = -3 < 0$. Hence all four roots of the quartic factor are non-real.
+\end{proof}
+
+\begin{remark}[Preservation of $\gamma$-positivity]
+Because $P_c(t) = \sum_{i=0}^{c-1} \binom{c}{i}(2^{c-i} - 1)\, t^i(1+t)^{2c-2i}$ has strictly positive $\gamma$-coefficients $\gamma_i = \binom{c}{i}(2^{c-i} - 1) > 0$, every $P_c(t)$ is $\gamma$-positive. Thus Theorem~\ref{thm:disproof} refutes Conjecture~5(2) without contradicting Conjecture~4(2) of~\cite{GDW2026}.
+\end{remark}
+
+\section{Computational Verification and Scope}
+
+The standalone script \texttt{verify\_bt5\_dleon\_wachs\_2608\_08692.py} computes $\mu_{K_3}(t)$, $\mu_{P_3}(t)$, and $\mu_{K_3 \sqcup P_3}(t)$ from scratch directly from the poset definition of $\mathcal{W}\Pi_G$, verifies $P_3(t)$ and $\Delta = -3$, and numerically verifies the exact non-real root counts and $\gamma$-expansions for $c = 3, \dots, 12$.
+
+\noindent\textbf{Claim Scope and Unconfirmed Items.}
+Theorem~\ref{thm:disproof} disproves Conjecture~5(2) of~\cite{GDW2026} verbatim via disconnected graphs ($k = c \ge 3$). Whether Conjecture~5(2) holds when restricted to \emph{connected} graphs ($k = 1$) remains open and is not claimed here.
+
+\begin{thebibliography}{9}
+\bibitem{GDW2026}
+R.~S. Gonz\'alez D'Le\'on and M.~L. Wachs, \emph{Weighted bond posets and a new chromatic symmetric function}, arXiv:2608.08692v2 (2026), \url{https://arxiv.org/abs/2608.08692}.
+\end{thebibliography}
+
+\end{document}
