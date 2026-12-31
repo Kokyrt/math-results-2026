@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Asymptotics for the Shepp Urn Stopping Time $E(m, m+k)$}
+\author{K.~Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve Doron Zeilberger's Math 640 (Spring 2020, HW\#23) challenge on the asymptotic growth of the expected stopping time $E(m, m+k)$ in the Shepp urn model. We prove that for every fixed integer $k \ge 1$,
+\[
+E(m, m+k) = k\sqrt{\pi m} - k^2 + O_k(m^{-1/2}) \qquad (m \to \infty),
+\]
+establishing the exact asymptotic constant $C(k) = k\sqrt{\pi}$.
+\end{abstract}
+
+\section{Exact Symmetry Reduction}
+Consider an urn containing $m$ balls labeled $-1$ and $p$ balls labeled $+1$ ($0 \le m < p$), drawn uniformly without replacement until the remaining counts of $-1$ and $+1$ balls become equal. The expected stopping time $E(m,p)$ satisfies the boundary conditions $E(m,m)=0$, $E(0,p)=p$, and the recurrence $E(m,p) = 1 + \frac{m}{m+p}E(m-1,p) + \frac{p}{m+p}E(m,p-1)$ for $0 < m < p$, with exact closed form~\cite{Z2020}
+\begin{equation}\label{eq:exact}
+E(m,p) = \frac{p-m}{\binom{m+p}{m}} \sum_{j=0}^{m} \binom{m+p+1}{j}.
+\end{equation}
+
+\begin{lemma}
+For all integers $m \ge 0$ and $k \ge 1$,
+\[
+E(m, m+k) = k \left( \frac{2^{2m+k}}{\binom{2m+k}{m}} - \frac{1}{2} \sum_{j=m+1}^{m+k} \frac{\binom{2m+k+1}{j}}{\binom{2m+k}{m}} \right).
+\]
+\end{lemma}
+\begin{proof}
+Set $p = m + k$ and $N = 2m + k + 1$. By binomial symmetry $\binom{N}{j} = \binom{N}{N-j}$, we have
+\[
+\sum_{j=0}^{m} \binom{N}{j} = \sum_{j=m+k+1}^{N} \binom{N}{j}.
+\]
+Since the full row sum equals $2^N = 2^{2m+k+1}$, subtracting the central block $j \in \{m+1, \dots, m+k\}$ gives
+\[
+2\sum_{j=0}^{m} \binom{2m+k+1}{j} = 2^{2m+k+1} - \sum_{j=m+1}^{m+k} \binom{2m+k+1}{j}.
+\]
+Dividing by $2\binom{2m+k}{m}$ and multiplying by $p - m = k$ yields the stated identity.
+\end{proof}
+
+\section{Asymptotic Evaluation}
+\begin{theorem}
+For every fixed integer $k \ge 1$, as $m \to \infty$,
+\[
+E(m, m+k) = k\sqrt{\pi m} - k^2 + O_k(m^{-1/2}).
+\]
+In particular, $E(m, m+k) \sim C(k)\sqrt{m}$ with $C(k) = k\sqrt{\pi}$.
+\end{theorem}
+\begin{proof}
+First, rewrite $\binom{2m+k}{m}$ relative to the central binomial coefficient $\binom{2m}{m}$:
+\[
+\frac{\binom{2m+k}{m}}{\binom{2m}{m}} = \prod_{r=1}^{k} \frac{2m+r}{m+r} = 2^k \prod_{r=1}^{k} \left(1 - \frac{r}{2(m+r)}\right) = 2^k \bigl(1 + O_k(m^{-1})\bigr).
+\]
+By Stirling's formula, $\frac{2^{2m}}{\binom{2m}{m}} = \sqrt{\pi m}\bigl(1 + O(m^{-1})\bigr)$. Hence
+\[
+\frac{2^{2m+k}}{\binom{2m+k}{m}} = \frac{2^{2m}}{\binom{2m}{m}} \cdot \frac{2^k \binom{2m}{m}}{\binom{2m+k}{m}} = \sqrt{\pi m}\bigl(1 + O_k(m^{-1})\bigr) = \sqrt{\pi m} + O_k(m^{-1/2}).
+\]
+Second, for each fixed $j = m + t$ with $1 \le t \le k$,
+\[
+\frac{\binom{2m+k+1}{m+t}}{\binom{2m+k}{m}} = \frac{2m+k+1}{m+t} \prod_{r=1}^{t-1} \frac{m+k-r+1}{m+r} = 2 + O_k(m^{-1}).
+\]
+Summing over the $k$ indices $t = 1, \dots, k$ gives
+\[
+\frac{1}{2} \sum_{j=m+1}^{m+k} \frac{\binom{2m+k+1}{j}}{\binom{2m+k}{m}} = k + O_k(m^{-1}).
+\]
+Combining both terms in the lemma yields $E(m, m+k) = k\sqrt{\pi m} - k^2 + O_k(m^{-1/2})$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Z2020} D.~Zeilberger, \emph{Experimental Mathematics (Math 640, Spring 2020)}, HW\#23; \url{https://sites.math.rutgers.edu/~zeilberg/math640_20.html}.
+\end{thebibliography}
+\end{document}

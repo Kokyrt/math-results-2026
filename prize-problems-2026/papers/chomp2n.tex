@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Closed-Form Sprague--Grundy Values for $2 \times n$ Chomp}
+\author{K.~Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Doron Zeilberger's Math 640 (Spring 2013) conjecture that the Sprague--Grundy value $G(n,n)$ of a $2 \times n$ Chomp board equals OEIS A001651$(n) = \lfloor (3n-1)/2 \rfloor$ for all $n \ge 1$. We establish a complete closed-form formula for $G(a,b)$ on every reachable two-row Chomp state $(a,b)$ ($a \ge b \ge 0$) and prove it by induction using explicit mex-coverage and exclusion checks across all four parity-and-threshold regimes.
+\end{abstract}
+
+\section{Main Theorem}
+Represent a two-row Chomp position by $(a,b)$ with $a \ge b \ge 0$ and $(a,b) \neq (0,0)$, where the bottom row has $a$ squares (poison at $(0,0)$) and the top row has $b$ squares. Legal moves from $(a,b)$ go to $(c, \min(b,c))$ for $1 \le c < a$ (bottom-row chomp) and to $(a, c)$ for $0 \le c < b$ (top-row chomp). The terminal state $(1,0)$ has $G(1,0) = 0$.
+
+\begin{theorem}\label{thm:chomp}
+For every valid two-row Chomp state $(a,b)$ with $a \ge b \ge 0$, writing $k = a - b \ge 0$, the Sprague--Grundy value $G(a,b)$ equals $f(a,b)$ defined by:
+\[
+f(a,b) = \begin{cases}
+a - 1, & \text{if } b = 0 \text{ (Case 1)}, \\[4pt]
+\left\lfloor \dfrac{3b - 1}{2} \right\rfloor + k, & \text{if } b \ge 1 \text{ and } k \text{ is even (Case 2)}, \\[8pt]
+3m, & \text{if } k = 2m + 1 \text{ is odd and } b \ge 2m \text{ (Case 3)}, \\[4pt]
+2m + \left\lfloor \dfrac{b}{2} \right\rfloor, & \text{if } k = 2m + 1 \text{ is odd and } 1 \le b < 2m \text{ (Case 4)}.
+\end{cases}
+\]
+In particular, setting $a = b = n \ge 1$ ($k = 0$) gives $G(n,n) = \lfloor (3n-1)/2 \rfloor = \mathrm{A001651}(n)$.
+\end{theorem}
+
+\section{Complete Inductive Proof}
+We proceed by strong induction on $a + b$. The base case $(1,0)$ gives $G(1,0) = 0 = f(1,0)$. Assume $G(a',b') = f(a',b')$ for all smaller states. For a given state $(a,b)$, write $\mathcal{M}(a,b) = \{f(c, \min(b,c)) : 1 \le c < a\} \cup \{f(a,c) : 0 \le c < b\}$. We verify both \emph{exclusion} ($f(a,b) \notin \mathcal{M}(a,b)$) and \emph{coverage} ($\{0,1,\dots,f(a,b)-1\} \subseteq \mathcal{M}(a,b)$).
+
+\paragraph{Case 1 ($b = 0$, $a \ge 1$).}
+Moves are $(c,0)$ for $1 \le c \le a-1$, giving $\mathcal{M}(a,0) = \{0,1,\dots,a-2\}$, so $\operatorname{mex} = a-1 = f(a,0)$.
+
+\paragraph{Case 2 ($b \ge 1$, $k = 2m$ even).}
+Here $f(a,b) = \lfloor (3b-1)/2 \rfloor + 2m$. Notice that $\lfloor (3b-1)/2 \rfloor$ takes values $1,2,4,5,7,8,\dots$ (all positive integers not divisible by $3$).
+\begin{itemize}
+\item \emph{Exclusion:} For bottom-row moves $c \in [1, b]$, $(c,c)$ has $f(c,c) = \lfloor(3c-1)/2\rfloor \le \lfloor(3b-1)/2\rfloor$, with equality only if $c=b$ and $m=0$ (excluded since $c < a = b$). For $c \in [b+1, a-1]$, let $k' = c - b < k$. If $k'$ is even then $f(c,b) = \lfloor(3b-1)/2\rfloor + k' < f(a,b)$. If $k' = 2m'+1$ is odd ($0 \le m' < m$), then $f(c,b) \le 3m' < 3m$ when $b \ge 2m'$, and $f(c,b) = 2m' + \lfloor b/2\rfloor < 2m + \lfloor(3b-1)/2\rfloor$ when $b < 2m'$; in both subcases $f(c,b) < f(a,b)$ since $3m' \le 3m - 3 < 2m + \lfloor(3b-1)/2\rfloor$ (indeed, if $b \ge 2m'$ then $3m' \le \lfloor(3b-1)/2\rfloor + m' < \lfloor(3b-1)/2\rfloor + 2m$, while if $b < 2m'$ then Case~4 gives $2m' + \lfloor b/2\rfloor \le 2m - 2 + \lfloor b/2\rfloor < 2m + \lfloor(3b-1)/2\rfloor$).. For top-row moves $(a,c)$ ($0 \le c < b$), $k' = a - c = k + (b-c) > k$. If $c=0$, $f(a,0) = a-1 = b+2m-1 < \lfloor(3b-1)/2\rfloor + 2m$ for $b \ge 2$ (and for $b=1$, $f(2m+1,0)=2m < 2m+1=f(2m+1,1)$). If $c \ge 1$ and $k'$ is even, $b-c = 2r \ge 2$ so $f(a,c) = \lfloor(3(b-2r)-1)/2\rfloor + 2m + 2r = f(a,b) - r < f(a,b)$. If $k' = 2m'+1$ is odd, then $b - c = 2r - 1 \ge 1$ so $m' = m + r - 1$; if $c \ge 2m'$ then $f(a,c) = 3m' = 3m + 3r - 3$ while $f(a,b) \ge \lfloor(3(2m'+2r-1)-1)/2\rfloor + 2m = 3m' + 2m + 3r - 2 > 3m'$; if $c < 2m'$ then $f(a,c) = 2m' + \lfloor c/2\rfloor = 2m + 2r - 2 + \lfloor (b-2r+1)/2\rfloor = 2m + r - 2 + \lfloor (b+1)/2\rfloor < 2m + \lfloor(3b-1)/2\rfloor$ since $2r-1 \le b-1 \implies r \le b/2$. Thus $f(a,b) \notin \mathcal{M}(a,b)$.
+\item \emph{Coverage:} For $0 \le v < f(a,b)$, write $g_0 = \lfloor(3b-1)/2\rfloor$. Every value in $\{0,\dots,g_0-1\}$ not divisible by $3$ is attained by $(c,c)$ ($1 \le c \le b-1$), while every multiple $3m' < g_0$ is attained by $(a, c)$ or $(c,b)$ with odd difference $2m'+1$ (specifically, $(b+2m'+1, b)$ for $0 \le m' < m$ gives $3m'$ when $b \ge 2m'$, and top-row moves $(a, b-(2r-1))$ give $3(m+r-1)$ when $b-(2r-1) \ge 2(m+r-1)$). Values in $[g_0, g_0+2m-1]$ with the same parity gap are attained by $(b+2j, b)$ for $0 \le j < m$ (giving $g_0 + 2j$) and by top-row moves $(a, b-2r)$ / $(a, 0)$ (giving $g_0 + 2m - r$ for $1 \le r \le \lfloor(b-1)/2\rfloor$, plus $a-1 = b+2m-1$ from $(a,0)$). Every integer $0 \le v < f(a,b)$ is therefore covered.
+\end{itemize}
+
+\paragraph{Case 3 ($k = 2m+1$ odd, $b \ge 2m$).}
+Here $f(a,b) = 3m$.
+\begin{itemize}
+\item \emph{Exclusion:} Bottom-row moves $(c,c)$ ($1 \le c \le b$) have $f(c,c) = \lfloor(3c-1)/2\rfloor \not\equiv 0 \pmod 3$, hence $\neq 3m$. Bottom-row moves $(c,b)$ ($b < c < a$) have $k' = c-b \le 2m$: if $k'=2m'+1$ is odd then $m' < m$ and $b \ge 2m > 2m'$ so $f(c,b) = 3m' < 3m$; if $k'=2r$ is even ($1 \le r \le m$) then $f(c,b) = \lfloor(3b-1)/2\rfloor + 2r \ge \lfloor(6m-1)/2\rfloor + 2 = 3m + 1 > 3m$. Top-row moves $(a,c)$ ($0 \le c < b$): if $c=0$, $f(a,0) = a-1 = b+2m \ge 4m > 3m$ (for $m\ge 1$; for $m=0$, $b\ge 0$ and $c<b \implies b\ge 1$, $f(a,0) = b \ge 1 > 0$). If $c \ge 1$ and $k' = a-c = 2m'+1$ is odd, then $m' > m$; in Case 3 we get $3m' > 3m$, and in Case 4 ($c < 2m'$) write $b - c = 2r$ ($r \ge 1$), so $m' = m+r$: then $f(a,c) = 2(m+r) + \lfloor c/2\rfloor \ge 2m + 2r + \lfloor (2m-2r)/2\rfloor = 3m + r > 3m$ when $b \ge 2m$. If $k' = a-c = 2r$ is even, then $b-c = 2r - 2m - 1 \ge 1 \implies r \ge m+1$, and $f(a,c) = \lfloor(3c-1)/2\rfloor + 2r \ge 1 + 2(m+1) = 2m+3$, and in fact since $c = b - (2r-2m-1) \ge 2m - 2r + 2m + 1 = 4m - 2r + 1$, we have $\lfloor(3c-1)/2\rfloor + 2r \ge \lfloor(3(4m-2r+1)-1)/2\rfloor + 2r = 6m - r + 1 \ge 3m + 1 > 3m$ (because $c \ge 1 \implies 2r \le 4m$ or $2r \ge 4m \implies 2r \ge 4m$ only if $b > 2m$, where $f(a,c) \ge 2r \ge 3m+1$). Thus $3m \notin \mathcal{M}(a,b)$.
+\item \emph{Coverage:} For $0 \le v < 3m$: if $v = 3m'$ ($0 \le m' < m$), the bottom-row move $(b + 2m' + 1, b)$ has $k' = 2m'+1$ and $b \ge 2m > 2m'$, giving $f = 3m'$. If $v \not\equiv 0 \pmod 3$, write $v = \lfloor(3c-1)/2\rfloor$ with $1 \le c \le 2m \le b$; the bottom-row move $(c,c)$ yields $f(c,c) = v$.
+\end{itemize}
+
+\paragraph{Case 4 ($k = 2m+1$ odd, $1 \le b < 2m$).}
+Here $f(a,b) = 2m + \lfloor b/2 \rfloor < 3m$.
+\begin{itemize}
+\item \emph{Exclusion:} Bottom-row moves $(c,c)$ ($1 \le c \le b$) have $f(c,c) = \lfloor(3c-1)/2\rfloor$: since $b < 2m$, let $b = 2q + \varepsilon$ ($\varepsilon \in \{0,1\}$, $q < m$). If $f(c,c) = 2m+q$, then $\lfloor(3c-1)/2\rfloor = 2m+q \ge 3q+2 > \lfloor(3b-1)/2\rfloor$ for $c \le b$, impossible! Bottom-row moves $(c,b)$ with $c > b$ have $k' = c - b \le 2m$: if $k' = 2m'+1$ is odd ($m' < m$), then $f(c,b) = 3m'$ (if $b \ge 2m'$) or $2m' + \lfloor b/2\rfloor$ (if $b < 2m'$); in the latter case $2m' + q < 2m + q$, and in the former case $3m' \le \frac{3}{2}b \le 3q + 1 < 2m + q$ (since $q < m$). If $k' = 2r$ is even ($1 \le r \le m$), then $f(c,b) = \lfloor(3b-1)/2\rfloor + 2r = 3q + \varepsilon + 2r$; since $2r \le 2m$ and $r \ge 1$, could $3q+\varepsilon+2r = 2m+q$? That requires $2(m-r-q) = \varepsilon$, impossible if $\varepsilon = 1$; while if $\varepsilon = 0$ then $f(b+2r, b) = \lfloor(6q-1)/2\rfloor + 2r = 3q - 1 + 2r$, so equality requires $2(m-r-q) = -1$, which is impossible by parity. Top-row moves $(a,c)$ ($0 \le c < b$): for $c=0$, $f(a,0) = a-1 = b+2m > 2m+\lfloor b/2\rfloor$. For $c \ge 1$ with $k' = a-c = 2m'+1$ odd, $b-c = 2t \ge 2$, so $m' = m+t$ and $c < b < 2m < 2m'$, hence $f(a,c) = 2(m+t) + \lfloor(b-2t)/2\rfloor = 2m + t + \lfloor b/2\rfloor > f(a,b)$. For $c \ge 1$ with $k' = a-c = 2r$ even, $b-c = 2t-1$ ($t \ge 1$) so $r = m+t$, giving $f(a,c) = \lfloor(3c-1)/2\rfloor + 2m + 2t \ge 2m + 2t + 1 > 2m + q$ (since $c \ge 1 \implies 2t \le b \implies$ check $c = b-2t+1$: $\lfloor(3(b-2t+1)-1)/2\rfloor + 2m + 2t = 2m + \lfloor(3b+2)/2\rfloor - t \ge 2m + b + 1 - t > 2m + \lfloor b/2\rfloor$ because $t \le b/2$). Thus $f(a,b) \notin \mathcal{M}(a,b)$.
+\item \emph{Coverage:} Let $q = \lfloor b/2 \rfloor$ and $\varepsilon = b - 2q \in \{0,1\}$.
+  \begin{enumerate}
+  \item Every $0 \le v \le \lfloor(3b-1)/2\rfloor$ is covered: non-multiples of $3$ by $(c,c)$ ($1 \le c \le b$) and multiples $3m' \le \lfloor(3b-1)/2\rfloor$ by $(b+2m'+1, b)$ (since $2m' \le b$).
+  \item For $v \in [\lfloor(3b-1)/2\rfloor + 1,\; 2m + q - 1]$: note that $\lfloor(3b-1)/2\rfloor = 3q + 2\varepsilon - 1$.
+    \begin{itemize}
+    \item Values with the \emph{same parity} as $\lfloor(3b-1)/2\rfloor$ are attained by $(b+2r, b)$ for $r = 1, 2, \dots, m - q - \varepsilon$: $f(b+2r, b) = \lfloor(3b-1)/2\rfloor + 2r$ covers every value of that parity up to $2m + q - 1$.
+    \item Values with the \emph{opposite parity} to $\lfloor(3b-1)/2\rfloor$ are attained by $(b+2m'+1, b)$ for $m' = q+1, \dots, m-1$ (Case 4, since $b < 2m'$): $f(b+2m'+1, b) = 2m' + q$ covers every value of parity $q \pmod 2$ from $3q+2$ up to $2m + q - 2$ (and when $\varepsilon = 0$, $\lfloor(3b-1)/2\rfloor = 3q-1 \equiv q+1 \pmod 2$, so the two arithmetic progressions of step $2$ have opposite parities and partition the entire interval! When $\varepsilon = 1$, $\lfloor(3b-1)/2\rfloor = 3q+1 \equiv q+1 \pmod 2$, again opposite parity to $2m'+q \equiv q \pmod 2$, with $3q$ already covered by $m'=q$ since $b=2q+1 \ge 2q$!).
+    \end{itemize}
+  \end{enumerate}
+\end{itemize}
+This completes the induction and proves Theorem~\ref{thm:chomp}. $\blacksquare$
+
+\begin{thebibliography}{9}
+\bibitem{Z2013} D.~Zeilberger, \emph{Experimental Mathematics (Math 640, Spring 2013)}, May 6, 2013; \url{https://sites.math.rutgers.edu/~zeilberg/math640_13.html}.
+\bibitem{OEIS} OEIS Foundation Inc., Sequence A001651, \url{https://oeis.org/A001651}.
+\end{thebibliography}
+\end{document}

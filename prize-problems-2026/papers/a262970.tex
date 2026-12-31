@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Combinatorial Proof of the Exponential Generating Function $T/(1-T)^4$ for OEIS A262970}
+\author{K.~Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a self-contained combinatorial proof of Doron Zeilberger's Math 640 (Spring 2025, HW\#24) challenge: the exponential generating function of $a_n = \sum_{f:[n]\to[n]} \sum_{i=1}^n |\mathrm{cycle}(f,i)|$ (OEIS A262970) equals $T(x)/(1-T(x))^4$, where $T(x) = \sum_{k\ge 1} k^{k-1} x^k / k!$ is the tree function.
+\end{abstract}
+
+\section{Species Decomposition and Proof}
+Let $T(x) = \sum_{k=1}^{\infty} k^{k-1} \frac{x^k}{k!}$ be the exponential generating function (EGF) of rooted labeled trees, satisfying $T(x) = x e^{T(x)}$. Differentiating yields $x T'(x) = \frac{T(x)}{1 - T(x)}$, the EGF of bi-pointed rooted labeled trees (a rooted labeled tree together with an arbitrary distinguished vertex $i$).
+
+\begin{theorem}
+For all $n \ge 1$, the sum of ultimate cycle lengths over all endofunctions $f : [n] \to [n]$ and all starting vertices $i \in [n]$ satisfies
+\[
+\sum_{n=1}^{\infty} a_n \frac{x^n}{n!} = \frac{T(x)}{(1 - T(x))^4}, \qquad
+a_n = \sum_{m=1}^{n} \binom{m+2}{3}\, m\, (n)_m\, n^{n-m-1}.
+\]
+\end{theorem}
+\begin{proof}
+Every endofunction $f : [n] \to [n]$ decomposes uniquely into a set of connected components, each consisting of a directed cycle of rooted labeled trees. The quantity $a_n$ counts triples $(f, i, c)$ where $i \in [n]$ is a marked vertex in some connected component $K$ and $c$ is a marked vertex on the unique cycle of $K$.
+
+Let $r$ be the root on the cycle of $K$ whose tree $\tau_r$ contains $i$. Split the marked component $K$ into two disjoint cases:
+\begin{enumerate}
+\item $c = r$: the cycle consists of the bi-pointed tree $\tau_r$ (EGF $\frac{T}{1-T}$) followed by an ordered sequence of $m-1 \ge 0$ rooted trees (EGF $\frac{1}{1-T}$), contributing $C_1(x) = \frac{T(x)}{(1-T(x))^2}$.
+\item $c \neq r$: the cycle is split by $r$ and $c$ into $\tau_r$ (EGF $\frac{T}{1-T}$), a sequence of trees from $r$ to $c$ (EGF $\frac{1}{1-T}$), the rooted tree $\tau_c$ (EGF $T$), and a sequence of trees from $c$ to $r$ (EGF $\frac{1}{1-T}$), contributing $C_2(x) = \frac{T(x)^2}{(1-T(x))^3}$.
+\end{enumerate}
+Thus the marked component has EGF $C(x) = C_1(x) + C_2(x) = \frac{T(x)}{(1-T(x))^3}$. The remaining unmarked components form a set of directed cycles of rooted trees, with EGF $U(x) = \exp\!\bigl(\sum_{m\ge 1} \frac{T^m}{m}\bigr) = \frac{1}{1-T(x)}$. By the labeled product rule,
+\[
+\sum_{n=1}^{\infty} a_n \frac{x^n}{n!} = C(x) U(x) = \frac{T(x)}{(1 - T(x))^4}.
+\]
+Expanding $(1-T)^{-4} = \sum_{m\ge 1} \binom{m+2}{3} T^{m-1}$ and applying Lagrange inversion $[x^n]T(x)^m = \frac{m\, n^{n-m-1}}{(n-m)!}$ gives the closed form for $a_n$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Z2025} D.~Zeilberger, \emph{Experimental Mathematics (Math 640, Spring 2025)}, HW\#24; \url{https://sites.math.rutgers.edu/~zeilberg/math640_25.html}.
+\bibitem{OEIS} OEIS Foundation Inc., Sequence A262970, \url{https://oeis.org/A262970}.
+\end{thebibliography}
+\end{document}

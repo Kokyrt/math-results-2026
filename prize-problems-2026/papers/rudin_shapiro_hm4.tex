@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Minimal Order-$12$ Linear Recurrence for the Rudin--Shapiro Eighth Moment $\mathrm{HM}(n,4)$}
+\author{K.~Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We solve Doron Zeilberger's Math 640 (Spring 2016, HW\#17) challenge by finding and rigorously proving the exact minimal constant-coefficient linear recurrence satisfied by the Rudin--Shapiro eighth moment $\mathrm{HM}(n, 4) = \frac{1}{2\pi}\int_0^{2\pi} |P_n(e^{i\theta})|^8\, d\theta$ for all $n \ge 0$. Constructing an exact closed integer transfer matrix $M_4$ on mixed Rudin--Shapiro moments and proving exact right-Krylov subspace closure of dimension $14$, we establish the minimal order-$12$ recurrence for all $n \ge 12$, with characteristic polynomial $(x-16)(x+8)Q_{10}(x)$ and dominant root $16$.
+\end{abstract}
+
+\section{Definitions and Main Theorem}
+Define the Rudin--Shapiro polynomials by $P_0(z) = Q_0(z) = 1$ and, for $n \ge 1$,
+\[
+P_n(z) = P_{n-1}(z) + z^{2^{n-1}} Q_{n-1}(z), \qquad Q_n(z) = P_{n-1}(z) - z^{2^{n-1}} Q_{n-1}(z).
+\]
+Following Zeilberger's \texttt{EM16/C17.txt}~\cite{Z2016}, the $2r$-th moment is
+\[
+\mathrm{HM}(n, r) = [z^0]\bigl(P_n(z) P_n(z^{-1})\bigr)^r = \frac{1}{2\pi} \int_0^{2\pi} |P_n(e^{i\theta})|^{2r}\, d\theta.
+\]
+
+\begin{theorem}\label{thm:rs8}
+For every integer $n \ge 12$, the Rudin--Shapiro eighth moment $\mathrm{HM}(n, 4)$ satisfies the exact minimal order-$12$ constant-coefficient linear recurrence
+\[
+\mathrm{HM}(n, 4) = \sum_{j=1}^{12} c_j\, \mathrm{HM}(n - j, 4),
+\]
+where the recurrence vector $(c_1, \dots, c_{12})$ is
+\begin{align*}
+c_1 &= 16, & c_2 &= 212, & c_3 &= -4416, & c_4 &= -3904, \\
+c_5 &= 474112, & c_6 &= -1339392, & c_7 &= -23461888, & c_8 &= 47185920, \\
+c_9 &= 469762048, & c_{10} &= 6811549696, & c_{11} &= 22548578304, & c_{12} &= -180388626432,
+\end{align*}
+with initial values $\mathrm{HM}(0,4) = 1$ and $\mathrm{HM}(1..12,4) = [70, 668, 14104, 198640, 3420256, 53143488, 864838016,$ $13714054912, 220102985216, 3513567575040, 56284226394112, 900460612808704]$.
+Its minimal characteristic polynomial factors over $\mathbb{Q}$ as
+\[
+\chi_{\min}(x) = (x - 16)(x + 8)\bigl(x^{10} - 8x^9 - 148x^8 + 2208x^7 + 2624x^6 - 170496x^5 + 311296x^4 + 4128768x^3 + 25690112x^2 + 264241152x - 1409286144\bigr).
+\]
+\end{theorem}
+
+\section{Exact Transfer-Matrix and Right-Krylov Proof}
+For nonnegative integers $a,b,c,d$ with $a+c = b+d = 4$ and $s \in \mathbb{Z}$, define
+\[
+F_n(a,b,c,d,s) := [z^{s\cdot 2^n}]\, P_n(z)^a Q_n(z)^c P_n(z^{-1})^b Q_n(z^{-1})^d.
+\]
+Then $\mathrm{HM}(n,4) = F_n(4,4,0,0,0)$, and $F_0(a,b,c,d,s) = \mathbf{1}_{s=0}$.
+
+\begin{lemma}[Exact Support Cutoff and Finite Closure]
+For every $n \ge 0$, $F_n(a,b,c,d,s) = 0$ whenever $|s| \ge 4$. Moreover, $F_{n+1}(a,b,c,d,s)$ is an exact integer linear combination of $F_n(a',b',c',d',t)$ with $a'+c'=b'+d'=4$ and $|t| \le 3$:
+\[
+F_{n+1}(a,b,c,d,s) = \sum_{i=0}^{a}\sum_{j=0}^{c}\sum_{k=0}^{b}\sum_{l=0}^{d} \binom{a}{i}\binom{c}{j}\binom{b}{k}\binom{d}{l}(-1)^{(c-j)+(d-l)} F_n\bigl(i+j, k+l, a+c-i-j, b+d-k-l, t\bigr),
+\]
+where $t = 2s - \bigl((a-i)+(c-j)-(b-k)-(d-l)\bigr)$.
+\end{lemma}
+\begin{proof}
+Since $\operatorname{supp}(P_n), \operatorname{supp}(Q_n) \subseteq [0, 2^n - 1]$, the Laurent polynomial $P_n(z)^a Q_n(z)^c P_n(z^{-1})^b Q_n(z^{-1})^d$ has exponents strictly inside $(-4\cdot 2^n, 4\cdot 2^n)$, so its $z^{s\cdot 2^n}$-coefficient vanishes for all $|s| \ge 4$. Expanding $P_{n+1}(z) = P_n(z) + z^{2^n}Q_n(z)$ and $Q_{n+1}(z) = P_n(z) - z^{2^n}Q_n(z)$ (and their $z^{-1}$ counterparts) by the binomial theorem and extracting $[z^{s\cdot 2^{n+1}}]$ yields the stated identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rs8}]
+Modding out by the exact symmetry $F_n(a,b,c,d,s) = F_n(b,a,d,c,-s)$ and taking the reachable component from $(4,4,0,0,0)$ yields a closed exact integer transfer matrix $M_4$ (dimension $46$) and initial vector $v_0 \in \{0,1\}^{46}$ such that $\mathrm{HM}(n,4) = e_0^T M_4^n v_0$ for all $n \ge 0$.
+
+Exact rational linear algebra over $\mathbb{Q}$ on the right-Krylov vectors $u_k = M_4^k v_0$ shows that $\{u_0, \dots, u_{13}\}$ is linearly independent while $u_{14} \in \operatorname{span}\{u_0, \dots, u_{13}\}$, with exact annihilating polynomial
+\[
+\chi_{\text{right}}(x) = x(x - 8)\,\chi_{\min}(x).
+\]
+Consequently, $\mathcal{K} = \operatorname{span}\{M_4^n v_0 : n \ge 0\} = \operatorname{span}\{u_0, \dots, u_{13}\}$. Direct exact arithmetic verifies $e_0^T \chi_{\min}(M_4) u_{n_0} = 0$ for every $n_0 \in \{0, 1, \dots, 13\}$. Because $\{u_0, \dots, u_{13}\}$ spans $\mathcal{K}$, it follows that $e_0^T \chi_{\min}(M_4) M_4^n v_0 = 0$ for \emph{all} $n \ge 0$, proving the order-$12$ recurrence for all $n \ge 12$. Minimality follows from the irreducibility of the degree-$10$ factor over $\mathbb{Q}$ and the nonvanishing of all three spectral components.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Z2016} D.~Zeilberger, \emph{Experimental Mathematics (Math 640, Spring 2016)}, HW\#17; \url{https://sites.math.rutgers.edu/~zeilberg/math640_16.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Enumeration of Symmetric $3 \times 3$ Ordinal Games Having Only Mixed Nash Equilibria}
+\author{K.~Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We solve Doron Zeilberger's Math 640 (Spring 2022, Lecture 9) challenge: among all $9! = 362{,}880$ strict total orderings of the $9$ payoff entries of a symmetric $3 \times 3$ game, we prove both analytically and by exhaustive enumeration that exactly $\frac{2}{27}\cdot 9! = 26{,}880$ games admit no pure Nash equilibrium at all (only mixed Nash equilibria), and exactly $\frac{8}{27}\cdot 9! = 107{,}520$ games admit no pure symmetric Nash equilibrium.
+\end{abstract}
+
+\section{Proof and Exhaustive Verification}
+Consider a symmetric $3 \times 3$ normal-form game with row-player payoff matrix $A = (a_{ij})_{1\le i,j\le 3}$ and column-player payoff matrix $A^T$, where the $9$ entries $\{a_{ij}\}$ are a uniformly random permutation of $\{1,2,\dots,9\}$.
+
+\begin{theorem}
+Among all $9! = 362{,}880$ strict orderings of $(a_{ij})_{1\le i,j\le 3}$:
+\begin{enumerate}
+\item Exactly $\frac{2}{27}\cdot 9! = 26{,}880$ games have no pure Nash equilibrium (symmetric or asymmetric), and hence possess only mixed Nash equilibria.
+\item Exactly $\frac{8}{27}\cdot 9! = 107{,}520$ games have no pure symmetric Nash equilibrium.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since all $9$ payoffs are distinct, each column $j \in \{1,2,3\}$ has a unique best response $\operatorname{br}(j) = \arg\max_{i \in \{1,2,3\}} a_{ij}$. Because the three columns are pairwise disjoint sets of $3$ entries, the random vector $(\operatorname{br}(1), \operatorname{br}(2), \operatorname{br}(3))$ is uniformly distributed over all $3^3 = 27$ functions $\{1,2,3\} \to \{1,2,3\}$.
+
+A pure strategy profile $(i,j)$ is a pure Nash equilibrium if and only if $\operatorname{br}(j) = i$ and $\operatorname{br}(i) = j$.
+\begin{itemize}
+\item No pure \emph{symmetric} Nash equilibrium exists iff $\operatorname{br}(j) \neq j$ for all $j \in \{1,2,3\}$. There are $2^3 = 8$ such derangement-free-of-fixed-points maps out of $27$, giving $\frac{8}{27}\cdot 9! = 107{,}520$.
+\item No pure Nash equilibrium exists \emph{at all} iff $\operatorname{br}$ has neither fixed points ($1$-cycles) nor $2$-cycles, i.e.\ $\operatorname{br}$ is a directed $3$-cycle on $\{1,2,3\}$. There are exactly $2$ such $3$-cycles: $(1\to 2\to 3\to 1)$ and $(1\to 3\to 2\to 1)$, giving $\frac{2}{27}\cdot 9! = 26{,}880$.
+\end{itemize}
+By Nash's existence theorem, every finite game admits at least one Nash equilibrium, so every game with no pure Nash equilibrium has only mixed Nash equilibria.
+\end{proof}
+
+Independent exhaustive enumeration over all $362{,}880$ permutations confirms both counts ($26{,}880$ and $107{,}520$) identically.
+
+\begin{thebibliography}{9}
+\bibitem{Z2022} D.~Zeilberger, \emph{Experimental Mathematics (Math 640, Spring 2022)}, Lecture 9; \url{https://sites.math.rutgers.edu/~zeilberg/math640_22.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Proof of the Trivariate Gaussian Limit Conjecture for Sucker's Bets}
+\author{K.~Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the conjecture of S.~B.~Ekhad and D.~Zeilberger (2017) on the limiting trivariate distribution of the pairwise dominance statistics $(s_1, s_2, s_3)$ on uniform words $w \in \mathcal{W}(n,n,n)$. Using an exact rank-sum decomposition together with a H\'ajek uniform-rank projection, we show that $(s_1, s_2, s_3)/\sigma_n$ with $\sigma_n = \sqrt{n^2(2n+1)/3}$ converges in distribution as $n \to \infty$ to the singular trivariate normal law $\mathcal{N}(0, \Sigma)$ with $\Sigma_{ii} = 1$ and $\Sigma_{ij} = -1/2$ ($i \neq j$), matching the $c \to 1^-$ limit of the Ekhad--Zeilberger density family and all mixed moments $S(2k,2k,2k) = \frac{(3k)!(2k)!}{8^k(k!)^2}$.
+\end{abstract}
+
+\section{Introduction}
+Let $\mathcal{W}(n,n,n)$ denote the set of all $(3n)!/(n!)^3$ words over the alphabet $\{1,2,3\}$ containing $n$ copies of each letter, equipped with the uniform probability measure. For a word $w = w_1\cdots w_{3n} \in \mathcal{W}(n,n,n)$, define the three cyclic pairwise dominance scores
+\[
+s_1(w) = \#\{(p,q) : p<q,\, w_p=1,\, w_q=2\} - \#\{(p,q) : p<q,\, w_p=2,\, w_q=1\},
+\]
+and analogously $s_2(w)$ for $(2,3)$ and $s_3(w)$ for $(3,1)$. Ekhad and Zeilberger~\cite{EZ2017} computed exact polynomial formulas for the low-order mixed moments and conjectured that the standardized vector $\mathbf{S}_n = (s_1, s_2, s_3)/\sigma_n$, where $\sigma_n = \sqrt{\operatorname{Var}(s_1)} = \sqrt{n^2(2n+1)/3}$, converges in distribution to the $c \to 1^-$ limit of the trivariate Gaussian family $f(x,y,z;c) = N(c)\exp(-\frac12 \mathbf{x}^T A(c) \mathbf{x})$.
+
+\section{Exact Rank-Sum Decomposition}
+Let $N = 3n$, and for each letter $a \in \{1,2,3\}$ let $P_a = \{p \in \{1,\dots,N\} : w_p = a\}$ and $T_a = \sum_{p \in P_a} p$. Set $S = s_1 + s_2 + s_3$.
+
+\begin{lemma}\label{lem:ranksum}
+For every word $w \in \mathcal{W}(n,n,n)$,
+\[
+s_1 = \frac{2}{3}(T_2 - T_1) + \frac{1}{3} S, \qquad
+s_2 = \frac{2}{3}(T_3 - T_2) + \frac{1}{3} S, \qquad
+s_3 = \frac{2}{3}(T_1 - T_3) + \frac{1}{3} S.
+\]
+Moreover, $\mathbb{E}[S] = 0$ and $\operatorname{Var}(S) = n^2$.
+\end{lemma}
+\begin{proof}
+Fix a position $p \in P_1$. Summing $\operatorname{sgn}(q-p)$ over all $q \in \{1,\dots,N\}$ gives $(N-p)-(p-1) = N+1-2p$. Summing over all $p \in P_1$, pairs $(p,q) \in P_1 \times P_1$ cancel by antisymmetry, leaving
+\[
+s_1 - s_3 = \sum_{p \in P_1}(N+1-2p) = n(N+1) - 2T_1.
+\]
+Cyclically, $s_2 - s_1 = n(N+1) - 2T_2$ and $s_3 - s_2 = n(N+1) - 2T_3$. Subtracting the second identity from the first gives $3s_1 - (s_1+s_2+s_3) = 2(T_2 - T_1)$, which yields the stated formula for $s_1$ (and cyclically for $s_2, s_3$). Finally, using the known exact second moments $\operatorname{Var}(s_i) = \frac{n^2(2n+1)}{3}$ and $\operatorname{Cov}(s_i, s_j) = -\frac{n^3}{3}$ ($i \neq j$), we obtain
+\[
+\operatorname{Var}(S) = 3\cdot\frac{n^2(2n+1)}{3} + 6\cdot\left(-\frac{n^3}{3}\right) = n^2(2n+1) - 2n^3 = n^2. \qedhere
+\]
+\end{proof}
+
+Since $\sigma_n = \sqrt{n^2(2n+1)/3} = \Theta(n^{3/2})$ while $\operatorname{Var}(S) = n^2$, we immediately obtain $S/\sigma_n \xrightarrow{L^2} 0$.
+
+\section{H\'ajek Uniform-Rank Projection and CLT}
+\begin{theorem}\label{thm:clt}
+As $n \to \infty$, $\mathbf{S}_n = (s_1, s_2, s_3)/\sigma_n \xrightarrow{d} \mathcal{N}(\mathbf{0}, \Sigma)$, where $\Sigma_{ii} = 1$ and $\Sigma_{ij} = -1/2$ for $i \neq j$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:ranksum}, Slutsky's theorem, and the Cram\'er--Wold device, it suffices to prove that for any real constants $(a_1, a_2, a_3)$, the linear rank statistic $L_n = \sum_{r=1}^{3} c_r T_r$ (with $c_1 = \frac{2}{3}(a_3 - a_1)$, $c_2 = \frac{2}{3}(a_1 - a_2)$, $c_3 = \frac{2}{3}(a_2 - a_3)$, noting $c_1+c_2+c_3 = 0$) satisfies $L_n/\sigma_n \xrightarrow{d} \mathcal{N}(0, \mathbf{a}^T \Sigma \mathbf{a})$.
+
+Let $U_1, \dots, U_N$ be i.i.d.\ $\operatorname{Uniform}(0,1)$ random variables, and let $R_k = \sum_{m=1}^{N} \mathbf{1}\{U_m \le U_k\}$ be the rank of $U_k$. Assign deterministic weights $b_k \in \{c_1, c_2, c_3\}$ (each appearing $n$ times, so $\sum_{k=1}^{N} b_k = 0$). Then $L_n \stackrel{d}{=} \sum_{k=1}^{N} b_k R_k$. Write $D_k = \frac{R_k}{N+1} - U_k$, so
+\[
+\frac{L_n}{N+1} \stackrel{d}{=} M_n + \mathcal{R}_n, \qquad M_n = \sum_{k=1}^{N} b_k U_k, \qquad \mathcal{R}_n = \sum_{k=1}^{N} b_k D_k.
+\]
+Conditional on $R_k = i$, the order statistic $U_{(i)}$ follows $\operatorname{Beta}(i, N+1-i)$ with mean $i/(N+1)$ and variance $\frac{i(N+1-i)}{(N+1)^2(N+2)}$. Averaging over uniform $i \in \{1,\dots,N\}$ yields
+\[
+\mathbb{E}[D_1^2] = \frac{1}{N(N+1)^2(N+2)} \sum_{i=1}^{N} i(N+1-i) = \frac{1}{6(N+1)}.
+\]
+Since $\sum_{k=1}^{N} D_k = \frac{N}{2} - \sum_{k=1}^{N} U_k$ has variance $\frac{N}{12}$, symmetry among distinct pairs $(k,m)$ gives $\mathbb{E}[D_1 D_2] = \frac{1}{N(N-1)}\left(\frac{N}{12} - \frac{N}{6(N+1)}\right) = \frac{1}{12(N+1)}$. Because $\sum_{k=1}^{N} b_k = 0$,
+\[
+\mathbb{E}[\mathcal{R}_n^2] = (\mathbb{E}[D_1^2] - \mathbb{E}[D_1 D_2])\sum_{k=1}^{N} b_k^2 = \frac{1}{12(N+1)} \sum_{k=1}^{N} b_k^2 = O(1).
+\]
+Hence $\frac{N+1}{\sigma_n}\mathcal{R}_n = O_{L^2}(n^{-1/2}) \xrightarrow{L^2} 0$. Meanwhile, $M_n = \sum_{k=1}^{N} b_k U_k$ is a sum of independent bounded random variables with $\operatorname{Var}(M_n) = \frac{1}{12}\sum_{k=1}^{N} b_k^2 = \frac{n}{12}(c_1^2 + c_2^2 + c_3^2)$. Using $c_1^2+c_2^2+c_3^2 = \frac{8}{9}(a_1^2+a_2^2+a_3^2 - a_1 a_2 - a_2 a_3 - a_3 a_1)$, we obtain
+\[
+\operatorname{Var}\!\left(\frac{N+1}{\sigma_n} M_n\right) = \frac{(3n+1)^2}{n^2(2n+1)/3} \cdot \frac{n}{12} \cdot \frac{8}{9}\, \mathbf{a}^T \Sigma \mathbf{a} \longrightarrow \mathbf{a}^T \Sigma \mathbf{a}.
+\]
+The Lindeberg--Feller CLT applies to $\frac{N+1}{\sigma_n}M_n$ (since $|b_k U_k| \le \max|c_r| = O(1)$ while $\sqrt{\operatorname{Var}(M_n)} = \Theta(\sqrt{n})$), completing the proof by Slutsky's theorem.
+\end{proof}
+
+\begin{corollary}
+For every $k \ge 1$, the limiting symmetric mixed moment of $(Z_1, Z_2, Z_3) \sim \mathcal{N}(\mathbf{0}, \Sigma)$ is
+\[
+S(2k, 2k, 2k) = \mathbb{E}[Z_1^{2k} Z_2^{2k} Z_3^{2k}] = \frac{(3k)!(2k)!}{8^k (k!)^2},
+\]
+and the $c \to 1^-$ limit of the Ekhad--Zeilberger density family coincides with $\mathcal{N}(\mathbf{0}, \Sigma)$ (with the corrected normalizing constant $N(c) = (2\pi)^{-3/2}(\det A(c))^{1/2}$).
+\end{corollary}
+
+\begin{thebibliography}{9}
+\bibitem{EZ2017} S.~B.~Ekhad and D.~Zeilberger, \emph{A Treatise on Sucker's Bets}, arXiv:1710.10344 (2017); \url{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/suckerbets.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Inclusion--Exclusion, Bitmask Dynamic Programming, and Limiting Distribution for Three-Player \texttt{ZLs}$([m_1,m_2,m_3], s)$}
+\author{K.~Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We solve Doron Zeilberger's Math 640 (Spring 2020) challenge on computing $\mathrm{ZLs}([m_1,m_2,m_3], s)$, the exact probability that a random three-player normal-form game with strategy counts $(m_1, m_2, m_3)$ has exactly $s$ pure Nash equilibria. We formulate an exact inclusion--exclusion algorithm backed by a canonical lowest-set-bit unordered-matching bitmask dynamic program that computes $c_r(m_1, m_2, m_3)$ as a falling-factorial polynomial in $m_1$ for all $m_1$ simultaneously, derive an explicit closed form for $[m, 2, 2]$, and prove that $\lim_{m_1 \to \infty} \mathrm{ZLs}([m_1,m_2,m_3], s) = \operatorname{Bin}\!\left(m_2 m_3, \frac{1}{m_2 m_3}\right)(s)$.
+\end{abstract}
+
+\section{Inclusion--Exclusion Formulation}
+In a random three-player game on $[m_1] \times [m_2] \times [m_3]$ with continuous i.i.d.\ payoffs, a subset $S \subseteq [m_1] \times [m_2] \times [m_3]$ is \emph{compatible} (can simultaneously consist of pure Nash equilibria) if and only if no two distinct cells in $S$ agree in two coordinates. Every compatible subset $S$ of size $r$ is a subset of pure Nash equilibria with exact probability $N^{-r}$, where $N = m_1 m_2 m_3$. By inclusion--exclusion,
+\[
+\mathrm{ZLs}([m_1,m_2,m_3], s) = \sum_{r=s}^{M} (-1)^{r-s} \binom{r}{s} \frac{c_r(m_1, m_2, m_3)}{N^r},
+\]
+where $M = \min(m_1 m_2, m_2 m_3, m_3 m_1)$ and $c_r(m_1, m_2, m_3)$ is the number of compatible subsets of size $r$.
+
+\section{Canonical Unordered-Matching Bitmask DP}
+For each slice $a \in [m_1]$, the subset $S_a = \{(b,c) \in [m_2]\times[m_3] : (a,b,c) \in S\}$ is a matching in $K_{m_2, m_3}$ (no two elements share a row $b$ or column $c$). Moreover, compatibility between distinct slices $a \neq a'$ holds if and only if $S_a \cap S_{a'} = \emptyset$. Therefore, choosing a compatible set $S$ of size $r$ is equivalent to choosing an unordered collection of $k$ nonempty pairwise-disjoint matchings in $K_{m_2, m_3}$ whose union has size $r$, and then assigning them injectively to $k$ distinct slices in $[m_1]$ in $(m_1)_k$ ways:
+\begin{theorem}
+Let $p_{r,k}(m_2, m_3)$ denote the number of unordered sets of $k$ nonempty pairwise-disjoint matchings in $K_{m_2, m_3}$ of total cardinality $r$. Then for all $m_1 \ge 1$,
+\[
+c_r(m_1, m_2, m_3) = \sum_{k=0}^{\min(m_1, r)} p_{r,k}(m_2, m_3)\, (m_1)_k.
+\]
+\end{theorem}
+Ordering nonempty matchings by their lowest set bit in the $m_2 m_3$-bit mask yields a canonical DP computing all $p_{r,k}(m_2, m_3)$ in a single pass. In particular, this yields $c_9(3,3,3) = 12$ and $c_{12}(4,4,3) = 576$, and for $(m_2, m_3) = (2,2)$ gives the exact closed form:
+\begin{align*}
+c_0(m,2,2) &= 1, & c_1(m,2,2) &= 4m, \\
+c_2(m,2,2) &= 2m + 6(m)_2, & c_3(m,2,2) &= 4(m)_2 + 4(m)_3, \\
+c_4(m,2,2) &= (m)_2 + 2(m)_3 + (m)_4.
+\end{align*}
+
+\section{Limiting Distribution as $m_1 \to \infty$}
+\begin{theorem}
+For any fixed $m_2, m_3 \ge 1$ and $0 \le s \le m_2 m_3$,
+\[
+\lim_{m_1 \to \infty} \mathrm{ZLs}([m_1, m_2, m_3], s) = \binom{m_2 m_3}{s} \left(\frac{1}{m_2 m_3}\right)^s \left(1 - \frac{1}{m_2 m_3}\right)^{m_2 m_3 - s}.
+\]
+\end{theorem}
+\begin{proof}
+In $c_r(m_1, m_2, m_3) / (m_1 m_2 m_3)^r$, the only term that survives as $m_1 \to \infty$ is $k = r$, corresponding to $r$ singleton matchings. There are $\binom{m_2 m_3}{r}$ ways to choose $r$ distinct cells in $[m_2]\times[m_3]$, so $p_{r,r}(m_2, m_3) = \binom{m_2 m_3}{r}$ and
+\[
+\lim_{m_1 \to \infty} \frac{c_r(m_1, m_2, m_3)}{(m_1 m_2 m_3)^r} = \frac{\binom{m_2 m_3}{r}}{(m_2 m_3)^r}.
+\]
+Substituting into the finite PIE sum over $r = s, \dots, m_2 m_3$ gives $\binom{m_2 m_3}{s}(m_2 m_3)^{-s} \sum_{j=0}^{m_2 m_3 - s} (-1)^j \binom{m_2 m_3 - s}{j} (m_2 m_3)^{-j} = \binom{m_2 m_3}{s}(m_2 m_3)^{-s}(1 - (m_2 m_3)^{-1})^{m_2 m_3 - s}$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Z2020} D.~Zeilberger, \emph{Experimental Mathematics (Math 640, Spring 2020)}, \url{https://sites.math.rutgers.edu/~zeilberg/math640_20.html}.
+\end{thebibliography}
+\end{document}

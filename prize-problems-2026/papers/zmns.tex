@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Explicit Finite-$n$ Convergence Bound for \texttt{Zmns}$(n,n,s)$}
+\author{K.~Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Doron Zeilberger's Math 640 (Spring 2020) challenge that the probability $\mathrm{Zmns}(n,n,s)$ of having exactly $s$ pure Nash equilibria in a random $n \times n$ two-player normal-form game converges to $\frac{1}{e\cdot s!}$ as $n \to \infty$, with the explicit non-asymptotic error bound $\left|\mathrm{Zmns}(n,n,s) - \frac{1}{e\cdot s!}\right| \le \frac{e(s^2+s+1)}{n\cdot s!}$.
+\end{abstract}
+
+\section{Problem Statement and Main Result}
+In a random $n \times n$ two-player normal-form game with continuous (or strictly ordered) i.i.d.\ payoffs, inclusion--exclusion over compatible equilibrium sets yields~\cite{Z2020}
+\[
+\mathrm{Zmns}(n,n,s) = \sum_{r=s}^{n} (-1)^{r-s} \binom{r}{s} \frac{(n)_r^2}{r!\, n^{2r}},
+\]
+where $(n)_r = n(n-1)\cdots(n-r+1)$.
+
+\begin{theorem}
+For every integer $s \ge 0$ and every integer $n \ge 1$,
+\[
+\left|\mathrm{Zmns}(n,n,s) - \frac{1}{e\cdot s!}\right| \le \frac{e(s^2+s+1)}{n\cdot s!}.
+\]
+In particular, $\lim_{n\to\infty} \mathrm{Zmns}(n,n,s) = \frac{1}{e\cdot s!}$ for every fixed $s \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Rewrite the $r$-th term of $\mathrm{Zmns}(n,n,s)$ as
+\[
+a_{n,r} = \frac{(-1)^{r-s}}{s!(r-s)!} P_{n,r}, \qquad P_{n,r} := \prod_{j=0}^{r-1} \left(1 - \frac{j}{n}\right)^2.
+\]
+Using the elementary inequality $1 - \prod_{m=1}^{M} (1 - x_m) \le \sum_{m=1}^{M} x_m$ for $x_m \in [0,1]$, applied to the $2r$ factors $(1 - j/n)$ (each appearing twice for $j = 0, \dots, r-1$), we obtain for all $0 \le r \le n$:
+\[
+0 \le 1 - P_{n,r} \le 2\sum_{j=0}^{r-1} \frac{j}{n} = \frac{r(r-1)}{n}.
+\]
+On the other hand, the target limit expands as $\frac{1}{e\cdot s!} = \sum_{r=s}^{\infty} \frac{(-1)^{r-s}}{s!(r-s)!}$. Setting $P_{n,r} = 0$ for $r > n$ (for which $1 - P_{n,r} = 1 \le \frac{r(r-1)}{n}$ also holds whenever $r \ge n+1 \ge 2$; for $r = 1 > n$, which cannot occur since $n \ge 1$, it is vacuous), we have $0 \le 1 - P_{n,r} \le \frac{r(r-1)}{n}$ for \emph{all} $r \ge 0$. Therefore,
+\[
+\left|\mathrm{Zmns}(n,n,s) - \frac{1}{e\cdot s!}\right|
+= \left|\sum_{r=s}^{\infty} \frac{(-1)^{r-s}}{s!(r-s)!}(P_{n,r} - 1)\right|
+\le \frac{1}{n\cdot s!} \sum_{k=0}^{\infty} \frac{(s+k)(s+k-1)}{k!}.
+\]
+Using $\sum_{k=0}^{\infty} \frac{k(k-1)}{k!} = e$, $\sum_{k=0}^{\infty} \frac{k}{k!} = e$, and $\sum_{k=0}^{\infty} \frac{1}{k!} = e$, we evaluate
+\[
+\sum_{k=0}^{\infty} \frac{(s+k)(s+k-1)}{k!}
+= \sum_{k=0}^{\infty} \frac{k(k-1) + 2sk + s(s-1)}{k!}
+= e\bigl(1 + 2s + s^2 - s\bigr) = e(s^2 + s + 1).
+\]
+This proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Z2020} D.~Zeilberger, \emph{Experimental Mathematics (Math 640, Spring 2020)}, Rutgers University; \url{https://sites.math.rutgers.edu/~zeilberg/math640_20.html}.
+\end{thebibliography}
+\end{document}
