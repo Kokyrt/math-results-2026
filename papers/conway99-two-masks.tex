@@ -1,0 +1,364 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\Aut}{\mathrm{Aut}}
+
+\title[Two masks in Conway's 99-graph problem]{Excluding four or more triangles in $H_2$
+for two masks in Conway's 99-graph problem}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\subjclass[2020]{05C25, 05E18, 05C85}
+\keywords{Conway's 99-graph problem, strongly regular graph,
+orbit quotient, CP-SAT}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Gamma$ be a hypothetical strongly regular graph with parameters
+$(99,14,1,2)$, and suppose $\Gamma$ admits a fixed-point-free
+automorphism of order $3$. The $33$ vertex orbits split into $T$
+triangle orbits and $27$ independent orbits in the case $T=6$ studied
+here; the complementary case $T=27$ is not treated. Writing $G_6$ for
+the quotient graph on the six triangle orbits and $H_2$ for the
+$2$-regular graph on the independent orbits formed by the quotient
+entries equal to $2$, we prove a packing theorem for the triangular
+components of $H_2$: the neighbourhoods of the three vertices of such
+a component are disjoint both in $\cT$ and in the remaining
+independent orbits, and the quotient block between two triangular
+components is a permutation matrix. If $H_2$ consists of nine
+triangles then $G_6$ has $9$ edges, is diamond-free, and hence is
+isomorphic to $K_{3,3}$ or to the triangular prism $K_3\mathbin{\square}K_2$.
+For these two masks we exclude, by an exact integer CP-SAT encoding
+of the quotient equations, every case in which $H_2$ has
+$k\in\{4,5,6,7,9\}$ triangular components (the case $k=8$ reduces to
+$k=9$); all $66$ orbits of configurations under $\Aut(G_6)$ are
+infeasible. Thus, when $G_6\in\{K_{3,3},K_3\mathbin{\square}K_2\}$,
+the number $k$ of $3$-cycles of $H_2$ cannot be at least $4$. The
+cases $k\le 3$ for these masks, and $k\ge 4$ for masks with at most
+$8$ edges, remain open, as does the existence of $\Gamma$ itself.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Conway's 99-graph problem asks whether there exists a strongly
+regular graph $\Gamma$ with parameters $(99,14,1,2)$; see
+\cite{BehbahaniLam,CesarzWoldar} for background and partial results.
+The problem is open. This note studies one symmetry case and proves
+a conditional exclusion inside it; it does not resolve the existence
+question.
+
+Suppose $\Gamma$ exists and $G=\langle g\rangle\cong\mathbb{Z}_3\le
+\Aut(\Gamma)$ acts without fixed points. The $99$ vertices form $33$
+orbits of size $3$. An orbit induces either a triangle $K_3$ or an
+independent set $\overline{K_3}$. Let $T$ be the number of triangle
+orbits. We treat only the case
+\[
+T=6,
+\]
+so there are $6$ triangle orbits, forming a set $\cT$, and $27$
+independent orbits, forming a set $\cI$. The complementary case
+$T=27$ is not treated in this note, and no claim about it is made.
+
+Let $Q$ be the $33\times 33$ orbit quotient matrix: $Q_{ij}$ is the
+number of neighbours in orbit $j$ of a fixed vertex of orbit $i$.
+Write
+\[
+Q=\begin{pmatrix} Q_{\cT} & B \\ B^{T} & Q_{\cI}\end{pmatrix},
+\qquad Q_{\cT}=2I_6+A(G_6),
+\]
+where $G_6$ is the graph on $\cT$ with adjacency matrix $A(G_6)$ and
+$e=|E(G_6)|$. For $j\in\cI$ put $c_j=\sum_{i\in\cT}B_{ij}$. As shown
+in Section~2, the pairs $i,j\in\cI$ with $Q_{ij}=2$ form a
+$2$-regular graph $H_2$ on $\cI$. Let $k$ denote the number of
+triangular components ($3$-cycles) of $H_2$.
+
+Our results are the following. First, a packing theorem
+(Theorem~\ref{thm:packing}) describing the interaction of a
+triangular component of $H_2$ with $\cT$ and with the rest of $\cI$,
+valid for every $G_6$. Second, if $k=9$ then $e=9$ and $G_6$ is
+diamond-free, which forces $G_6\cong K_{3,3}$ or
+$G_6\cong K_3\mathbin{\square}K_2$ (the triangular prism); in the
+encoding of Section~4 these are masks $4060$ and $7100$ respectively.
+Third, for these two masks, every $k\ge 4$ is impossible
+(Theorem~\ref{thm:main}), proved by reducing the quotient equations
+to an exact integer constraint system and certifying infeasibility of
+all $66$ configuration orbits with CP-SAT \cite{ORTools}.
+
+We emphasise the scope. For $G_6\in\{K_{3,3},K_3\mathbin{\square}K_2\}$
+the cases $k\in\{0,1,2\}$ and part of $k=3$ are not excluded here.
+For masks $G_6$ with $e\le 8$, the cases $k\in\{4,5,6,7,8\}$ are not
+excluded here either. Nothing in this note decides the existence of
+$\Gamma$.
+
+\section{The orbit quotient equations}
+
+The adjacency matrix $A$ of $\Gamma$ satisfies
+$A^2+A-12I=2J$. Projecting onto the $G$-invariant subspace and onto
+the $\omega$-eigenspace, where $\omega=e^{2\pi i/3}$, gives
+\begin{equation}\label{eq:quotient}
+Q^2+Q-12I_{33}=6J_{33},
+\qquad H^2+H-12I_{33}=0,
+\end{equation}
+where $H$ is the Hermitian $33\times 33$ matrix of the
+$\omega$-component.
+
+For $i\in\cT$ we have $Q_{ii}=2$ and
+$\sum_{j\ne i}Q_{ij}=\sum_{j\ne i}Q_{ij}^2=12$, so $Q_{ij}\in\{0,1\}$
+for $j\ne i$; in particular $Q_{\cT}=2I_6+A(G_6)$ as above and every
+entry of $B$ is $0$ or $1$.
+
+For $i\in\cI$ we have $Q_{ii}=H_{ii}=0$, $\sum_j Q_{ij}=14$,
+$\sum_j Q_{ij}^2=18$ and $\sum_j|H_{ij}|^2=12$. Moreover
+$|H_{ij}|^2=1$ when $Q_{ij}\in\{1,2\}$ and $|H_{ij}|^2=0$ when
+$Q_{ij}\in\{0,3\}$. Writing $n_r$ for the number of $j$ with
+$Q_{ij}=r$, these identities give $n_2+3n_3=2$, hence
+$n_3=0$, $n_2=2$ and $n_1=10$. Therefore the pairs with $Q_{ij}=2$
+form a $2$-regular graph $H_2$ on $\cI$, and $Q_{ij}\in\{0,1,2\}$ for
+$i,j\in\cI$, $i\ne j$.
+
+The $(\cT,\cT)$ block of \eqref{eq:quotient} gives
+\begin{equation}\label{eq:BBt}
+BB^{T}=6J_6+6I_6-5A(G_6)-A(G_6)^2.
+\end{equation}
+Since $BB^{T}\ge 0$ entrywise, $G_6$ is diamond-free: if two vertices
+of $G_6$ had two common neighbours and were adjacent, the
+corresponding off-diagonal entry of \eqref{eq:BBt} would be negative.
+Summing entries of \eqref{eq:BBt} and its diagonal gives
+\begin{equation}\label{eq:csums}
+\sum_{j\in\cI}c_j=72-2e,
+\qquad
+\sum_{j\in\cI}c_j^2=252-10e-\sum_{i\in\cT}d_i^2,
+\end{equation}
+where $d_i$ is the degree of $i$ in $G_6$.
+
+\section{The packing theorem}
+
+\begin{theorem}\label{thm:packing}
+Let $C=\{i,j,l\}$ be a triangular component of $H_2$, so
+$Q_{ij}=Q_{jl}=Q_{li}=2$. Then:
+\begin{enumerate}
+\item the neighbourhoods of $i,j,l$ inside $\cT$ are pairwise
+disjoint, and their neighbourhoods inside $\cI\setminus C$ are
+pairwise disjoint;
+\item $c_i+c_j+c_l=6$, and $Q_{ix}+Q_{jx}+Q_{lx}=1$ for every
+$x\in\cI\setminus C$;
+\item for two distinct triangular components $C_r,C_s$, the
+$3\times 3$ block $Q_{C_r,C_s}$ is a permutation matrix.
+\end{enumerate}
+Moreover, if $H_2$ has $k$ triangular components and remainder $R$
+with $|R|=27-3k$, then
+\[
+72-2e=6k+\sum_{v\in R}c_v,
+\qquad c_v\le 10-k\ \text{for all }v\in R.
+\]
+In particular $k=9$ forces $e=9$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:quotient}, $(Q^2)_{ij}=6-Q_{ij}=4$. The vertex $l$
+already contributes $Q_{il}Q_{jl}=4$ to $(Q^2)_{ij}$, so
+$\sum_{x\notin C}Q_{ix}Q_{jx}=0$, and similarly for the other two
+pairs. Since $Q\ge 0$, the neighbourhoods of $i,j,l$ outside $C$ are
+pairwise disjoint, both inside $\cT$ and inside $\cI\setminus C$.
+Disjointness in $\cT$ gives $c_i+c_j+c_l\le 6$. Each $v\in C$ has
+$14-4-c_v=10-c_v$ neighbours counted with multiplicity in
+$\cI\setminus C$, all with $Q$-value $1$ (its two $Q=2$ neighbours lie
+in $C$), and these neighbourhoods are disjoint subsets of the
+$24$-element set $\cI\setminus C$; hence
+$\sum_{v\in C}(10-c_v)\le 24$, i.e.\ $c_i+c_j+c_l\ge 6$. Thus
+$c_i+c_j+c_l=6$ and both disjoint unions are partitions, giving
+$Q_{ix}+Q_{jx}+Q_{lx}=1$ for $x\in\cI\setminus C$. Applying this to
+two components $C_r,C_s$ shows every row and column sum of the
+$\{0,1\}$-matrix $Q_{C_r,C_s}$ equals $1$, so it is a permutation
+matrix.
+
+Summing $c_i+c_j+c_l=6$ over the $k$ components and using
+\eqref{eq:csums} gives $72-2e=6k+\sum_{v\in R}c_v$. For $v\in R$,
+each triangular component contributes exactly one neighbour of $v$
+by part (2), and these are distinct, so $v$ has at least $k$
+neighbours in $\cI$ outside $R$; since $v$ has $10$ neighbours with
+$Q$-value $1$ in total and $c_v$ neighbours in $\cT$, we get
+$c_v\le 10-k$. For $k=9$, $R$ is empty and $72-2e=54$, so $e=9$.
+\end{proof}
+
+\begin{corollary}\label{cor:masks}
+If $k=9$ then $G_6$ is isomorphic to $K_{3,3}$ or to the triangular
+prism $K_3\mathbin{\square}K_2$, and $c_j=2$ for every $j\in\cI$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:packing}, $e=9$, and $G_6$ is diamond-free by
+Section~2. An exact enumeration of the $2^{15}=32768$ labelled graphs
+on six vertices shows that the diamond-free graphs with $9$ edges
+form exactly two isomorphism classes, $K_{3,3}$ and
+$K_3\mathbin{\square}K_2$; both are $3$-regular. (This enumeration is
+small enough to be checked by hand or by any graph-isomorphism tool;
+the accompanying code performs it directly.) With $e=9$ and
+$\sum d_i^2=54$, \eqref{eq:csums} gives $\sum c_j=54$ and
+$\sum c_j^2=108$, so $\sum_{j\in\cI}(c_j-2)^2=0$ and $c_j=2$ for all
+$j$.
+\end{proof}
+
+For the two masks of Corollary~\ref{cor:masks}, each $j\in\cI$
+corresponds to an unordered pair $\{u,v\}\subset\{0,\dots,5\}$, namely
+its two neighbours in $\cT$, with multiplicity
+\begin{equation}\label{eq:mult}
+m_{uv}=(BB^{T})_{uv}=6-5A_{uv}-(A^2)_{uv},
+\end{equation}
+where $A=A(G_6)$. By Theorem~\ref{thm:packing}(1)--(2) and $c_j=2$,
+the three pairs attached to a triangular component $C_r$ partition
+$\{0,\dots,5\}$; that is, each $C_r$ is a perfect matching of the
+complete graph on six vertices, using only pairs with $m_{uv}>0$,
+and the multiset of pairs over all of $\cI$ realises the
+multiplicities \eqref{eq:mult}. A \emph{configuration} for given
+$G_6$ and $k$ is a choice of $k$ such matchings (the triangular
+components) whose pairs do not exceed the multiplicities
+$m_{uv}$; the remaining pairs form the remainder $R$.
+
+\section{Exact CP-SAT exclusion for the two masks}
+
+We encode masks as $15$-bit integers over the pairs
+$(0,1),(0,2),\dots,(4,5)$ in lexicographic order; $K_{3,3}$ is mask
+$4060$ and $K_3\mathbin{\square}K_2$ is mask $7100$.
+
+Fix a mask and $k\in\{4,5,6,7,9\}$. (The case $k=8$ has $|R|=3$, and
+$H_2$ being $2$-regular then forces $R$ to be a triangle, i.e.\
+$k=9$.) Enumerate all configurations and reduce them to orbit
+representatives under $\Aut(G_6)$, of order $72$ for $K_{3,3}$ and
+$12$ for the prism. For each representative we build an exact
+integer constraint system from the remaining blocks of
+\eqref{eq:quotient},
+\[
+BQ_{\cI}=6J_{6\times 27}-(3I_6+A(G_6))B,
+\qquad
+Q_{\cI}^2+Q_{\cI}=6J_{27}+12I_{27}-B^{T}B,
+\]
+expanded entry by entry. The unknowns are the permutation blocks
+$P_{rs}=Q_{C_r,C_s}\in S_3$ from Theorem~\ref{thm:packing}(3), the
+entries $Q_{r_a,j}\in\{0,1\}$ between components and $R$, and the
+entries $Q_{i,j}\in\{0,1,2\}$ inside $R$ subject to the $2$-regularity
+of $H_2$ on $R$ and the row sums from Section~2. Writing
+$b_{ij}=(B^{T}B)_{ij}$ for the number of common neighbours in $\cT$,
+the expanded equations are, with $\mathrm{pair}(j)$ the pair attached
+to $j\in\cI$:
+{\sloppy\begin{itemize}
+\item $BQ_{\cI}$ at $(w,r_a)$, $r_a\in C_r$ with pair $\{u,v\}$:
+$\sum_{t\ne r}P_{rt}[a,t(w)]+\sum_{j\in R:\,w\in\mathrm{pair}(j)}
+Q_{r_a,j}$ equals $3-A_{uv}$ if $w\in\{u,v\}$ and
+$4-A_{wu}-A_{wv}$ otherwise, where $t(w)$ indexes the vertex of $C_t$
+whose pair contains $w$;
+\item $BQ_{\cI}$ at $(w,j)$, $j\in R$ with pair $\{u,v\}$:
+$\sum_{r}Q_{r_{\mathrm{loc}(r,w)},j}
++\sum_{l\in R\setminus\{j\}:\,w\in\mathrm{pair}(l)}Q_{j,l}$ equals
+$3-A_{uv}$ if $w\in\{u,v\}$ and $6-A_{wu}-A_{wv}$ otherwise;
+\item $R\times R$, $i<j$ in $R$:
+$\sum_{r,a}Q_{r_a,i}Q_{r_a,j}
++\sum_{l\in R\setminus\{i,j\}}Q_{i,l}Q_{j,l}+Q_{i,j}=6-b_{ij}$;
+\item $C_r\times C_s$, $r<s$:
+$\sum_{t\ne r,s}(P_{rt}P_{ts})_{ab}
++\sum_{j\in R}Q_{r_a,j}Q_{s_b,j}
+=2+3(P_{rs})_{ab}-b_{r_a,s_b}$.
+\end{itemize}}
+All coefficients and unknowns are integers; no floating-point
+arithmetic is used anywhere. The system is solved with CP-SAT
+(OR-Tools 9.14.6206, \texttt{num\_search\_workers=1},
+\texttt{linearization\_level=0}, hence deterministic).
+
+\begin{theorem}\label{thm:main}
+In the case $T=6$, if $G_6\in\{K_{3,3},K_3\mathbin{\square}K_2\}$
+(masks $4060$ and $7100$), then $H_2$ cannot have
+$k\in\{4,5,6,7,9\}$ triangular components; equivalently $k\ge 4$ is
+impossible, since $k=8$ reduces to $k=9$.
+\end{theorem}
+
+\begin{proof}
+The computation described above was run on every orbit representative.
+The numbers of orbits and the outcome are shown in
+Table~\ref{tab:orbits}: all $39$ orbits for the prism and all $27$
+orbits for $K_{3,3}$, $66$ in total, are infeasible. Since every
+configuration is equivalent under $\Aut(G_6)$ to one of these
+representatives, and any genuine quotient matrix $Q$ would satisfy
+the encoded equations, no such $Q$ exists for
+$k\in\{4,5,6,7,9\}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+ & $k=9$ & $k=7$ & $k=6$ & $k=5$ & $k=4$ \\
+\midrule
+Prism $7100$ ($|\Aut|=12$) & $2$ & $7$ & $9$ & $11$ & $10$ \\
+$K_{3,3}$ $4060$ ($|\Aut|=72$) & $1$ & $3$ & $5$ & $9$ & $9$ \\
+\bottomrule
+\end{tabular}
+\caption{Numbers of configuration orbits under $\Aut(G_6)$; every
+orbit is CP-SAT infeasible. Totals: $39$ (prism) and $27$ ($K_{3,3}$).}
+\label{tab:orbits}
+\end{table}
+
+\section{Reproducibility and scope}
+\sloppy
+
+The verification code accompanies this note. Running
+\texttt{python3 dump\_orbit\_unsat.py} (Python 3.10+, NumPy,
+OR-Tools 9.14.6206) enumerates the configuration orbits for both
+masks and $k\in\{9,7,6,5,4\}$, solves each integer system, and
+prints one line per orbit; the expected output is
+\texttt{SAT=0, UNK=0} in all ten blocks, $66/66$ orbits
+\texttt{INFEASIBLE}, in about a minute. The full log, listing every
+orbit representative as a list of matchings together with its
+conflict count, is stored with the code as
+\texttt{orbit\_unsat\_results\_k4\_to\_k9.txt}, so each representative
+can be rechecked independently of the enumeration step. The final
+pipeline is \texttt{dump\_orbit\_unsat.py} calling
+\texttt{test\_fixed.py} and \texttt{run\_k4\_all\_Q2.py}; an earlier
+script \texttt{test\_k\_ge\_4.py} contains a bug and is not used.
+
+\begin{remark}
+The result is conditional in three ways. It assumes the case $T=6$
+of a fixed-point-free order-$3$ automorphism; the case $T=27$ is
+untouched. It excludes $k\ge 4$ only for the two masks with $e=9$;
+for masks with $e\le 8$ the values $k\in\{4,5,6,7,8\}$ remain
+possible as far as this note is concerned, and for the two masks
+themselves $k\le 3$ is not excluded. Finally, the exclusion of the
+$66$ orbits rests on the correctness of the CP-SAT encoding above,
+which is why the equations are stated in full and the code and log
+are provided for independent checking.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{BehbahaniLam}
+M.~Behbahani and C.~Lam,
+\emph{Strongly regular graphs with non-trivial automorphisms},
+Discrete Math.\ \textbf{311} (2011), 132--144.
+
+\bibitem{CesarzWoldar}
+J.~Cesarz and A.~Woldar,
+\emph{On the nonexistence of a $(99,14,1,2)$ strongly regular graph
+with an automorphism of order $3$},
+Algebr.\ Comb.\ \textbf{8} (2025), no.~2.
+
+\bibitem{ORTools}
+L.~Perron and F.~Didier,
+\emph{CP-SAT}, in: OR-Tools, Google,
+\url{https://developers.google.com/optimization/cp/cp_solver},
+version 9.14.6206.
+
+\end{thebibliography}
+
+\end{document}

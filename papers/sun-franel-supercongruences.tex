@@ -1,0 +1,529 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\half}{\frac{p-1}{2}}
+
+\title[Supercongruences for Franel numbers]{Two supercongruences for Franel numbers:\\a proof of a conjecture of Zhi-Wei Sun}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\subjclass[2020]{11B65, 11A07}
+\keywords{Franel numbers, supercongruences, harmonic numbers, Bernoulli numbers}
+
+\begin{document}
+
+\begin{abstract}
+Let $f_n=\sum_{k=0}^{n}\binom{n}{k}^{3}$ be the $n$th Franel number and
+$B_{p-3}$ the Bernoulli number. We prove a conjecture of Zhi-Wei Sun
+(Conjecture~3.3 of arXiv:2607.07638v1), namely that for every prime
+$p>3$,
+\[
+\begin{aligned}
+\sum_{n=1}^{p-1}\frac{(-1)^n}{n}f_n&\equiv-\frac{13}{6}p^{2}B_{p-3}\pmod{p^{3}},\\
+\sum_{n=1}^{p-1}\frac{(-1)^n}{n^{2}}f_n&\equiv\frac{7}{6}pB_{p-3}\pmod{p^{2}}.
+\end{aligned}
+\]
+The proof rewrites $f_n$ by the Strehl--Franel identity, evaluates the
+resulting inner sums by partial fractions, and reduces both congruences
+to classical harmonic-number congruences of Glaisher and Sun. The key
+step is an exact evaluation of two auxiliary harmonic sums, in which a
+central binomial coefficient cancels completely.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Franel numbers
+\[
+f_n:=\sum_{k=0}^{n}\binom{n}{k}^{3}\qquad(n\ge 0)
+\]
+have long been a source of supercongruences modulo prime powers. In
+version~1 of \cite{Sun2607}, Zhi-Wei Sun proposed the following pair
+of congruences as Conjecture~3.3 there, involving the Bernoulli number
+$B_{p-3}$; the conjecture was removed in the revised version~3 of that
+preprint, which is devoted to other topics. Equations~\eqref{eq:31}
+and \eqref{eq:32} below are (3.1) and (3.2) of \cite{Sun2607},
+respectively.
+
+\begin{theorem}\label{thm:main}
+For every prime $p>3$,
+\begin{align}
+S_1:=\sum_{n=1}^{p-1}\frac{(-1)^n}{n}f_n
+&\equiv-\frac{13}{6}p^{2}B_{p-3}\pmod{p^{3}},\label{eq:31}\\
+S_2:=\sum_{n=1}^{p-1}\frac{(-1)^n}{n^{2}}f_n
+&\equiv\frac{7}{6}pB_{p-3}\pmod{p^{2}}.\label{eq:32}
+\end{align}
+\end{theorem}
+
+Weaker forms of these congruences --- \eqref{eq:31} modulo $p^{2}$ and
+\eqref{eq:32} modulo $p$, i.e.\ the vanishing of both sums to one lower
+power of $p$ --- were proved by Sun \cite[Theorem~1.1, (1.9)--(1.10)]{Sun2013}. The purpose of this
+note is to prove Theorem~\ref{thm:main} in full.
+
+The case $p=5$ of Theorem~\ref{thm:main} is a direct check: with
+$f_1=2$, $f_2=10$, $f_3=56$, $f_4=346$ and $B_2=1/6$ one gets
+$S_1=425/6$ and $-\frac{13}{6}\cdot25B_2=-325/36$, whose difference
+$2875/36$ is $0$ modulo $5^{3}$ since $2875=23\cdot5^{3}$; likewise
+$S_2=1145/72$ and $\frac76\cdot5B_2=35/36$, whose difference
+$1075/72$ is $0$ modulo $5^{2}$ since $1075=43\cdot5^{2}$. Hence in
+the proof we may and shall assume $p>5$.
+
+Throughout, $H_n=\sum_{k=1}^{n}1/k$ and
+$H_n^{(r)}=\sum_{k=1}^{n}1/k^{r}$ denote the harmonic numbers (empty sums
+are $0$), $B_0,B_1,\dots$ are the Bernoulli numbers, and rational numbers
+with denominator prime to $p$ are viewed as elements of $\Zp$, so that
+congruences modulo powers of $p$ make sense for them.
+
+The proof proceeds as follows. The Strehl--Franel identity
+(Lemma~\ref{lem:strehl}) expresses $f_n$ as a single sum over $k$;
+interchanging the order of summation leads to inner sums $I_r(k)$ which
+are evaluated exactly by partial fractions (Lemma~\ref{lem:inner}).
+Only the ``tail'' terms with $k>\half$ survive, and they split into a
+$t=0$ part $T_0$ and a $t\ge1$ part $T_1$. The part $T_0$ is evaluated
+modulo $p^{3}$ using classical harmonic-number congruences
+(Section~\ref{sec:T0}); this already yields \eqref{eq:32}. For
+\eqref{eq:31} one must also evaluate $T_1$, which reduces, after a
+further partial-fraction decomposition (Lemma~\ref{lem:R}), to two
+auxiliary sums $A(m)$ and $B(m)$ whose exact values
+(Lemma~\ref{lem:AB}) make a central binomial coefficient cancel:
+$A(m)-B(m)=\frac1m\binom{2m}{m}$ exactly, with no congruence error.
+It is this exact cancellation, rather than a further congruence
+estimate, that produces the final constant $-13/6$; the same mechanism
+may be of use for other supercongruences in which a central binomial
+coefficient appears in the denominator after a partial-fraction step.
+
+\section{Rewriting the sums}
+
+\begin{lemma}\label{lem:strehl}
+For every integer $n\ge0$,
+\[
+f_n=\sum_{k=0}^{n}\binom{n}{k}^{3}
+=\sum_{k=0}^{n}\binom{2k}{k}\binom{n}{k}\binom{k}{n-k}.
+\]
+\end{lemma}
+
+\begin{proof}
+By the classical identity of Strehl (see, e.g., MacMahon's identity
+$\sum_{k}\binom{n}{k}^{3}=\sum_{k}\binom{n}{k}^{2}\binom{2k}{n}$), it
+suffices to transform each term. For $0\le n-k\le k\le n$,
+\[
+\begin{aligned}
+\binom{n}{k}^{2}\binom{2k}{n}
+&=\frac{(n!)^{2}}{(k!)^{2}((n-k)!)^{2}}\cdot\frac{(2k)!}{n!(2k-n)!}\\
+&=\frac{(2k)!}{(k!)^{2}}\cdot\frac{n!}{k!(n-k)!}
+\cdot\frac{k!}{(n-k)!(2k-n)!}
+=\binom{2k}{k}\binom{n}{k}\binom{k}{n-k},
+\end{aligned}
+\]
+and both sides vanish when $k>n$ or $2k<n$.
+\end{proof}
+
+Insert Lemma~\ref{lem:strehl} into
+$S_r:=\sum_{n=1}^{p-1}(-1)^n f_n/n^{r}$ ($r\in\{1,2\}$), interchange the
+order of summation, and put $j=n-k$. We obtain
+\begin{equation}\label{eq:swap}
+S_r=\sum_{k=1}^{p-1}\binom{2k}{k}
+\sum_{j=0}^{\min(k,\,p-1-k)}
+\frac{(-1)^{k+j}}{(k+j)^{r}}\binom{k+j}{k}\binom{k}{j}.
+\end{equation}
+
+\begin{lemma}\label{lem:inner}
+For every integer $k\ge1$ and indeterminate $x$,
+\[
+F_k(x):=\sum_{j=0}^{k}\frac{(-1)^{k+j}}{k+j+x}\binom{k+j}{k}\binom{k}{j}
+=\frac{x(x+1)\cdots(x+k-1)}{(x+k)(x+k+1)\cdots(x+2k)}.
+\]
+Consequently, with
+$I_r(k):=\sum_{j=0}^{k}\frac{(-1)^{k+j}}{(k+j)^{r}}\binom{k+j}{k}\binom{k}{j}$,
+\begin{equation}\label{eq:I}
+I_1(k)=0,\qquad I_2(k)=-\frac{1}{k^{2}\binom{2k}{k}}\qquad(k\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The right-hand side is a proper rational function (numerator of degree
+$k$, denominator of degree $k+1$) with simple poles at $x=-(k+j)$,
+$j=0,1,\dots,k$. Its residue at $x=-(k+j)$ is
+\[
+\frac{\prod_{i=0}^{k-1}(-k-j+i)}{\prod_{\substack{0\le i\le k\\ i\ne j}}(i-j)}
+=\frac{(-1)^k(k+j)!/j!}{(-1)^j j!(k-j)!}
+=(-1)^{k+j}\binom{k+j}{k}\binom{k}{j},
+\]
+so the two sides agree by uniqueness of the partial-fraction
+decomposition. Expanding $F_k$ at $x=0$,
+\[
+F_k(x)=\frac{x\,(k-1)!}{(2k)!/(k-1)!}+O(x^{2})
+=\frac{x}{k^{2}\binom{2k}{k}}+O(x^{2}),
+\]
+and \eqref{eq:I} follows from $I_1(k)=F_k(0)$ and $I_2(k)=-F_k'(0)$.
+\end{proof}
+
+In \eqref{eq:swap}, for $1\le k\le\half$ we have
+$\min(k,p-1-k)=k$, so the inner sum equals $I_r(k)$. For
+$\frac{p+1}{2}\le k\le p-1$ we write the inner sum as $I_r(k)$ minus the
+tail $j\in\{p-k,\dots,k\}$, and substitute $k=p-m$
+($1\le m\le\half$) and $t=k+j-p$ ($0\le t\le p-2m$). This gives
+\begin{equation}\label{eq:tail}
+S_r=\sum_{k=1}^{p-1}\binom{2k}{k}I_r(k)
+-\sum_{m=1}^{\half}\binom{2p-2m}{p-m}
+\sum_{t=0}^{p-2m}\frac{(-1)^{p+t}}{(p+t)^{r}}
+\binom{p+t}{p-m}\binom{p-m}{m+t}.
+\end{equation}
+For $1\le m\le\half$ and $0\le t\le p-2m$, both
+$\binom{2p-2m}{p-m}$ and $\binom{p+t}{p-m}$ are divisible by $p$:
+in each case the numerator of the binomial coefficient contains the
+factor $p$ exactly once, while the denominator is prime to $p$ (for
+$\binom{p+t}{p-m}$ note $p-m<p\le p+t<2p$). We
+isolate the contribution of $t=0$, divided by $p$:
+\[
+T_0:=\sum_{m=1}^{\half}\frac{1}{p}\binom{2p-2m}{p-m}
+\binom{p}{m}\binom{p-m}{m},
+\]
+using $-(-1)^p=+1$ ($p$ is odd) and $\binom{p}{p-m}=\binom{p}{m}$.
+
+\section{Evaluation of \texorpdfstring{$T_0$}{T0} modulo \texorpdfstring{$p^{3}$}{p\^3}}
+\label{sec:T0}
+
+For $1\le m\le\half$ we expand the three factors modulo $p^{2}$.
+
+\begin{enumerate}
+\item From the exact identity
+$(p-1)!=(p-2m)!\prod_{r=1}^{2m-1}(p-r)
+=-(p-2m)!(2m-1)!\prod_{r=1}^{2m-1}(1-p/r)$ and
+$(p-m)!=(-1)^{m-1}(p-1)!/\bigl((m-1)!\prod_{r=1}^{m-1}(1-p/r)\bigr)$,
+\[
+\begin{aligned}
+\frac{\binom{2p-2m}{p-m}}{p}
+&=\frac{(p-1)!(p-2m)!\prod_{r=1}^{p-2m}(1+p/r)}{((p-m)!)^{2}}\\
+&\equiv-\frac{2}{m\binom{2m}{m}}
+\Bigl(1+p\bigl(H_{p-2m}+H_{2m-1}-2H_{m-1}\bigr)\Bigr)\pmod{p^{2}}.
+\end{aligned}
+\]
+Since $H_{p-1}\equiv0\pmod p$, we have
+$H_{p-2m}=H_{p-1}-\sum_{r=1}^{2m-1}\frac{1}{p-r}\equiv H_{2m-1}\pmod p$,
+so the coefficient of $p$ above is $2(H_{2m-1}-H_{m-1})$.
+\item $\dfrac{\binom{p}{m}}{p}=\dfrac1m\binom{p-1}{m-1}
+\equiv\dfrac{(-1)^{m-1}}{m}\bigl(1-pH_{m-1}\bigr)\pmod{p^{2}}$.
+\item $\binom{p-m}{m}=(-1)^m\binom{2m-1}{m}\prod_{r=m}^{2m-1}(1-p/r)
+\equiv(-1)^m\dfrac{\binom{2m}{m}}{2}
+\bigl(1-p(H_{2m-1}-H_{m-1})\bigr)\pmod{p^{2}}$.
+\end{enumerate}
+
+Note that $\binom{2m}{m}\in\Zp^{\times}$ for $1\le m\le\half$,
+since $2m<p$, so the divisions by $\binom{2m}{m}$ above are legitimate
+in $\Zp$. Multiplying the three expansions, the factors
+$((p-1)!)^2$ in the numerator and denominator of the first expansion
+cancel, the sign
+$(-1)(-1)^{m-1}(-1)^m=+1$ and the factor $\binom{2m}{m}$ cancel, and the
+coefficient of $p$ is
+$2(H_{2m-1}-H_{m-1})-H_{m-1}-(H_{2m-1}-H_{m-1})=H_{2m-1}-2H_{m-1}$.
+Hence
+\begin{equation}\label{eq:T0a}
+T_0\equiv p\sum_{m=1}^{\half}\frac{1}{m^{2}}
++p^{2}\sum_{m=1}^{\half}\frac{H_{2m-1}-2H_{m-1}}{m^{2}}\pmod{p^{3}}.
+\end{equation}
+
+We now use the classical harmonic-number congruences of Glaisher and
+Sun, valid for primes $p>5$ (the first three are
+\cite[Corollaries~5.1 and 5.2]{ZHSun2000}; the fourth follows from
+the congruence $\sum_{k=1}^{p-1}H_k/k^{2}\equiv B_{p-3}\pmod p$ of
+Sun and Tauraso, recorded in \cite[Remark~1.1]{Sun2012}, together with
+$H_{k-1}=H_k-1/k$ and $H_{p-1}^{(3)}\equiv0\pmod p$ by the substitution
+$k\mapsto p-k$):
+\begin{equation}\label{eq:glaisher}
+\begin{aligned}
+H_{p-1}^{(2)}&\equiv\tfrac{2}{3}pB_{p-3}\pmod{p^{2}},&
+H_{\half}^{(2)}&\equiv\tfrac{7}{3}pB_{p-3}\pmod{p^{2}},\\
+H_{\half}^{(3)}&\equiv-2B_{p-3}\pmod p,&
+s_1:=\sum_{k=1}^{p-1}\frac{H_{k-1}}{k^{2}}&\equiv B_{p-3}\pmod p.
+\end{aligned}
+\end{equation}
+From these we derive two further sums, using
+$H_{p-k}\equiv H_{k-1}\pmod p$.
+
+\emph{The alternating sum}
+$s_2:=\sum_{k=1}^{p-1}(-1)^kH_{k-1}/k^{2}$.
+Substituting $k\mapsto p-k$ gives
+\[
+s_2\equiv-\sum_{k=1}^{p-1}\frac{(-1)^kH_k}{k^{2}}
+=-s_2-\sum_{k=1}^{p-1}\frac{(-1)^k}{k^{3}}\pmod p.
+\]
+Since $\sum_{k=1}^{p-1}(-1)^k/k^{3}
+=\frac14H_{\half}^{(3)}-H_{p-1}^{(3)}\equiv-\frac12B_{p-3}\pmod p$
+(using $H_{p-1}^{(3)}\equiv0\pmod p$), we get
+$s_2\equiv\frac14B_{p-3}\pmod p$, and therefore
+\[
+\begin{aligned}
+s_4:=\sum_{m=1}^{\half}\frac{H_{2m-1}}{m^{2}}
+&=4\sum_{m=1}^{\half}\frac{H_{2m-1}}{(2m)^{2}}
+=2(s_1+s_2)\\
+&\equiv2\Bigl(1+\frac14\Bigr)B_{p-3}
+=\frac52B_{p-3}\pmod p.
+\end{aligned}
+\]
+
+\emph{The half-range sum}
+$s_3:=\sum_{m=1}^{\half}H_{m-1}/m^{2}$.
+Splitting $s_1$ at $\half$ and substituting $k=p-m$ in the second half,
+\[
+\begin{aligned}
+s_1&=s_3+\sum_{m=1}^{\half}\frac{H_{p-m-1}}{(p-m)^{2}}
+\equiv s_3+\sum_{m=1}^{\half}\frac{H_m}{m^{2}}\\
+&=2s_3+H_{\half}^{(3)}\equiv2s_3-2B_{p-3}\pmod p,
+\end{aligned}
+\]
+so $s_3\equiv\frac32B_{p-3}\pmod p$.
+
+Consequently
+$\sum_{m=1}^{\half}(H_{2m-1}-2H_{m-1})/m^{2}
+=s_4-2s_3\equiv(\frac52-3)B_{p-3}=-\frac12B_{p-3}\pmod p$, and
+substituting into \eqref{eq:T0a} with \eqref{eq:glaisher} yields
+\begin{equation}\label{eq:T0}
+T_0\equiv\Bigl(\frac73-\frac12\Bigr)p^{2}B_{p-3}
+=\frac{11}{6}p^{2}B_{p-3}\pmod{p^{3}}.
+\end{equation}
+
+\section{Proof of \texorpdfstring{\eqref{eq:32}}{(1.2)}}
+
+Take $r=2$ in \eqref{eq:tail}. For $t\ge1$ we have $p\nmid(p+t)$
+(since $1\le t\le p-2m<p$) while
+$p^{2}\mid\binom{2p-2m}{p-m}\binom{p+t}{p-m}$ (each factor
+contributes one factor of $p$, as noted after \eqref{eq:tail}), so
+those terms vanish
+modulo $p^{2}$; the $t=0$ terms contribute $T_0/p$. Using \eqref{eq:I},
+\eqref{eq:glaisher}, and \eqref{eq:T0},
+\[
+\begin{aligned}
+S_2&\equiv\sum_{k=1}^{p-1}\binom{2k}{k}
+\Bigl(-\frac{1}{k^{2}\binom{2k}{k}}\Bigr)+\frac{T_0}{p}
+=-H_{p-1}^{(2)}+\frac{T_0}{p}\\
+&\equiv\Bigl(-\frac23+\frac{11}{6}\Bigr)pB_{p-3}
+=\frac76pB_{p-3}\pmod{p^{2}},
+\end{aligned}
+\]
+which is \eqref{eq:32}. \qed
+
+\section{The \texorpdfstring{$t\ge1$}{t>=1} part and proof of \texorpdfstring{\eqref{eq:31}}{(1.1)}}
+
+For $r=1$, \eqref{eq:I} gives $I_1(k)=0$, so \eqref{eq:tail} becomes
+$S_1=T_0+T_1$, where
+\[
+T_1:=-\sum_{m=1}^{\half}\binom{2p-2m}{p-m}
+\sum_{t=1}^{p-2m}\frac{(-1)^{p+t}}{p+t}
+\binom{p+t}{p-m}\binom{p-m}{m+t}.
+\]
+For $1\le m\le\half$ and $1\le t\le p-2m$, reduce the four factors
+modulo $p$:
+\begin{itemize}
+\item $\dfrac{\binom{2p-2m}{p-m}}{p}\equiv-\dfrac{2}{m\binom{2m}{m}}\pmod p$;
+\item $\dfrac{\binom{p+t}{p-m}}{p}
+=\dfrac{(p+t)!}{p(p-m)!(m+t)!}
+\equiv\dfrac{(-1)^{m-1}}{m\binom{m+t}{t}}\pmod p$;
+\item $\binom{p-m}{m+t}\equiv(-1)^{m+t}\binom{2m+t-1}{m+t}
+=(-1)^{m+t}\binom{2m+t-1}{m-1}\pmod p$;
+\item $-\dfrac{(-1)^{p+t}}{p+t}\equiv\dfrac{(-1)^t}{t}\pmod p$.
+\end{itemize}
+The signs cancel completely:
+$(-1)(-1)^{m-1}(-1)^{m+t}(-1)^t=+1$. Hence
+\[
+\begin{aligned}
+\frac{T_1}{p^{2}}&\equiv\sum_{m=1}^{\half}
+\frac{2}{m^{2}\binom{2m}{m}}\sum_{t=1}^{p-2m}R_m(t)\pmod p,\\
+R_m(t)&:=\frac{\binom{2m+t-1}{m-1}}{t\binom{m+t}{t}}
+=\frac{m\prod_{j=1}^{m-1}(m+t+j)}{\prod_{j=0}^{m}(t+j)}.
+\end{aligned}
+\]
+
+\begin{lemma}\label{lem:R}
+For every $m\ge1$,
+\[
+\begin{aligned}
+R_m(t)&=\sum_{a=0}^{m}\frac{c_a}{t+a},\qquad
+c_a:=(-1)^a\binom{m}{a}\binom{2m-a-1}{m-a},\\
+\sum_{a=0}^{m}c_a&=0.
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+The numerator has degree $m-1<m+1$, the degree of the denominator, and
+$R_m$ has simple poles at $t=-a$ ($0\le a\le m$) with residues
+\[
+\begin{aligned}
+c_a&=\frac{m\prod_{j=1}^{m-1}(m-a+j)}
+{\prod_{\substack{0\le j\le m\\ j\ne a}}(j-a)}
+=\frac{m(2m-a-1)!/(m-a)!}{(-1)^a a!(m-a)!}\\
+&=(-1)^a\binom{m}{a}\binom{2m-a-1}{m-a}.
+\end{aligned}
+\]
+Multiplying by $t$ and letting $t\to\infty$ gives $\sum_a c_a=0$.
+\end{proof}
+
+By Lemma~\ref{lem:R} and $\sum_a c_a=0$,
+\[
+\sum_{t=1}^{p-2m}R_m(t)
+=\sum_{a=0}^{m}c_a\bigl(H_{p-2m+a}-H_a\bigr)
+=\sum_{a=0}^{m}c_a\bigl(H_{p-2m+a}-H_{p-2m}-H_a\bigr).
+\]
+Now
+$H_{p-2m+a}-H_{p-2m}=\sum_{i=1}^{a}\frac{1}{p-2m+i}
+\equiv-\sum_{i=1}^{a}\frac{1}{2m-i}
+=-(H_{2m-1}-H_{2m-1-a})\pmod p$,
+and $\sum_a c_aH_{2m-1}=0$, so
+\begin{equation}\label{eq:AB}
+\sum_{t=1}^{p-2m}R_m(t)
+\equiv\sum_{a=0}^{m}c_aH_{2m-1-a}-\sum_{a=0}^{m}c_aH_a
+=:A(m)-B(m)\pmod p.
+\end{equation}
+
+\begin{lemma}\label{lem:AB}
+For every integer $m\ge1$,
+\[
+A(m)=\frac1m,\qquad
+B(m)=-\frac{\binom{2m}{m}-1}{m},\qquad
+A(m)-B(m)=\frac1m\binom{2m}{m}.
+\]
+\end{lemma}
+
+\begin{proof}
+We use $H_n=\int_0^1\frac{1-u^n}{1-u}\,du$,
+$\sum_{a=0}^{m}c_a=0$, and
+$\binom{2m-1-a}{m-a}=\binom{2m-1-a}{m-1}$.
+
+\emph{Evaluation of $A(m)$.}
+For $m=1$, $A(1)=c_0H_1+c_1H_0=1$. Let $m\ge2$. Differentiating
+$u^{m-1}(u-1)^m$ term by term gives the polynomial identity
+\[
+\begin{aligned}
+\sum_{a=0}^{m}(-1)^a\binom{m}{a}\binom{2m-1-a}{m-1}u^{2m-1-a}
+&=\frac{u^{m-1}}{(m-1)!}\frac{d^{\,m-1}}{du^{m-1}}
+\bigl(u^{m-1}(u-1)^m\bigr)\\
+&=\frac{(-1)^m u^{m-1}}{(m-1)!}\,Q^{(m-1)}(u),
+\end{aligned}
+\]
+where $Q(u):=u^{m-1}(1-u)^m$. Since $\sum_a c_a=0$,
+\[
+\begin{aligned}
+A(m)&=-\int_0^1\frac{\sum_{a=0}^{m}c_au^{2m-1-a}}{1-u}\,du
+=-\frac{(-1)^m}{(m-1)!}\int_0^1\varphi(u)Q^{(m-1)}(u)\,du,\\
+&\qquad\varphi(u):=\frac{u^{m-1}}{1-u},
+\end{aligned}
+\]
+where the integrand extends continuously to $[0,1]$ (the numerator
+polynomial vanishes at $u=1$), so the integral is proper. To integrate
+by parts we work on $[0,1-\varepsilon]$ and let $\varepsilon\to0^{+}$.
+Note that
+\[
+\varphi(u)=\frac{1}{1-u}-\sum_{i=0}^{m-2}u^i,
+\qquad\text{so}\qquad
+\varphi^{(m-1)}(u)=\frac{(m-1)!}{(1-u)^m}.
+\]
+Integrating by parts $m-1$ times on $[0,1-\varepsilon]$ produces
+boundary terms of the form
+$\pm\varphi^{(m-2-j)}(u)Q^{(j)}(u)$, $0\le j\le m-2$, evaluated at the
+endpoints. At $u=1-\varepsilon$: $Q^{(j)}$ has a zero of order $m-j$ at
+$u=1$, while $\varphi^{(m-2-j)}$ has a pole of order $m-1-j$ there, so
+each boundary term is $O(\varepsilon)$ and tends to $0$. At $u=0$:
+$Q^{(j)}$ has a zero of order $m-1-j\ge1$, and $\varphi$ is analytic
+near $0$ with a zero of order $m-1$, so
+$\varphi^{(m-2-j)}$ still vanishes at $0$; hence every boundary term
+at $0$ is $0$. Therefore, letting $\varepsilon\to0^{+}$ (the remaining
+integral converges, since $\varphi^{(m-1)}(u)Q(u)=(m-1)!\,u^{m-1}$),
+\[
+\begin{aligned}
+A(m)&=-\frac{(-1)^m}{(m-1)!}(-1)^{m-1}
+\int_0^1\frac{(m-1)!}{(1-u)^m}\,u^{m-1}(1-u)^m\,du\\
+&=\int_0^1u^{m-1}\,du=\frac1m.
+\end{aligned}
+\]
+
+\emph{Evaluation of $B(m)$.}
+Extracting coefficients via
+$\binom{2m-1-a}{m-1}=[z^{m-1}](1+z)^{2m-1-a}$ gives
+\[
+\begin{aligned}
+\sum_{a=0}^{m}(-1)^a\binom{m}{a}\binom{2m-1-a}{m-1}u^a
+&=[z^{m-1}]\,(1+z)^{m-1}(1+z-u)^m\\
+&=\sum_{r=0}^{m-1}\binom{m-1}{r}\binom{m}{r}(1-u)^{m-r}.
+\end{aligned}
+\]
+Hence, again using $\sum_a c_a=0$,
+\[
+\begin{aligned}
+B(m)&=-\int_0^1\sum_{r=0}^{m-1}\binom{m-1}{r}\binom{m}{r}(1-u)^{m-r-1}\,du\\
+&=-\sum_{r=0}^{m-1}\frac{1}{m-r}\binom{m-1}{r}\binom{m}{r}.
+\end{aligned}
+\]
+Since $\frac{1}{m-r}\binom{m-1}{r}=\frac1m\binom{m}{r}$, the
+Chu--Vandermonde identity yields
+\[
+B(m)=-\frac1m\sum_{r=0}^{m-1}\binom{m}{r}^{2}
+=-\frac{\binom{2m}{m}-1}{m}.
+\]
+Subtracting gives $A(m)-B(m)=\frac1m\binom{2m}{m}$.
+\end{proof}
+
+Substituting Lemma~\ref{lem:AB} into \eqref{eq:AB}, the central
+binomial coefficient cancels completely:
+\begin{equation}\label{eq:T1}
+\frac{T_1}{p^{2}}\equiv\sum_{m=1}^{\half}
+\frac{2}{m^{2}\binom{2m}{m}}\cdot\frac{\binom{2m}{m}}{m}
+=2H_{\half}^{(3)}\equiv2(-2B_{p-3})=-4B_{p-3}\pmod p,
+\end{equation}
+by \eqref{eq:glaisher}. Adding \eqref{eq:T0} and \eqref{eq:T1},
+\[
+S_1=T_0+T_1\equiv\Bigl(\frac{11}{6}-4\Bigr)p^{2}B_{p-3}
+=-\frac{13}{6}p^{2}B_{p-3}\pmod{p^{3}},
+\]
+which is \eqref{eq:31}. This completes the proof of
+Theorem~\ref{thm:main}. \qed
+
+\section{Numerical verification}
+\label{sec:numeric}
+
+As an independent check for $p>5$, both congruences were verified in
+exact rational arithmetic for all $43$ primes $5<p<200$, with no
+mismatches; the identities in
+Lemmas~\ref{lem:strehl}, \ref{lem:inner}, \ref{lem:R}, and \ref{lem:AB}
+were also checked symbolically (for $n\le19$, $k\le9$, $m\le7$, and
+$m\le15$, respectively) using SymPy. These computations are not part of
+the proof, but they confirm the constants $-13/6$ and $7/6$ and the
+exact evaluations $A(m)=1/m$ and $B(m)=-(\binom{2m}{m}-1)/m$ in a range
+that includes the irregular primes $37, 59, 67, 101, 103, 131, 149$,
+and $157$.
+
+\begin{thebibliography}{9}
+
+\bibitem{Sun2607}
+Z.-W. Sun,
+\emph{A curious congruence modulo primes},
+arXiv:2607.07638v1 [math.NT], July 2026. Conjecture~3.3
+(removed in version~3).
+
+\bibitem{ZHSun2000}
+Z.-H. Sun,
+\emph{Congruences concerning Bernoulli numbers and Bernoulli
+polynomials},
+Discrete Appl. Math. \textbf{105} (2000), no.~1--3, 193--223.
+
+\bibitem{Sun2012}
+Z.-W. Sun,
+\emph{Arithmetic theory of harmonic numbers},
+Proc. Amer. Math. Soc. \textbf{140} (2012), no.~2, 415--428.
+
+\bibitem{Sun2013}
+Z.-W. Sun,
+\emph{Congruences for Franel numbers},
+Adv. Appl. Math. \textbf{51} (2013), no.~4, 524--535.
+
+\end{thebibliography}
+
+\end{document}

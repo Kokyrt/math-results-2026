@@ -1,0 +1,201 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\Rord}{R_{\mathrm{ord}}}
+
+\title[Forest decomposition of alternating-path-free ordered graphs]
+{A forest decomposition of alternating-path-free\\
+ordered graphs and a linear Ramsey bound}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\subjclass[2020]{05C55, 05D10, 05C35}
+\keywords{ordered Ramsey number, alternating path, forest decomposition,
+arboricity, degeneracy}
+
+\begin{document}
+
+\begin{abstract}
+The alternating path $\AP_\ell$ is the ordered path on vertices
+$1<\dots<\ell$ whose vertices are visited in the order
+$1,\ell,2,\ell-1,\dots$. We show that every $\AP_\ell$-free ordered
+graph is the edge-disjoint union of $\ell-2$ forests. Consequently an
+$\AP_\ell$-free ordered graph is $(2\ell-5)$-degenerate, and the
+ordered Ramsey number of a clique against an alternating path satisfies
+$\Rord(K_k,\AP_\ell)\le 2(\ell-2)(k-1)+1$ for all $k\ge2$ and
+$\ell\ge3$. For $\ell=3$ this gives the exact value
+$\Rord(K_k,\AP_3)=2k-1$. For $\ell=4$ the bound is $4k-3$, which is
+weaker than the value $\lceil 7k/2\rceil-3$ predicted by
+Conjecture~4.22 of Kucheriya--Petr--Yan; we do not resolve that
+conjecture.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+An \emph{ordered graph} is a graph whose vertex set carries a total
+order. For ordered graphs $H_1,H_2$, the ordered Ramsey number
+$\Rord(H_1,H_2)$ is the smallest $N$ such that every red/blue
+edge-colouring of the ordered complete graph on $N$ vertices contains a
+red ordered copy of $H_1$ or a blue ordered copy of $H_2$.
+
+The \emph{alternating path} $\AP_\ell$ is the ordered path on vertices
+$x_1<\dots<x_\ell$ whose vertices are visited in the order
+\[
+x_1,\ x_\ell,\ x_2,\ x_{\ell-1},\ x_3,\ x_{\ell-2},\ \dots
+\]
+Thus $\AP_3$ has edges $x_1x_3,x_2x_3$, and $\AP_4$ has edges
+$x_1x_4,x_2x_4,x_2x_3$. Alternating paths and their ordered Ramsey and
+Tur\'an numbers have been studied by Balko, Cibulka, Kr\'al and
+Kyn\v{c}l, and more recently by Kucheriya, Lo, Petr, Sgueglia and Yan
+\cite{KLP+26}, who determined the exact ordered Tur\'an number of
+$\AP_\ell$. Kucheriya, Petr and Yan \cite{KPY26} further studied small
+cyclic and ordered Ramsey numbers, leaving open, among others, their
+Conjecture~4.22, which predicts in particular
+$\Rord(K_k,\AP_4)=\lceil 7k/2\rceil-3$.
+
+The purpose of this note is a short structural observation: forbidding
+$\AP_\ell$ bounds the arboricity of an ordered graph by $\ell-2$, with
+an explicit decomposition obtained by repeatedly peeling off the
+leftmost edge at each vertex and reversing the order. The resulting
+degeneracy bound gives a linear upper bound for $\Rord(K_k,\AP_\ell)$
+for every fixed $\ell$. We emphasise that for $\ell=4$ this bound,
+$4k-3$, is weaker than the conjectured value $\lceil 7k/2\rceil-3$ of
+\cite[Conjecture~4.22]{KPY26}; the note does not resolve that
+conjecture, and the gap of about $k/2$ remains open.
+
+\section{The forest decomposition}
+
+For a vertex $v$ of an ordered graph $B$, write
+$N_B^-(v)=\{u<v : uv\in E(B)\}$ for its set of left neighbours.
+
+\begin{lemma}
+For every $\ell\ge3$, every $\AP_\ell$-free ordered graph $B$ is the
+edge-disjoint union of $\ell-2$ forests.
+\end{lemma}
+
+\begin{proof}
+We argue by induction on $\ell$.
+
+For $\ell=3$: since $\AP_3$ on $a<b<c$ has edges $ac,bc$, the absence
+of $\AP_3$ means $|N_B^-(c)|\le1$ for every vertex $c$. If $B$
+contained a cycle, its rightmost vertex would have two left neighbours
+on the cycle, a contradiction. Hence $B$ is a forest.
+
+Let $\ell\ge4$. For each vertex $v$ with $N_B^-(v)\ne\emptyset$, let
+$f(v)=\min N_B^-(v)$, and put
+\[
+F=\{(f(v),v) : N_B^-(v)\ne\emptyset\}.
+\]
+Every vertex has at most one left neighbour in $F$, so by the same
+rightmost-vertex argument $F$ is a forest. Let $B'=B\setminus F$, and
+let $\overline{B'}$ be $B'$ with the vertex order reversed.
+
+We claim that $\overline{B'}$ is $\AP_{\ell-1}$-free. Suppose instead
+that $\overline{B'}$ contains an $\AP_{\ell-1}$ on vertices
+$w_0<_{\overline{B'}}w_1<_{\overline{B'}}\dots<_{\overline{B'}}w_{\ell-2}$.
+Writing $v_i=w_i$, the original order in $B$ is
+$v_{\ell-2}<\dots<v_1<v_0$, and the first edge of this alternating
+path is $w_0w_{\ell-2}=v_{\ell-2}v_0\in E(B')$. Since this edge does
+not belong to $F$, the vertex $v_{\ell-2}$ is not the minimum left
+neighbour of $v_0$ in $B$; hence there is a vertex $a<v_{\ell-2}$ with
+$av_0\in E(B)$. Now consider the $\ell$ vertices
+$a<v_{\ell-2}<\dots<v_1<v_0$ in $B$. Their alternating path visits them
+in the order
+\[
+a,\ v_0,\ v_{\ell-2},\ v_1,\ v_{\ell-3},\ v_2,\ \dots
+\]
+The first edge $av_0$ is in $B$ by choice of $a$. The remaining
+edges, beginning $v_0v_{\ell-2}$, $v_{\ell-2}v_1$, $v_1v_{\ell-3}$,
+are exactly the edges of the assumed $\AP_{\ell-1}$ in
+$\overline{B'}$, read in the same order. Thus $B$ contains an $\AP_\ell$, contradicting the
+hypothesis. This proves the claim.
+
+By the induction hypothesis, $\overline{B'}$ — and hence $B'$ — is the
+edge-disjoint union of $\ell-3$ forests. Together with $F$, this
+decomposes $B$ into $\ell-2$ forests.
+\end{proof}
+
+\begin{corollary}
+Every $\AP_\ell$-free ordered graph $B$ on $m\ge1$ vertices satisfies
+$|E(B)|\le(\ell-2)(m-1)$. In particular $B$ is $(2\ell-5)$-degenerate
+and $\chi(B)\le2(\ell-2)$.
+\end{corollary}
+
+\begin{proof}
+Each forest on $m$ vertices has at most $m-1$ edges, giving the edge
+bound. Every induced subgraph of $B$ is also $\AP_\ell$-free, so every
+induced subgraph on $m\ge2$ vertices has average degree less than
+$2(\ell-2)$ and hence a vertex of degree at most $2\ell-5$; that is,
+$B$ is $(2\ell-5)$-degenerate. Greedy colouring along a degeneracy
+ordering gives $\chi(B)\le2\ell-4=2(\ell-2)$.
+\end{proof}
+
+\section{The Ramsey bound}
+
+\begin{theorem}
+For all integers $k\ge2$ and $\ell\ge3$,
+\[
+\Rord(K_k,\AP_\ell)\le 2(\ell-2)(k-1)+1.
+\]
+\end{theorem}
+
+\begin{proof}
+Consider a red/blue colouring of the ordered complete graph on
+$N=2(\ell-2)(k-1)+1$ vertices with no blue $\AP_\ell$, and let $B$ be
+the blue graph. By the corollary, $\chi(B)\le2(\ell-2)$, so some colour
+class of a proper colouring of $B$ has at least
+$\lceil N/(2\ell-4)\rceil=k$ vertices. This set is independent in $B$,
+i.e.\ it spans a red $K_k$.
+\end{proof}
+
+\begin{corollary}
+For all $k\ge2$, $\Rord(K_k,\AP_3)=2k-1$.
+\end{corollary}
+
+\begin{proof}
+The theorem gives $\Rord(K_k,\AP_3)\le2k-1$. For the lower bound,
+colour the edges $(1,2),(3,4),\dots,(2k-3,2k-2)$ blue and all other
+edges of the ordered complete graph on $2k-2$ vertices red. Every
+vertex has at most one blue left neighbour, so there is no blue
+$\AP_3$, and a red clique contains at most one endpoint of each blue
+edge, so it has at most $k-1$ vertices.
+\end{proof}
+
+\begin{remark}
+For $\ell=4$ the theorem gives $\Rord(K_k,\AP_4)\le4k-3$. This is
+weaker than the value $\lceil7k/2\rceil-3$ predicted by
+Conjecture~4.22 of \cite{KPY26}, so it does not settle that
+conjecture; closing the remaining gap of about $k/2$ would require
+using more of the structure of $\AP_4$-free ordered graphs than
+degeneracy alone. We also note that edge counts in $\AP_\ell$-free
+ordered graphs are governed by the exact ordered Tur\'an number of
+$\AP_\ell$ determined in \cite{KLP+26}; the content of the lemma
+above is the explicit decomposition into $\ell-2$ forests, from
+which degeneracy and the Ramsey bound follow directly.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{KLP+26}
+G.~Kucheriya, A.~Lo, J.~Petr, A.~Sgueglia, and J.~Yan,
+\emph{Ordered Ramsey and Tur\'an numbers of alternating paths and
+their variants}, arXiv:2603.12358 [math.CO], 2026.
+
+\bibitem{KPY26}
+G.~Kucheriya, J.~Petr, and J.~Yan,
+\emph{New results on cyclic and ordered Ramsey numbers},
+arXiv:2611.08375 [math.CO], 2026.
+
+\end{thebibliography}
+
+\end{document}

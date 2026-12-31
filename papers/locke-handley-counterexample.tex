@@ -1,0 +1,381 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\pos}[1]{\langle #1\rangle}
+
+\title[Counterexamples and a $\mathcal{P}$-position family in Amalgamation Nim]{Counterexamples and an infinite \texorpdfstring{$\mathcal{P}$}{P}-position family in Amalgamation Nim}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\subjclass[2020]{91A46}
+\keywords{Amalgamation Nim, impartial game, $\mathcal{P}$-position, mirror position}
+
+\begin{document}
+
+\begin{abstract}
+Amalgamation Nim is the impartial game introduced by Locke and Handley in
+which a move consists of reducing a single heap, or merging two heaps into
+one heap whose size is the sum of the two.  We disprove their Conjecture~10,
+which predicted that a position $\pos{b_1,b_2,b_3,b_4}$ (where $b_j$ is the
+number of heaps of size $j$) with $b_1+b_3$ even and at least one $b_j$ odd is
+an $\cN$-position.  An exhaustive search over $b_1+b_2+b_3+b_4\le 16$ yields
+exactly three counterexamples, namely $\pos{3,3,5,1}$, $\pos{3,1,5,3}$, and
+$\pos{1,1,5,9}$, all of which are $\cP$-positions; the first two are certified
+by explicit winning-reply tables.  We also disprove the observation that every
+$\cP$-position with an even total number of coins is a mirror position: the
+smallest counterexamples have total $14$ and there are exactly four of them.
+Finally, we prove that $\pos{2k_1+1,\,2k_2+1,\,0,\,2k_4+1}$ is a
+$\cP$-position for all nonnegative integers $k_1,k_2,k_4$, giving an infinite
+family of $\cP$-positions of height at most $4$ with odd multiplicities.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Amalgamation Nim was introduced by Locke and Handley \cite{LH2021}.  A
+position is a finite multiset of positive integers, thought of as heaps of
+coins.  A move consists of one of the following:
+\begin{enumerate}
+\item \emph{reduce} a heap of size $x$ to any size $y$ with
+$0\le y<x$ (the heap disappears if $y=0$); or
+\item \emph{merge} two nonempty heaps of sizes $x$ and $y$, replacing them by
+a single heap of size $x+y$.
+\end{enumerate}
+There is no upper bound on heap sizes created by merging.  The player unable
+to move loses (normal play).  We write $\cP$ for the set of previous-player
+winning positions and $\cN$ for the set of next-player winning positions.
+The potential
+\[
+\varepsilon([a_1,\dots,a_n])=\sum_{i=1}^{n}(1+a_i)
+\]
+strictly decreases under every legal move: reducing $x$ to $y>0$ decreases it
+by $x-y$, removing a heap of size $x$ decreases it by $1+x$, and merging
+heaps of sizes $x$ and $y$ decreases it by $1$.  Hence the game always
+terminates and the $\cP$/$\cN$ classification is well defined by recursion on
+$\varepsilon$.
+
+Following \cite{LH2021}, we write
+\[
+\pos{b_1,b_2,\dots,b_k}
+\]
+for the position with $b_j$ heaps of size $j$ for each $j\ge1$ (so
+$b_j=0$ for $j>k$).  A \emph{mirror position} is one in which every heap size
+occurs with even multiplicity, i.e.\ a position of the form
+$\pos{2c_1,2c_2,\dots}$.  Locke and Handley proved the following two facts,
+which we use throughout (see \cite[pp.~7--8]{LH2021}).
+
+\begin{lemma}[Locke--Handley, Lemma 6]\label{lem:mirror}
+Every mirror position is a $\cP$-position.
+\end{lemma}
+
+\begin{lemma}[Locke--Handley, Lemma 8]\label{lem:odd}
+Let $O$ be the set of heap sizes occurring with odd multiplicity in a
+position.  If \textup{(a)} $|O|=1$, \textup{(b)} $|O|=2$, or
+\textup{(c)} $O=\{i,j,i+j\}$ for some $i,j\ge1$, then the position is an
+$\cN$-position; indeed, a single move reaches a mirror position.
+\end{lemma}
+
+Among the conjectures of \cite{LH2021} is the following statement about
+positions of height at most $4$.
+
+\begin{conjecture}[Locke--Handley, Conjecture 10]\label{conj:10}
+If $b_1+b_3$ is even and at least one of $b_1,b_2,b_3,b_4$ is odd, then
+$\pos{b_1,b_2,b_3,b_4}\in\cN$.
+\end{conjecture}
+
+Locke and Handley also observed \cite[p.~3]{LH2021} that, in the range they
+computed, every $\cP$-position with an even total number of coins appeared to
+be a mirror position.  A restricted variant, in which two heaps may be merged
+only when both have size at least $2$, was studied by Manabe \cite{Manabe2024};
+that restriction changes the game, and Conjecture~\ref{conj:10} concerns the
+unrestricted game above.
+
+In this note we show that both statements are false, and we prove an infinite
+family of $\cP$-positions of a related shape.  Our main results are as
+follows.
+
+\begin{theorem}\label{thm:counter}
+Conjecture~\ref{conj:10} is false.  The positions
+\begin{align*}
+\pos{3,3,5,1}&=[1,1,1,2,2,2,3,3,3,3,3,4],\\
+\pos{3,1,5,3}&=[1,1,1,2,3,3,3,3,3,4,4,4],\\
+\pos{1,1,5,9}&=[1,2,3,3,3,3,3,4,4,4,4,4,4,4,4,4]
+\end{align*}
+satisfy the hypothesis of Conjecture~\ref{conj:10} but are $\cP$-positions.
+Moreover, these are the only counterexamples with
+$b_1+b_2+b_3+b_4\le16$.
+\end{theorem}
+
+\begin{theorem}\label{thm:evensum}
+There exist non-mirror $\cP$-positions with an even total number of coins.
+The smallest possible total is $14$, and up to order the positions attaining
+it are exactly
+\[
+[2,3,4,5],\qquad [1,3,4,6],\qquad [1,2,5,6],\qquad [1,1,1,2,3,6].
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:family}
+For all nonnegative integers $k_1,k_2,k_4$,
+\[
+\pos{2k_1+1,\;2k_2+1,\;0,\;2k_4+1}\in\cP.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:family} is proved by hand in Section~\ref{sec:family}.
+Theorems~\ref{thm:counter} and~\ref{thm:evensum} are computational; the
+search procedure, its independent double implementation, and explicit
+winning-reply certificates for the two smallest counterexamples are described
+in Section~\ref{sec:computation}.  Section~\ref{sec:remarks} records what
+remains open.
+
+\section{An infinite family of \texorpdfstring{$\cP$}{P}-positions}\label{sec:family}
+
+We prove Theorem~\ref{thm:family}.  Fix nonnegative integers $k_1,k_2,k_4$
+and let
+\[
+P=\pos{2k_1+1,\;2k_2+1,\;0,\;2k_4+1}.
+\]
+Thus heap sizes $1$, $2$, and $4$ occur with odd multiplicity and there are no
+heaps of size $3$.  We argue by induction on $k_4$ (with $k_1,k_2$ fixed) that every legal move from $P$ reaches an $\cN$-position.
+For a move, let $O'$ denote the set of heap sizes occurring with odd
+multiplicity in the resulting position.  We write $\mathrm{rem}(x)$ for
+removing a heap of size $x$, $x\to y$ for reducing a heap of size $x$ to size
+$y$, and $\mathrm{merge}(x,y)\to x+y$ for merging heaps of sizes $x$ and $y$.
+
+\medskip
+\noindent\emph{Reductions and removals.}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Move & $O'$ & Conclusion \\
+\midrule
+$\mathrm{rem}(1)$ & $\{2,4\}$ & $\cN$ by Lemma~\ref{lem:odd}(b), replying $4\to2$ \\
+$\mathrm{rem}(2)$ & $\{1,4\}$ & $\cN$ by Lemma~\ref{lem:odd}(b), replying $4\to1$ \\
+$2\to1$ & $\{4\}$ & $\cN$ by Lemma~\ref{lem:odd}(a), replying $\mathrm{rem}(4)$ \\
+$\mathrm{rem}(4)$ & $\{1,2\}$ & $\cN$ by Lemma~\ref{lem:odd}(b), replying $2\to1$ \\
+$4\to1$ & $\{2\}$ & $\cN$ by Lemma~\ref{lem:odd}(a), replying $\mathrm{rem}(2)$ \\
+$4\to2$ & $\{1\}$ & $\cN$ by Lemma~\ref{lem:odd}(a), replying $\mathrm{rem}(1)$ \\
+$4\to3$ & $\{1,2,3\}$ & $\cN$ by Lemma~\ref{lem:odd}(c), replying $\mathrm{merge}(1,2)\to3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\noindent\emph{Merges of distinct sizes.}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Move & $O'$ & Conclusion \\
+\midrule
+$\mathrm{merge}(1,2)\to3$ & $\{3,4\}$ & $\cN$ by Lemma~\ref{lem:odd}(b), replying $4\to3$ \\
+$\mathrm{merge}(1,4)\to5$ & $\{2,5\}$ & $\cN$ by Lemma~\ref{lem:odd}(b), replying $5\to2$ \\
+$\mathrm{merge}(2,4)\to6$ & $\{1,6\}$ & $\cN$ by Lemma~\ref{lem:odd}(b), replying $6\to1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\noindent\emph{Merges of equal sizes.}  These require multiplicity at least
+$2$, i.e.\ $k_1\ge1$, $k_2\ge1$, $k_4\ge1$ respectively.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Move & $O'$ & Conclusion \\
+\midrule
+$\mathrm{merge}(1,1)\to2$ & $\{1,4\}$ & $\cN$ by Lemma~\ref{lem:odd}(b) \\
+$\mathrm{merge}(2,2)\to4$ & $\{1,2\}$ & $\cN$ by Lemma~\ref{lem:odd}(b) \\
+$\mathrm{merge}(4,4)\to8$ & $\{1,2,8\}$ & $\cN$, by the reply $\mathrm{rem}(8)$; see below \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It remains to treat $\mathrm{merge}(4,4)\to8$, which is available when
+$k_4\ge1$.  The resulting position is
+\[
+\pos{2k_1+1,\;2k_2+1,\;0,\;2k_4-1,\;0,\;0,\;0,\;1}.
+\]
+Removing the unique heap of size $8$ leaves
+$\pos{2k_1+1,\,2k_2+1,\,0,\,2(k_4-1)+1}$, which is a $\cP$-position by the
+induction hypothesis since $k_4-1<k_4$.  Hence the position after
+$\mathrm{merge}(4,4)\to8$ is an $\cN$-position.
+
+Every legal move from $P$ therefore reaches an $\cN$-position, so
+$P\in\cP$.  This completes the induction and the proof of
+Theorem~\ref{thm:family}. \qed
+
+\begin{remark}
+The family of Theorem~\ref{thm:family} does not itself contradict
+Conjecture~\ref{conj:10}: there $b_1+b_3=(2k_1+1)+0$ is odd.  The
+counterexamples of Theorem~\ref{thm:counter} all have $b_3=5$, and whether
+infinitely many counterexamples exist is open
+(Section~\ref{sec:remarks}).
+\end{remark}
+
+\section{Computation}\label{sec:computation}
+
+\subsection{Search procedure}
+
+The $\cP$/$\cN$ status of a position is computed by exact recursion on the
+potential $\varepsilon$, with memoisation on the sorted tuple of heap sizes.
+Two independent implementations were used; the source code is included with
+this paper as arXiv ancillary files (directory \texttt{anc/}, with a
+\texttt{README.md} giving the exact commands):
+\begin{itemize}
+\item a C implementation (\texttt{an\_\allowbreak final\_\allowbreak check.c}, \texttt{an\_\allowbreak fast.c},
+\texttt{an\_\allowbreak explore.c}; compiled with \texttt{gcc -O3}) packing heap
+multiplicities into 8-bit fields, using Lemma~\ref{lem:odd}(a)--(c) as a
+pruning rule to declare $\cN$-positions without further search; and
+\item a Python implementation (\texttt{verify\_\allowbreak an.py},
+\texttt{verify\_\allowbreak more.py}, \texttt{cert\_\allowbreak an.py}) performing the same
+recursion with no Lemma~\ref{lem:odd} pruning (mirror positions are returned
+directly by Lemma~\ref{lem:mirror}).
+\end{itemize}
+Concretely, \texttt{python3 verify\_\allowbreak an.py} and
+\texttt{python3 verify\_\allowbreak more.py} check the three counterexamples,
+\texttt{python3 cert\_\allowbreak an.py} prints the certificates of
+Tables~\ref{tab:cert1} and~\ref{tab:cert2},
+\texttt{gcc -O3 -o an\_\allowbreak fast an\_\allowbreak fast.c \&\& ./an\_\allowbreak fast} performs the
+exhaustive search over $b_1+b_2+b_3+b_4\le16$, and
+\texttt{gcc -O3 -o an\_\allowbreak explore an\_\allowbreak explore.c \&\& ./an\_\allowbreak explore} performs
+the even-total search up to $18$, and
+\texttt{gcc -O3 -o an\_\allowbreak final\_\allowbreak check an\_\allowbreak final\_\allowbreak check.c \&\&
+./an\_\allowbreak final\_\allowbreak check} rechecks the three counterexamples together with the
+$56$ test cases of Theorem~\ref{thm:family} mentioned below.
+The two implementations agree on every position reported here.  In
+particular, both confirm that the three positions of
+Theorem~\ref{thm:counter} and the four positions of
+Theorem~\ref{thm:evensum} are $\cP$-positions, and the C implementation
+additionally verifies Theorem~\ref{thm:family} on $56$ test cases
+$(k_1,k_2,k_4)$ as a sanity check on the hand proof.
+
+For Theorem~\ref{thm:counter} we enumerated all
+$(b_1,b_2,b_3,b_4)$ with $b_1+b_2+b_3+b_4\le16$ satisfying the hypothesis of
+Conjecture~\ref{conj:10} ($b_1+b_3$ even, some $b_j$ odd) and computed the
+status of each.  Exactly three are $\cP$-positions:
+$\pos{3,3,5,1}$ ($12$ heaps, $28$ coins, $b_1+b_3=8$),
+$\pos{3,1,5,3}$ ($12$ heaps, $32$ coins, $b_1+b_3=8$), and
+$\pos{1,1,5,9}$ ($16$ heaps, $54$ coins, $b_1+b_3=6$).
+
+For Theorem~\ref{thm:evensum} we enumerated positions by increasing total
+number of coins (the search covered even totals up to $18$) and recorded the
+non-mirror $\cP$-positions.  None exists with even total less than $14$, and
+at total $14$ there are exactly the four positions listed.
+
+\subsection{Winning-reply certificates}
+
+For the two counterexamples with $12$ heaps we give complete certificates:
+for every legal move, a reply after which the resulting position is a
+$\cP$-position.  Most replies reach a mirror position via
+Lemma~\ref{lem:odd}; the remaining replies reach smaller $\cP$-positions
+whose status is confirmed by both implementations above.  Since every reply
+strictly decreases $\varepsilon$, these tables reduce the verification of the
+two counterexamples to checking the listed replies together with the
+recursively computed status of the finitely many smaller positions named.
+
+\begin{table}[htbp]
+\centering
+\caption{Certificate for $\pos{3,1,5,3}=[1,1,1,2,3,3,3,3,3,4,4,4]$.}\label{tab:cert1}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Move & Winning reply \\
+\midrule
+$\mathrm{rem}(1)$ & $\mathrm{merge}(1,4)\to5$, giving $[1,2,3,3,3,3,3,4,4,5]\in\cP$ \\
+$\mathrm{rem}(2)$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(1,3)\to4$ \\
+$2\to1$ & Lemma~\ref{lem:odd}(b): $4\to3$ \\
+$\mathrm{rem}(3)$ & $\mathrm{merge}(3,4)\to7$, giving $[1,1,1,2,3,3,3,4,4,7]\in\cP$ \\
+$3\to1$ & Lemma~\ref{lem:odd}(b): $4\to2$ \\
+$3\to2$ & Lemma~\ref{lem:odd}(b): $4\to1$ \\
+$\mathrm{rem}(4)$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(1,2)\to3$ \\
+$4\to1$ & Lemma~\ref{lem:odd}(b): $3\to2$ \\
+$4\to2$ & Lemma~\ref{lem:odd}(b): $3\to1$ \\
+$4\to3$ & Lemma~\ref{lem:odd}(b): $2\to1$ \\
+$\mathrm{merge}(1,1)\to2$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(1,3)\to4$ \\
+$\mathrm{merge}(1,2)\to3$ & Lemma~\ref{lem:odd}(a): $\mathrm{rem}(4)$ \\
+$\mathrm{merge}(1,3)\to4$ & Lemma~\ref{lem:odd}(a): $\mathrm{rem}(2)$ \\
+$\mathrm{merge}(1,4)\to5$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(2,3)\to5$ \\
+$\mathrm{merge}(2,3)\to5$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(1,4)\to5$ \\
+$\mathrm{merge}(2,4)\to6$ & $3\to2$, giving $[1,1,1,2,3,3,3,3,4,4,6]\in\cP$ \\
+$\mathrm{merge}(3,3)\to6$ & $\mathrm{rem}(2)$, giving $[1,1,1,3,3,3,4,4,4,6]\in\cP$ \\
+$\mathrm{merge}(3,4)\to7$ & $\mathrm{rem}(3)$, giving $[1,1,1,2,3,3,3,4,4,7]\in\cP$ \\
+$\mathrm{merge}(4,4)\to8$ & $4\to2$, giving $[1,1,1,2,2,3,3,3,3,3,8]\in\cP$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Certificate for $\pos{3,3,5,1}=[1,1,1,2,2,2,3,3,3,3,3,4]$.}\label{tab:cert2}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Move & Winning reply \\
+\midrule
+$\mathrm{rem}(1)$ & $\mathrm{merge}(1,4)\to5$, giving $[1,2,2,2,3,3,3,3,3,5]\in\cP$ \\
+$\mathrm{rem}(2)$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(1,3)\to4$ \\
+$2\to1$ & Lemma~\ref{lem:odd}(b): $4\to3$ \\
+$\mathrm{rem}(3)$ & $\mathrm{merge}(3,4)\to7$, giving $[1,1,1,2,2,2,3,3,3,7]\in\cP$ \\
+$3\to1$ & Lemma~\ref{lem:odd}(b): $4\to2$ \\
+$3\to2$ & Lemma~\ref{lem:odd}(b): $4\to1$ \\
+$\mathrm{rem}(4)$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(1,2)\to3$ \\
+$4\to1$ & Lemma~\ref{lem:odd}(b): $3\to2$ \\
+$4\to2$ & Lemma~\ref{lem:odd}(b): $3\to1$ \\
+$4\to3$ & Lemma~\ref{lem:odd}(b): $2\to1$ \\
+$\mathrm{merge}(1,1)\to2$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(1,3)\to4$ \\
+$\mathrm{merge}(1,2)\to3$ & Lemma~\ref{lem:odd}(a): $\mathrm{rem}(4)$ \\
+$\mathrm{merge}(1,3)\to4$ & Lemma~\ref{lem:odd}(a): $\mathrm{rem}(2)$ \\
+$\mathrm{merge}(1,4)\to5$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(2,3)\to5$ \\
+$\mathrm{merge}(2,2)\to4$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(1,2)\to3$ \\
+$\mathrm{merge}(2,3)\to5$ & Lemma~\ref{lem:odd}(c): $\mathrm{merge}(1,4)\to5$ \\
+$\mathrm{merge}(2,4)\to6$ & $\mathrm{rem}(2)$, giving $[1,1,1,2,3,3,3,3,3,6]\in\cP$ \\
+$\mathrm{merge}(3,3)\to6$ & $\mathrm{rem}(2)$, giving $[1,1,1,2,2,3,3,3,4,6]\in\cP$ \\
+$\mathrm{merge}(3,4)\to7$ & $\mathrm{rem}(3)$, giving $[1,1,1,2,2,2,3,3,3,7]\in\cP$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The third counterexample $\pos{1,1,5,9}$ ($16$ heaps, $54$ coins) is verified
+by both implementations directly; we do not print its certificate.
+
+\FloatBarrier
+
+\section{Remarks and open problems}\label{sec:remarks}
+
+All three counterexamples to Conjecture~\ref{conj:10} found so far have
+$b_3=5$.  It is unknown whether there are infinitely many counterexamples,
+and the search has not been extended beyond $b_1+b_2+b_3+b_4\le16$.  A
+complete classification of the $\cP$-positions of height at most $4$ with odd
+multiplicities---for instance of the shapes
+$\pos{2k_1+1,\,2k_2+1,\,2k_3,\,2k_4+1}$ with $k_3\ge1$ or
+$\pos{2k_1,\,2k_2+1,\,2k_3+1,\,2k_4+1}$---also remains open.
+Theorem~\ref{thm:family} settles the case $b_3=0$ with $b_1,b_2,b_4$ odd.
+
+\begin{thebibliography}{9}
+
+\bibitem{LH2021}
+S.~C. Locke and B.~Handley,
+\emph{Amalgamation Nim},
+Integers \textbf{21} (2021), Paper No.~G2.
+
+\bibitem{Manabe2024}
+H.~Manabe,
+\emph{An Amalgamation Nim with Restriction},
+arXiv:2411.14488 [math.CO], 2024.
+
+
+\end{thebibliography}
+
+\end{document}
