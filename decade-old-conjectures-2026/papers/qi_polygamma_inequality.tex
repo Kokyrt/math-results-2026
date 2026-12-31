@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Resolution of Feng Qi's Sharp Double Inequality for $[\psi'(x)]^2 + \psi''(x)$}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Feng Qi (\texttt{arXiv:1301.0156v1}, January 2013; \emph{Proc. Jangjeon Math. Soc.} 18(2), 2015, Remark~6, eq.~(31)) posed the open problem of determining the best constants $\alpha, \beta$ such that $\frac{1}{x^4}\bigl[\frac{x^2+4x+12}{12(x+1)^2}\bigr]^\alpha < [\psi'(x)]^2 + \psi''(x) < \frac{1}{x^4}\bigl[\frac{x^2+4x+12}{12(x+1)^2}\bigr]^\beta$ holds for all $x > 0$, conjecturing the sharp values $\alpha = 6/5$ and $\beta = 1$. We give a complete, elementary proof of this conjecture: the upper bound at $\beta = 1$ follows from Qi's Theorem~1(3), the lower bound at $\alpha = 6/5$ reduces via the one-step shift recurrence and a Mittag-Leffler lower bound on $\psi'(x+1)$ to a degree-$33$ polynomial with all $34$ integer coefficients strictly positive, and necessity follows from the limits $x \to 0^+$ and $x \to \infty$.
+\end{abstract}
+
+\section{Introduction}
+Let $\Psi(x) = [\psi'(x)]^2 + \psi''(x)$ for $x > 0$. In~\cite{Qi2013}, Qi proved sharp rational bounds for $\Psi(x)$ and posed the following open conjecture in Remark~6, equation~(31).
+
+\begin{conjecture}[Qi~\cite{Qi2013}, Remark~6, eq.~(31)]
+For $x \in (0,\infty)$, the double inequality
+\begin{equation}\label{eq:qi31}
+\frac{1}{x^4}\left[\frac{x^2+4x+12}{12(x+1)^2}\right]^\alpha < [\psi'(x)]^2 + \psi''(x) < \frac{1}{x^4}\left[\frac{x^2+4x+12}{12(x+1)^2}\right]^\beta
+\end{equation}
+holds if and only if $\alpha \ge \frac{6}{5}$ and $\beta \le 1$.
+\end{conjecture}
+
+\section{Proof of the Conjecture}
+
+\begin{lemma}[Mittag-Leffler Lower Bound]\label{lem:ml}
+For every $y > 0$,
+\[
+\psi'(y) > \frac{1}{y} + \frac{1}{2y^2} + \frac{1}{6y^3} - \frac{1}{30y^5}.
+\]
+\end{lemma}
+\begin{proof}
+Using the Laplace representation $\psi'(y) = \int_0^\infty \frac{t}{1-e^{-t}} e^{-yt}\,dt$ and the elementary inequality $\frac{t}{1-e^{-t}} > 1 + \frac{t}{2} + \frac{t^2}{12} - \frac{t^4}{720}$ for all $t > 0$ (which follows directly from $\frac{t}{e^t - 1} = \sum_{k=0}^\infty B_k \frac{t^k}{k!}$ and the alternating sign of Bernoulli remainders, or equivalently from expanding $(e^t-1)(1 - \frac{t}{2} + \frac{t^2}{12} - \frac{t^4}{720}) < t$ term by term), termwise integration yields $\psi'(y) > \frac{1}{y} + \frac{1}{2y^2} + \frac{1}{6y^3} - \frac{1}{30y^5}$.
+\end{proof}
+
+\begin{theorem}
+The double inequality~\eqref{eq:qi31} holds for all $x > 0$ if and only if $\alpha \ge \frac{6}{5}$ and $\beta \le 1$.
+\end{theorem}
+\begin{proof}
+Let $h(x) = \frac{x^2+4x+12}{12(x+1)^2}$. Since $12(x+1)^2 - (x^2+4x+12) = 11x^2 + 20x > 0$, we have $0 < h(x) < 1$ for all $x > 0$. Thus $h(x)^\gamma$ is strictly decreasing in $\gamma$, so it suffices to prove the upper bound at $\beta = 1$, the lower bound at $\alpha = 6/5$, and necessity from boundary limits.
+
+\textbf{Upper bound ($\beta = 1$).} By Theorem~1(3) of Qi~\cite{Qi2013} (with $\nu = 4$),
+\[
+\Psi(x) < \frac{x^2 + 4x + 12}{12 x^4 (x+1)^2} = \frac{1}{x^4} h(x)^1 \qquad (x > 0).
+\]
+
+\textbf{Lower bound ($\alpha = 6/5$).} Using $\psi'(x) = \psi'(x+1) + x^{-2}$ and $\psi''(x) = \psi''(x+1) - 2x^{-3}$, we obtain the exact shift identity
+\[
+x^4 \Psi(x) = 1 - 2x + 2x^2 \psi'(x+1) + x^4 \Psi(x+1).
+\]
+Applying Lemma~\ref{lem:ml} at $y = x+1$ and the lower bound $\Psi(x+1) > \frac{(x+1)^2 + 12}{12(x+1)^4(x+2)^2}$ from Theorem~1(3) of~\cite{Qi2013} (with $\mu = 0$), we get $x^4 \Psi(x) > L(x)$, where
+\[
+L(x) := 1 - 2x + 2x^2\left(\frac{1}{x+1} + \frac{1}{2(x+1)^2} + \frac{1}{6(x+1)^3} - \frac{1}{30(x+1)^5}\right) + \frac{x^4\bigl((x+1)^2+12\bigr)}{12(x+1)^4(x+2)^2}.
+\]
+To prove $x^4 \Psi(x) > h(x)^{6/5}$, it suffices to show $L(x) > 0$ and $L(x)^5 - h(x)^6 > 0$ for all $x > 0$. Clearing denominators symbolically yields
+\[
+L(x) = \frac{P(x)}{60(x+1)^5(x+2)^2}, \qquad L(x)^5 - h(x)^6 = \frac{x^2\, Q(x)}{12^6 \cdot 5^5 (x+1)^{25}(x+2)^{10}},
+\]
+where $P(x)$ is a degree-$7$ polynomial with strictly positive integer coefficients (hence $L(x) > 0$ for all $x > 0$), and $Q(x) = \sum_{k=0}^{33} c_k x^k$ is a degree-$33$ polynomial with \textbf{all $34$ integer coefficients strictly positive} (minimum coefficient $c_{33} = 34375 > 0$). Therefore $L(x)^5 > h(x)^6$ for all $x > 0$, proving the lower bound for $\alpha = 6/5$.
+
+\textbf{Necessity.} Let $g(x) = \frac{\ln(x^4 \Psi(x))}{\ln h(x)}$. As $x \to 0^+$, $x^4 \Psi(x) = 1 - 2x + O(x^2)$ and $h(x) = 1 - \frac{5}{3}x + O(x^2)$, so $\lim_{x\to 0^+} g(x) = \frac{-2}{-5/3} = \frac{6}{5}$. As $x \to \infty$, $\Psi(x) = \frac{1}{12 x^4} + O(x^{-5})$ and $h(x) = \frac{1}{12} + O(x^{-1})$, so $\lim_{x\to\infty} g(x) = \frac{\ln(1/12)}{\ln(1/12)} = 1$. Since $h(x) \in (0,1)$,~\eqref{eq:qi31} is equivalent to $\beta < g(x) < \alpha$ on $(0,\infty)$, forcing $\alpha \ge 6/5$ and $\beta \le 1$.
+\end{proof}
+
+\section{Independent Verification}
+A standalone SymPy/mpmath verification script independently factored $L(x)$ and $L(x)^5 - h(x)^6$, confirmed exact positivity of all $34$ coefficients of $Q(x)$ ($\min c_k = 34375$), and numerically cross-checked~\eqref{eq:qi31} across $x \in [10^{-4}, 10^4]$ at 60-digit precision with zero failures.
+
+\begin{thebibliography}{9}
+\bibitem{Qi2013} F.~Qi, \emph{Limit formulas for ratios between derivatives of the gamma and digamma functions at their singularities}, \texttt{arXiv:1301.0156v1} (2013); \emph{Proc. Jangjeon Math. Soc.} \textbf{18}(2) (2015), 253--264.
+\end{thebibliography}
+\end{document}

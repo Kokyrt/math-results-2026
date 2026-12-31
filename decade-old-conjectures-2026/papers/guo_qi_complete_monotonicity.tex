@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Disproof of the Guo--Qi Complete Monotonicity Conjecture for $e^{\psi(x+1)} - x$}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Guo and Qi (\emph{Analysis (Berlin)} 34(2), 2014, Remark~3.7) conjectured that $Q(x) = e^{\psi(x+1)} - x$ is completely monotonic on $(-1,\infty)$, and Qi and Mortici (\texttt{arXiv:1503.03020}, 2015) repeated the open problem on $(0,\infty)$. We disprove both versions by deriving the exact recurrence $(-1)^k Q^{(k)}(x) = k!\, e^{\psi(x+1)} d_k(x)$ for $k \ge 2$ in terms of Hurwitz zeta values $\zeta(m+1,x+1)$ and certifying via outward-rounded interval arithmetic that $d_{11}(0) < 0$, $d_{11}(10^{-3}) < 0$, $d_{11}(10^{-2}) < 0$, $d_{12}(10^{-1}) < 0$, and $d_{22}(1) < 0$.
+\end{abstract}
+
+\section{Introduction}
+Let $\psi(x) = \Gamma'(x)/\Gamma(x)$ denote the digamma function. A smooth function $f:I\to\mathbb{R}$ is \emph{completely monotonic} on an interval $I$ if $(-1)^k f^{(k)}(x) \ge 0$ for all integers $k \ge 0$ and all $x \in I$. Guo and Qi~\cite{GQ2014} established basic monotonicity properties of $Q(x) = e^{\psi(x+1)} - x$ and posed the following conjecture (repeated on $(0,\infty)$ by Qi and Mortici~\cite{QM2015}).
+
+\begin{conjecture}[Guo--Qi~\cite{GQ2014}, Remark~3.7; Qi--Mortici~\cite{QM2015}]
+The function $Q(x) = e^{\psi(x+1)} - x$ is completely monotonic on $(-1,\infty)$ (and in particular on $(0,\infty)$).
+\end{conjecture}
+
+\section{Exact Derivative Recurrence and Certified Disproof}
+
+\begin{lemma}\label{lem:rec}
+For every $x > -1$, define $d_0(x) = 1$ and recursively for $k \ge 1$,
+\[
+d_k(x) = -\frac{1}{k}\sum_{m=1}^{k} m\,\zeta(m+1,x+1)\,d_{k-m}(x),
+\]
+where $\zeta(s,a) = \sum_{n=0}^\infty (n+a)^{-s}$ is the Hurwitz zeta function. Then for all integers $k \ge 2$ and all $x > -1$,
+\[
+(-1)^k Q^{(k)}(x) = k!\, e^{\psi(x+1)} d_k(x).
+\]
+\end{lemma}
+\begin{proof}
+Let $F(x) = e^{\psi(x+1)}$. Since $Q(x) = F(x) - x$, we have $Q^{(k)}(x) = F^{(k)}(x)$ for all $k \ge 2$. Write $a_k(x) = \frac{(-1)^k}{k!} F^{(k)}(x)$ so that $F(x-t) = \sum_{k=0}^\infty a_k(x) t^k$ for small $|t|$. Differentiating $F'(x) = \psi'(x+1) F(x)$ $(k-1)$ times by Leibniz's rule gives
+\[
+F^{(k)}(x) = \sum_{m=1}^{k} \binom{k-1}{m-1} \psi^{(m)}(x+1) F^{(k-m)}(x).
+\]
+Using the classical polygamma identity $\psi^{(m)}(x+1) = (-1)^{m+1} m!\,\zeta(m+1,x+1)$ ($m \ge 1$) and multiplying by $(-1)^k/k!$ yields
+\[
+a_k(x) = \frac{(-1)^k}{k!}\sum_{m=1}^{k} \frac{(k-1)!}{(m-1)!(k-m)!} (-1)^{m+1} m!\,\zeta(m+1,x+1)\, (-1)^{k-m}(k-m)!\, a_{k-m}(x),
+\]
+which simplifies to $a_k(x) = -\frac{1}{k}\sum_{m=1}^{k} m\,\zeta(m+1,x+1)\,a_{k-m}(x)$. Since $a_0(x) = e^{\psi(x+1)}$, setting $d_k(x) = a_k(x) e^{-\psi(x+1)}$ gives $d_0(x)=1$ and the stated recurrence.
+\end{proof}
+
+\begin{theorem}\label{thm:disproof}
+The function $Q(x) = e^{\psi(x+1)} - x$ is not completely monotonic on $(0,\infty)$ (and hence not on $(-1,\infty)$). Specifically, $(-1)^{11}Q^{(11)}(x) < 0$ at $x \in \{0, 10^{-3}, 10^{-2}\}$, $(-1)^{12}Q^{(12)}(10^{-1}) < 0$, and $(-1)^{22}Q^{(22)}(1) < 0$.
+\end{theorem}
+\begin{proof}
+For any integer $s \ge 2$, $a > 0$, and truncation $N \ge 1$, the integral test yields the rigorous two-sided enclosure
+\[
+\sum_{n=0}^{N-1}(n+a)^{-s} + \frac{(N+a)^{1-s}}{s-1} \;\le\; \zeta(s,a) \;\le\; \sum_{n=0}^{N-1}(n+a)^{-s} + (N+a)^{-s} + \frac{(N+a)^{1-s}}{s-1}.
+\]
+Evaluating these enclosures with $N=600$ in 60-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}) and propagating through the recurrence of Lemma~\ref{lem:rec} yields the certified enclosures in Table~\ref{tab:cert}. Because $k!\,e^{\psi(x+1)} > 0$, each strictly negative enclosure proves $(-1)^k Q^{(k)}(x) < 0$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Certified outward-rounded interval enclosures of $d_k(x) = (-1)^k Q^{(k)}(x)/(k!\,e^{\psi(x+1)})$.}
+\label{tab:cert}
+\begin{tabular}{@{}rrlc@{}}
+\toprule
+$x$ & $k$ & Certified enclosure for $d_k(x)$ & Sign \\
+\midrule
+$0$ & $11$ & $[-7.1080 \times 10^{-3},\; -7.0540 \times 10^{-3}]$ & $< 0$ \\
+$10^{-3}$ & $11$ & $[-6.8401 \times 10^{-3},\; -6.7868 \times 10^{-3}]$ & $< 0$ \\
+$10^{-2}$ & $11$ & $[-4.6782 \times 10^{-3},\; -4.6305 \times 10^{-3}]$ & $< 0$ \\
+$10^{-1}$ & $12$ & $[-1.5131 \times 10^{-3},\; -1.4940 \times 10^{-3}]$ & $< 0$ \\
+$1$ & $22$ & $[-4.4844 \times 10^{-10},\; -4.1802 \times 10^{-10}]$ & $< 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{GQ2014} B.-N.~Guo and F.~Qi, \emph{Sharp inequalities for the psi function and harmonic numbers}, \emph{Analysis (Berlin)} \textbf{34}(2) (2014), 201--208, \texttt{doi:10.1515/anly-2014-0001}.
+\bibitem{QM2015} F.~Qi and C.~Mortici, \emph{Some best approximation formulas and inequalities for the Wallis ratio}, \texttt{arXiv:1503.03020} (2015).
+\end{thebibliography}
+\end{document}

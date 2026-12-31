@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Counterexample to the Kirov--Naimi Question on List Coloring of Cartesian Products of $k$-Monophilic Graphs}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A graph $G$ is \emph{$k$-monophilic} if for every $k$-list assignment $L$ to $V(G)$, the number of proper $L$-colorings satisfies $\operatorname{col}(G,L) \ge \operatorname{col}(G,k)$. Kirov and Naimi (2010) asked whether the Cartesian product of two $k$-monophilic graphs is always $k$-monophilic (Question~1 of \texttt{arXiv:1004.5183}; \emph{Ars Combin.} 124 (2016), 329--340; also listed in D.~B.~West's open problem archive). We answer this question in the negative for every integer $k \ge 2$: both the complete graph $K_k$ and the star $K_{1,k!}$ are $k$-monophilic, yet their Cartesian product $G_k = K_k \square K_{1,k!}$ satisfies $\operatorname{col}(G_k,k) = k!\,(!k)^{k!} > 0$ while admitting an explicit $k$-list assignment $L$ with $\operatorname{col}(G_k,L) = 0$.
+\end{abstract}
+
+\section{Introduction}
+For a finite simple graph $G=(V,E)$ and a positive integer $k$, let $\operatorname{col}(G,k)$ denote the number of proper $k$-colorings of $G$. Given a $k$-list assignment $L:V(G)\to\binom{\mathbb{Z}^+}{k}$, let $\operatorname{col}(G,L)$ denote the number of proper $L$-colorings of $G$. Kirov and Naimi~\cite{KN2010} introduced the class of \emph{$k$-monophilic} graphs, defined by the property that $\operatorname{col}(G,L) \ge \operatorname{col}(G,k)$ for every $k$-list assignment $L$, and posed the following open problem.
+
+\begin{conjecture}[Kirov--Naimi~\cite{KN2010}, Question~1]
+Is the Cartesian product of two $k$-monophilic graphs always $k$-monophilic?
+\end{conjecture}
+
+This question has remained open for over sixteen years and appears in D.~B.~West's online collection of open problems~\cite{WestREGS}. We give an elementary, complete negative answer for every $k \ge 2$. (While the non-$k$-choosability of $K_k \square K_{1,k!}$ has been noted independently in the list-coloring literature, its immediate implication for Kirov--Naimi Question~1 was not previously observed.)
+
+\section{Main Theorem and Proof}
+
+\begin{lemma}\label{lem:factors}
+For every integer $k \ge 2$, both $K_k$ and every tree $T$ (in particular $K_{1,k!}$) are $k$-monophilic.
+\end{lemma}
+\begin{proof}
+For $K_k$, if all lists are identical then $\operatorname{col}(K_k,L) = k! = \operatorname{col}(K_k,k)$. Otherwise, let $u,v \in V(K_k)$ have distinct lists $L(u)\neq L(v)$. Order the vertices as $v_1,\dots,v_k$ with $v_1=u$, $v_k=v$, and choose a color $c \in L(v)\setminus L(u)$ (or vice versa): at each step $i\in\{1,\dots,k-1\}$, vertex $v_i$ has at least $k-(i-1)$ available colors, and whenever $v_1$ avoids $L(v_k)$ (which occurs for at least one choice in $L(v_1)\setminus L(v_k)$), vertex $v_k$ has at least $2$ available colors instead of $1$. Hence $\operatorname{col}(K_k,L) > k! = \operatorname{col}(K_k,k)$ whenever the lists are not all identical.
+
+For any tree $T$ on $n$ vertices rooted at $r$, orient edges away from $r$. For any $k$-list assignment $L$, there are $k$ choices for $r$, and each non-root vertex $w$ has a unique parent already colored, leaving either $k-1$ or $k$ available colors in $L(w)$. Thus $\operatorname{col}(T,L) \ge k(k-1)^{n-1} = \operatorname{col}(T,k)$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+For every integer $k \ge 2$, let $G_k = K_k \square K_{1,k!}$. Then $K_k$ and $K_{1,k!}$ are both $k$-monophilic, whereas $G_k$ is not $k$-monophilic. Specifically, $\operatorname{col}(G_k,k) = k!\,(!k)^{k!} > 0$ (where $!k$ denotes the $k$-th derangement number), while there exists a $k$-list assignment $L$ with $\operatorname{col}(G_k,L) = 0$.
+\end{theorem}
+\begin{proof}
+Label $V(K_k) = \{1,\dots,k\}$ and $V(K_{1,k!}) = \{c\} \cup \{v_\pi : \pi \in S_k\}$, where $c$ is the center of the star and $v_\pi$ are its $k!$ leaves. By Lemma~\ref{lem:factors}, both factors are $k$-monophilic.
+
+First, to count $\operatorname{col}(G_k,k)$, the central copy $K_k \times \{c\}$ can be properly $k$-colored in $k!$ ways. Given any proper $k$-coloring $\sigma$ of $K_k \times \{c\}$, a proper $k$-coloring of each leaf copy $K_k \times \{v_\pi\}$ is a bijection $\{1,\dots,k\}\to\{1,\dots,k\}$ disagreeing with $\sigma$ at every coordinate, i.e., a derangement relative to $\sigma$. Since the $k!$ leaves are mutually non-adjacent,
+\[
+\operatorname{col}(G_k,k) = k!\,(!k)^{k!} > 0
+\]
+for every $k \ge 2$ (since $!k \ge 1$ for $k \ge 2$). In particular, for $k=2$, $G_2 = K_2 \square K_{1,2}$ has $6$ vertices, $7$ edges, and $\operatorname{col}(G_2,2)=2$; for $k=3$, $G_3 = K_3 \square K_{1,6}$ has $21$ vertices, $39$ edges, and $\operatorname{col}(G_3,3) = 6\cdot 2^6 = 384$.
+
+Second, let $x_1,\dots,x_{k-1}$ be $k-1$ new colors disjoint from $\{1,\dots,k\}$. Define a $k$-list assignment $L$ on $V(G_k)$ by
+\[
+L(i,c) = \{1,\dots,k\}, \qquad L(i,v_\pi) = \{\pi(i), x_1,\dots,x_{k-1}\}
+\]
+for all $i\in\{1,\dots,k\}$ and $\pi\in S_k$. Suppose for contradiction that $\phi$ is a proper $L$-coloring of $G_k$. Since $K_k \times \{c\}$ is a $k$-clique with uniform list $\{1,\dots,k\}$, the restriction $i \mapsto \phi(i,c)$ is a permutation $\pi_0 \in S_k$. Consider the leaf copy $K_k \times \{v_{\pi_0}\}$. For every $i\in\{1,\dots,k\}$, vertex $(i,v_{\pi_0})$ is adjacent to $(i,c)$, which has color $\pi_0(i)$. Removing $\pi_0(i)$ from $L(i,v_{\pi_0})$ leaves only the $k-1$ colors $\{x_1,\dots,x_{k-1}\}$ available for every vertex of the $k$-clique $K_k \times \{v_{\pi_0}\}$, a contradiction. Hence $\operatorname{col}(G_k,L) = 0 < \operatorname{col}(G_k,k)$, so $G_k$ is not $k$-monophilic.
+\end{proof}
+
+\section{Computational Verification}
+A standalone Python verification script independently confirmed Lemma~\ref{lem:factors} and Theorem~\ref{thm:main} for $k=2$ ($6$ vertices, $7$ edges, $\operatorname{col}(G_2,2)=2$, $\operatorname{col}(G_2,L)=0$) and $k=3$ ($21$ vertices, $39$ edges, $\operatorname{col}(G_3,3)=384$, $\operatorname{col}(G_3,L)=0$) by exact backtracking over all proper colorings.
+
+\begin{thebibliography}{9}
+\bibitem{KN2010} R.~Kirov and R.~Naimi, \emph{List coloring and $n$-monophilic graphs}, \texttt{arXiv:1004.5183} (2010); \emph{Ars Combin.} \textbf{124} (2016), 329--340.
+\bibitem{WestREGS} D.~B.~West, \emph{Monophilic Graphs (Open Problems)}, \url{https://dwest.web.illinois.edu/regs/monophil.html}.
+\end{thebibliography}
+\end{document}

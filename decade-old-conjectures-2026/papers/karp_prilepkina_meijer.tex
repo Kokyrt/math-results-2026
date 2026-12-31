@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Certified Disproof of Conjectures 1 and 3 of Karp and Prilepkina on Zeros of Meijer $G$- and Fox $H$-Functions}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Karp and Prilepkina (\texttt{arXiv:1501.05388v2}, 2015) conjectured that the number of zeros on $(0,1)$ of the Meijer $G$-function $G^{p,0}_{p,p}(x \mid \mathbf{b}; \mathbf{a})$ is bounded above by the number of zeros on $(0,1)$ of $v(t) = \sum_{k=1}^p (t^{a_k} - t^{b_k})$ (Conjecture~1), and formulated the corresponding inequality for the Fox $H$-function $H^{p,0}_{q,p}$ (Conjecture~3). We disprove both conjectures simultaneously at $p = q = 3$ using the explicit rational parameters $\mathbf{a} = (\frac{127}{100}, \frac{193}{100}, \frac{288}{100})$ and $\mathbf{b} = (\frac{1}{100}, \frac{354}{100}, \frac{463}{100})$: we prove analytically that $v(t)$ has exactly one zero on $(0,1)$, while symbolic tail-bound certification combined with 60-digit outward-rounded interval arithmetic proves $G^{3,0}_{3,3}(0.001) > 0$, $G^{3,0}_{3,3}(0.2) < 0$, and $G^{3,0}_{3,3}(0.7) > 0$, yielding at least two distinct zeros on $(0,1)$.
+\end{abstract}
+
+\section{Introduction}
+Let $\mathbf{a} = (a_1,\dots,a_p)$ and $\mathbf{b} = (b_1,\dots,b_p)$ satisfy $a_i \ge 0$ and $\mu := \sum_{i=1}^p (b_i - a_i) > 0$, and set $v(t) = \sum_{k=1}^p (t^{a_k} - t^{b_k})$.
+
+\begin{conjecture}[Karp--Prilepkina~\cite{KP2015}, Conjecture~1 and Conjecture~3]
+Under $a_i \ge 0$ and $\sum_{i=1}^p (b_i - a_i) > 0$,
+\[
+\#\Bigl\{\text{zeros of } G^{p,0}_{p,p}\!\left(x \,\middle|\, \begin{matrix} \mathbf{b} \\ \mathbf{a} \end{matrix}\right) \text{ on } (0,1)\Bigr\} \;\le\; \#\bigl\{\text{zeros of } v(t) \text{ on } (0,1)\bigr\},
+\]
+and more generally (Conjecture~3) the analogous inequality holds for $H^{p,0}_{q,p}(x \mid (\mathbf{B},\mathbf{b}); (\mathbf{A},\mathbf{a}))$ on $(0,\rho)$ versus $Q(t) = \sum_{i=1}^p \frac{t^{a_i/A_i}}{1-t^{1/A_i}} - \sum_{j=1}^q \frac{t^{b_j/B_j}}{1-t^{1/B_j}}$.
+\end{conjecture}
+
+Since Conjecture~1 is the special case $p=q$, $\mathbf{A}=\mathbf{B}=(1,\dots,1)$, $\rho=1$ of Conjecture~3 (where $Q(t) = v(t)/(1-t)$), any counterexample to Conjecture~1 with $b_i \ge 0$ simultaneously disproves Conjecture~3.
+
+\section{Explicit Counterexample and Certified Proof}
+
+\begin{theorem}
+Let $p = 3$, $\mathbf{a} = (\frac{127}{100}, \frac{193}{100}, \frac{288}{100})$, and $\mathbf{b} = (\frac{1}{100}, \frac{354}{100}, \frac{463}{100})$. Then $a_i, b_i > 0$, $\mu = \frac{21}{10} > 0$, $v(t)$ has \textbf{exact} zero count $1$ on $(0,1)$, and $G^{3,0}_{3,3}(x \mid \mathbf{b}; \mathbf{a})$ has \textbf{at least $2$} distinct zeros on $(0,1)$. Thus both Conjecture~1 and Conjecture~3 of~\cite{KP2015} are false.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1: $\#\{\text{zeros of } v(t) \text{ on } (0,1)\} = 1$.}
+Observe that $b_1 < a_1 < a_2 < a_3 < b_2 < b_3$. On $(0,1)$, $h(t) := t^{-b_1} v(t) = -1 + \sum_{i=1}^3 t^{a_i-b_1} - t^{b_2-b_1} - t^{b_3-b_1}$ has the exact same zeros as $v(t)$ and $Q(t)$. Multiplying $h'(t)$ by $t^{-(b_2-b_1-1)} > 0$ gives
+\[
+k(t) := \sum_{i=1}^{3} (a_i - b_1) t^{a_i - b_2} - (b_2 - b_1) - (b_3 - b_1) t^{b_3 - b_2}.
+\]
+Because $a_i - b_1 > 0$, $a_i - b_2 < 0$, $b_3 - b_1 > 0$, and $b_3 - b_2 > 0$, every non-constant term of $k(t)$ is strictly decreasing on $(0,1)$. Thus $h'(t)$ has at most one zero on $(0,1)$. Since $h(0^+) = -1 < 0$, $h(1) = 0$, and $h'(1) = -\mu = -2.1 < 0$, we have $h(t) > 0$ near $1^-$, so $h(t)$ changes sign strictly once on $(0,1)$.
+
+\textbf{Step 2: $\#\{\text{zeros of } G^{3,0}_{3,3}(x) \text{ on } (0,1)\} \ge 2$.}
+Because $a_1, a_2, a_3$ are pairwise incongruent modulo $\mathbb{Z}$, residue summation on $(0,1)$ yields
+\[
+G^{3,0}_{3,3}\!\left(x \,\middle|\, \begin{matrix} \mathbf{b} \\ \mathbf{a} \end{matrix}\right) = \sum_{j=1}^{3} x^{a_j} \frac{\prod_{i\neq j}\Gamma(a_i-a_j)}{\prod_{m=1}^3 \Gamma(b_m-a_j)}\, {}_3F_2\!\left(\begin{matrix} 1+a_j-b_1, 1+a_j-b_2, 1+a_j-b_3 \\ \{1+a_j-a_i\}_{i\neq j} \end{matrix}; x\right).
+\]
+For each $j \in \{1,2,3\}$ and $k = 300 + u$ ($u \ge 0$), exact rational expansion verifies that all linear factors of the term ratio $T_{j,k+1}(x)/T_{j,k}(x)$ are strictly positive and that the polynomial $D_j(300+u) = (301+u)\prod_{i\neq j}(1+a_j-a_i+300+u) - \prod_{m=1}^3(1+a_j-b_m+300+u)$ has strictly positive rational coefficients in $u$. Hence $0 < T_{j,k+1}(x)/T_{j,k}(x) < x$ for all $k \ge 300$, giving the rigorous tail bound $|\sum_{k=301}^\infty T_{j,k}(x)| \le |T_{j,300}(x)| \frac{x}{1-x}$.
+
+Evaluating the partial sums ($N=300$) plus symmetric tail bounds in 60-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}) certifies:
+\begin{align*}
+G^{3,0}_{3,3}(0.001) &\in [1.41070756519652 \times 10^{-5},\; 1.41070756519653 \times 10^{-5}] > 0, \\
+G^{3,0}_{3,3}(0.2) &\in [-0.0183166907378633,\; -0.0183166907378632] < 0, \\
+G^{3,0}_{3,3}(0.7) &\in [0.0539229961456294,\; 0.0539229961456295] > 0.
+\end{align*}
+By the Intermediate Value Theorem, $G^{3,0}_{3,3}$ has at least one zero in $(0.001, 0.2)$ and at least one zero in $(0.2, 0.7)$, contradicting both conjectures.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{KP2015} D.~B.~Karp and E.~G.~Prilepkina, \emph{Completely monotonic gamma ratio and infinitely divisible H-function of Fox}, \texttt{arXiv:1501.05388v2} (2015).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Disproof of Zhi-Wei Sun's Conjecture 2.1 on Prime Power Means}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Zhi-Wei Sun (\texttt{arXiv:1208.2683v9}, September 12, 2012; World Scientific, 2013, Conjecture~2.1) conjectured that for any real $\alpha > 0$, $\frac{1}{n}\sum_{k=1}^n p_k^\alpha < \frac{p_n^\alpha}{\alpha+1}$ holds for all $n \ge 2\lceil\alpha\rceil^2 + \lceil\alpha\rceil + 6$. We disprove this conjecture by a three-line elementary proof: for all $\alpha \in (0, 0.00233637\dots)$, we have $\lceil\alpha\rceil = 1$ (so the threshold is $n = 9$), yet at $n = 9$ ($p_9 = 23$) the inequality reverses strictly because $e^9 \prod_{k=1}^9 p_k > 23^9$. Both a pure rational proof and 100-digit interval-arithmetic certification at explicit rational $\alpha$ (such as $\alpha = 1/1000$) are given.
+\end{abstract}
+
+\section{Introduction}
+Let $p_k$ denote the $k$-th prime number. Extending Mandl's inequality ($\alpha = 1$), Zhi-Wei Sun~\cite{Sun2012} posed the following conjecture.
+
+\begin{conjecture}[Z.-W.~Sun~\cite{Sun2012}, Conjecture~2.1]
+For any $\alpha > 0$,
+\begin{equation}\label{eq:sun21}
+\frac{1}{n}\sum_{k=1}^{n} p_k^\alpha < \frac{p_n^\alpha}{\alpha + 1} \qquad \text{for all } n \ge 2\lceil\alpha\rceil^2 + \lceil\alpha\rceil + 6.
+\end{equation}
+\end{conjecture}
+
+\section{Complete Disproof}
+
+\begin{theorem}
+Conjecture~2.1 of~\cite{Sun2012} is false. Specifically, at $n = 9 = 2\lceil\alpha\rceil^2 + \lceil\alpha\rceil + 6$, the strict reverse inequality
+\[
+\frac{1}{9}\sum_{k=1}^{9} p_k^\alpha > \frac{p_9^\alpha}{\alpha + 1}
+\]
+holds for every real $\alpha \in (0, \alpha_{\max})$, where $\alpha_{\max} = 0.0023363710614242329\dots$ (and equality holds at $\alpha = \alpha_{\max}$).
+\end{theorem}
+\begin{proof}
+For any $\alpha \in (0,1)$, we have $\lceil\alpha\rceil = 1$, so $2\lceil\alpha\rceil^2 + \lceil\alpha\rceil + 6 = 9$. Set $n = 9$, so $(p_1,\dots,p_9) = (2,3,5,7,11,13,17,19,23)$, $P_9 := \prod_{k=1}^9 p_k = 223{,}092{,}870$, and $p_9^9 = 23^9 = 1{,}801{,}152{,}661{,}463$. Define
+\[
+f(\alpha) := \frac{\alpha + 1}{9}\sum_{k=1}^{9}\left(\frac{p_k}{23}\right)^\alpha \qquad (\alpha \ge 0).
+\]
+Inequality~\eqref{eq:sun21} at $n = 9$ is equivalent to $f(\alpha) < 1$. Observe that $f(0) = 1$ and
+\[
+f'(0) = 1 + \frac{1}{9}\sum_{k=1}^{9}\ln\left(\frac{p_k}{23}\right) = \frac{1}{9}\ln\left(\frac{e^9 P_9}{23^9}\right).
+\]
+Since $e > \sum_{k=0}^{7} \frac{1}{k!} = \frac{685}{252} > \frac{2718}{1000}$, exact rational arithmetic verifies
+\[
+\left(\frac{2718}{1000}\right)^9 \cdot 223{,}092{,}870 - 23^9 > 4.901 \times 10^9 > 0.
+\]
+Hence $e^9 P_9 > 23^9$, so $f'(0) \approx +4.056396 \times 10^{-4} > 0$. Therefore $f(\alpha) > f(0) = 1$ for all sufficiently small $\alpha > 0$, refuting~\eqref{eq:sun21}.
+\end{proof}
+
+\begin{remark}
+Outward-rounded 100-digit interval arithmetic (\texttt{mpmath.iv}) certifies explicit rational counterexamples at $n = 9$:
+\begin{itemize}
+\item $\alpha = 1/1000$: $\frac{1}{9}\sum_{k=1}^9 p_k^\alpha - \frac{p_9^\alpha}{\alpha+1} \ge +2.321283 \times 10^{-7} > 0$;
+\item $\alpha = 1/500$: $\frac{1}{9}\sum_{k=1}^9 p_k^\alpha - \frac{p_9^\alpha}{\alpha+1} \ge +1.169102 \times 10^{-7} > 0$.
+\end{itemize}
+Note that this disproves the literal universal real-$\alpha$ statement; the restricted integer-$\alpha \ge 2$ case tested in Remark~2.1 of~\cite{Sun2012} remains unaffected.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Sun2012} Z.-W.~Sun, \emph{Conjectures involving arithmetical sequences}, \texttt{arXiv:1208.2683v9} (2012--2013); in \emph{Number Theory: Arithmetic in Shangri-La}, World Scientific, Singapore, 2013, pp.~244--258.
+\end{thebibliography}
+\end{document}

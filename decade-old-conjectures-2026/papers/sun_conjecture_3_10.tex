@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Infinite Family of Counterexamples to Zhi-Wei Sun's Conjecture 3.10(ii) on Circular Permutations}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Zhi-Wei Sun (\texttt{arXiv:1309.1679v9}, September 22, 2013; \emph{Nanjing Univ. J. Math. Biquarterly} 36(2), 2019, Conjecture~3.10(ii)) conjectured that every set $A$ of $n > 3$ distinct nonzero real numbers—except $|A|=4$ of the form $\{\pm s, \pm t\}$—admits a circular permutation $(a_1,\dots,a_n)$ whose $n$ adjacent differences $a_i - a_{i+1}$ are pairwise distinct and whose $n$ adjacent products $a_i a_{i+1}$ are also pairwise distinct. We disprove this conjecture by exhibiting the one-parameter infinite family $A(s) = \{2s, 3s, 4s, 6s\}$ ($s \in \mathbb{R}\setminus\{0\}$), for which every one of the $6$ circular equivalence classes ($24$ linear permutations) has a collision in either the adjacent differences or the adjacent products.
+\end{abstract}
+
+\section{Introduction}
+In~\cite{Sun2013}, Zhi-Wei Sun posed numerous combinatorial problems on circular permutations of finite sets of real numbers, including the following conjecture.
+
+\begin{conjecture}[Z.-W.~Sun~\cite{Sun2013}, Conjecture~3.10(ii)]
+For any set $A$ of $n > 3$ distinct nonzero real numbers, there is a circular permutation $(a_1, a_2, \dots, a_n)$ of $A$ such that the $n$ adjacent differences $a_1 - a_2, \dots, a_{n-1} - a_n, a_n - a_1$ are pairwise distinct and the $n$ adjacent products $a_1 a_2, \dots, a_{n-1} a_n, a_n a_1$ are also pairwise distinct, unless $|A| = 4$ and $A$ has the form $\{\pm s, \pm t\}$.
+\end{conjecture}
+
+\section{Complete Disproof}
+
+\begin{theorem}
+For every nonzero real number $s \in \mathbb{R}\setminus\{0\}$, the $4$-element set
+\[
+A(s) = \{2s, 3s, 4s, 6s\}
+\]
+satisfies $|A(s)| = 4 > 3$, consists of distinct nonzero real numbers, is not of the form $\{\pm u, \pm v\}$, and admits no circular permutation with both pairwise distinct adjacent differences and pairwise distinct adjacent products. In particular, $A(1) = \{2, 3, 4, 6\}$ disproves Conjecture~3.10(ii) of~\cite{Sun2013}.
+\end{theorem}
+\begin{proof}
+Since $s \neq 0$, the four elements $2s, 3s, 4s, 6s$ are distinct, nonzero, and all have the same sign; hence $x + y \neq 0$ for all $x, y \in A(s)$, so $A(s)$ cannot have the form $\{\pm u, \pm v\}$.
+
+Cyclic shifts leave the multisets of adjacent differences and adjacent products invariant, so it suffices to check the $(4-1)! = 6$ circular permutations normalized with $a_1 = 2s$. Table~\ref{tab:perms} lists all six classes explicitly: every class has either a repeated adjacent difference or a repeated adjacent product (or both).
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Exhaustive check of all $6$ circular permutations of $A(s) = \{2s, 3s, 4s, 6s\}$ ($s \neq 0$).}
+\label{tab:perms}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Circular permutation & Adjacent differences & Adjacent products & Collision \\
+\midrule
+$(2s, 3s, 4s, 6s)$ & $(-s, -s, -2s, 4s)$ & $(6s^2, 12s^2, 24s^2, 12s^2)$ & Diff ($-s$) \& Prod ($12s^2$) \\
+$(2s, 3s, 6s, 4s)$ & $(-s, -3s, 2s, 2s)$ & $(6s^2, 18s^2, 24s^2, 8s^2)$ & Diff ($2s$) \\
+$(2s, 4s, 3s, 6s)$ & $(-2s, s, -3s, 4s)$ & $(8s^2, 12s^2, 18s^2, 12s^2)$ & Prod ($12s^2$) \\
+$(2s, 4s, 6s, 3s)$ & $(-2s, -2s, 3s, s)$ & $(8s^2, 24s^2, 18s^2, 6s^2)$ & Diff ($-2s$) \\
+$(2s, 6s, 3s, 4s)$ & $(-4s, 3s, -s, 2s)$ & $(12s^2, 18s^2, 12s^2, 8s^2)$ & Prod ($12s^2$) \\
+$(2s, 6s, 4s, 3s)$ & $(-4s, 2s, s, s)$ & $(12s^2, 24s^2, 12s^2, 6s^2)$ & Diff ($s$) \& Prod ($12s^2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Sun2013} Z.-W.~Sun, \emph{Some new problems in additive combinatorics}, \texttt{arXiv:1309.1679v9} (2013--2020); \emph{Nanjing Univ. J. Math. Biquarterly} \textbf{36}(2) (2019), 134--155.
+\end{thebibliography}
+\end{document}

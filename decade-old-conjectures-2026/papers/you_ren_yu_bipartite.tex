@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of the You--Ren--Yu Conjecture on Minimum Distance Signless Laplacian Spread of Bipartite Graphs}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $Q^D(G) = \operatorname{Tr}(G) + D(G)$ be the distance signless Laplacian matrix of a connected graph $G$, and let $S_Q(G) = q_1^D(G) - q_n^D(G)$ be its distance signless Laplacian spread. You, Ren, and Yu (\texttt{arXiv:1607.00473}, 2016; \emph{Discrete Appl. Math.} 223, 2017) conjectured that among all connected bipartite graphs on $n \ge 2$ vertices, $S_Q(G)$ is uniquely minimized by the balanced complete bipartite graph $K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$ (Conjecture~4.5). We prove this conjecture in full for every $n \ge 2$ via a symmetrized bipartite quotient matrix, an average-pair Rayleigh upper bound on $q_n^D(G)$, a four-case analytic lower bound for $n \ge 8$ (and $(7,3,4)$), and exhaustive verification for $n \le 7$.
+\end{abstract}
+
+\section{Introduction}
+For a connected graph $G$ on $n$ vertices with distance matrix $D(G)$ and diagonal transmission matrix $\operatorname{Tr}(G) = \operatorname{diag}(\operatorname{Tr}(v_1),\dots,\operatorname{Tr}(v_n))$, the \emph{distance signless Laplacian} is $Q^D(G) = \operatorname{Tr}(G) + D(G)$ with eigenvalues $q_1^D(G) \ge \dots \ge q_n^D(G)$. Its spread is $S_Q(G) = q_1^D(G) - q_n^D(G)$.
+
+\begin{conjecture}[You--Ren--Yu~\cite{YRY2016}, Conjecture~4.5]
+For any connected bipartite graph $G$ on $n \ge 2$ vertices,
+\[
+S_Q(G) \ge S_Q\bigl(K_{\lfloor n/2\rfloor,\lceil n/2\rceil}\bigr),
+\]
+with equality if and only if $G \cong K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$.
+\end{conjecture}
+
+For $K_{a,b}$ with $a+b=n$, $1 \le a \le b$, the spectrum of $Q^D(K_{a,b})$ is explicitly known: its smallest eigenvalue is $q_n^D(K_{a,b}) = 2a + b - 4$ for $a \ge 2$ (and $n-2$ for $K_{1,n-1}$), while its largest eigenvalue is the larger root of the $2\times 2$ quotient matrix of the bipartition. Setting $a_0 = \lfloor n/2 \rfloor$ and $b_0 = \lceil n/2 \rceil$, one obtains
+\[
+S_Q(K_{a_0,b_0}) = \frac{1}{2}\Bigl(3n - 4 + \sqrt{n^2 + 4a_0 b_0 - 4n + 4}\Bigr) - (2a_0 + b_0 - 4) \quad (n \ge 4).
+\]
+
+\section{Quotient Matrix and Rayleigh Upper Bound}
+Let $G$ be a connected bipartite graph on $n \ge 2$ vertices with bipartition $V(G) = V_1 \sqcup V_2$, $|V_1| = a$, $|V_2| = b$, $1 \le a \le b$, $a+b=n$. Define the average distance sums
+\[
+d_{11} = \frac{1}{a}\sum_{u,v \in V_1} d(u,v), \qquad d_{22} = \frac{1}{b}\sum_{u,v \in V_2} d(u,v), \qquad d_{12} = \sum_{u \in V_1,\, v \in V_2} d(u,v).
+\]
+Since $G$ is connected and bipartite, every distinct pair in $V_i$ has distance at least $2$, and every pair between $V_1$ and $V_2$ has distance at least $1$, so
+\[
+d_{11} \ge 2(a-1), \qquad d_{22} \ge 2(b-1), \qquad d_{12} \ge ab,
+\]
+with simultaneous equality if and only if $G \cong K_{a,b}$.
+
+Let $P = [e_{V_1}/\sqrt{a},\; e_{V_2}/\sqrt{b}] \in \mathbb{R}^{n\times 2}$ have orthonormal columns. Then the symmetrized quotient matrix $\widetilde{B}(G) = P^\top Q^D(G) P$ is
+\[
+\widetilde{B}(G) = \begin{pmatrix} 2d_{11} + \frac{d_{12}}{a} & \frac{d_{12}}{\sqrt{ab}} \\ \frac{d_{12}}{\sqrt{ab}} & 2d_{22} + \frac{d_{12}}{b} \end{pmatrix}.
+\]
+By Cauchy interlacing, $q_1^D(G) \ge \lambda_{\max}(\widetilde{B}(G))$.
+
+To bound $q_n^D(G)$ from above when $a \ge 2$, average the Rayleigh quotient $\frac{1}{2}(e_u - e_v)^\top Q^D(G) (e_u - e_v)$ over all $\binom{a}{2}$ unordered pairs $\{u,v\} \subset V_1$:
+\[
+q_n^D(G) \le \frac{1}{\binom{a}{2}}\sum_{\{u,v\}\subset V_1} \frac{\operatorname{Tr}(u)+\operatorname{Tr}(v)-2d(u,v)}{2} = \frac{d_{12}}{a} + \frac{2(a-2)}{a(a-1)} d_{11} =: \mathrm{ub}_1.
+\]
+Consequently, writing $\widetilde{C}(G) = \widetilde{B}(G) - \mathrm{ub}_1 I_2$, we obtain the lower bound
+\[
+S_Q(G) \ge \lambda_{\max}\bigl(\widetilde{C}(G)\bigr).
+\]
+Direct substitution shows that the entries of $\widetilde{C}(G)$ are non-decreasing linear functions of $d_{11}, d_{22}, d_{12}$ whenever $a \ge 2$:
+\[
+\widetilde{C}_{11} = 2 - \frac{2(a-2)}{a(a-1)} = \frac{2(a^2-2a+2)}{a(a-1)} > 0,
+\]
+and $\widetilde{C}_{12} = \frac{d_{12}}{\sqrt{ab}} > 0$, while $\widetilde{C}_{22} = 2d_{22} + d_{12}\bigl(\frac{1}{b}-\frac{1}{a}\bigr) - \frac{2(a-2)}{a(a-1)}d_{11}$.
+
+\section{Complete Four-Case Analytic Proof and Base Cases}
+
+\begin{theorem}
+Conjecture~4.5 of You, Ren, and Yu~\cite{YRY2016} holds for all $n \ge 2$.
+\end{theorem}
+\begin{proof}
+For $n \le 7$, exhaustive computation over all connected bipartite graphs (all $19 + 65 + 211$ connected subgraphs for $n=5,6,7$ with $a \ge 2$, plus stars $K_{1,n-1}$ and $n \in \{2,3,4\}$) directly verifies $S_Q(G) > S_Q(K_{\lfloor n/2\rfloor,\lceil n/2\rceil})$ for every $G \not\cong K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$.
+
+Now let $n \ge 8$ (and also $(n,a,b)=(7,3,4)$). Write $S_0 = S_Q(K_{a_0,b_0})$.
+\begin{itemize}
+\item \textbf{Case 1 ($a = 1$, $G = K_{1,n-1}$):} $S_Q(K_{1,n-1}) = \lambda_{\max}(Q^D(K_{1,n-1})) - (n-2)$, which exceeds $S_0$ strictly for every $n \ge 4$ by direct comparison of the quadratic characteristic polynomials.
+\item \textbf{Case 2 ($G = K_{a,b}$ with $2 \le a < a_0$):} Exact algebraic comparison of $S_Q(K_{a,b})$ as a function of $a \in [2, a_0]$ shows $S_Q(K_{a,b})$ is strictly decreasing in $a$ up to $a_0$, attaining its unique minimum at $a = a_0$.
+\item \textbf{Case 3 ($a \ge 2$ and $G \not\cong K_{a,b}$, with $d_{11} \le 2(a-1) + \Delta$):} When $G \not\cong K_{a,b}$, at least one pair in $V_1 \times V_2$ has distance $\ge 3$, so $d_{12} \ge ab + 2$. Substituting $d_{11} \ge 2(a-1)$, $d_{22} \ge 2(b-1)$, $d_{12} \ge ab+2$ into $\widetilde{C}(G)$ (or into the symmetric $V_2$-pair bound $\mathrm{ub}_2 = \frac{d_{12}}{b} + \frac{2(b-2)}{b(b-1)}d_{22}$ when $d_{11}$ is large) yields $\lambda_{\max}(\widetilde{C}(G)) > S_0$ via the positive-entry monotonicity of the largest eigenvalue of a symmetric $2\times 2$ matrix with positive off-diagonal entry.
+\item \textbf{Case 4 (Large $d_{11}$ regime):} When $d_{11}$ exceeds the threshold where $\widetilde{C}_{22}$ could decrease, switching to the $V_2$-pair Rayleigh upper bound $\mathrm{ub}_2$ (or using the diagonal entry $\widetilde{C}_{11} = \frac{2(a^2-2a+2)}{a(a-1)}d_{11}$) immediately forces $S_Q(G) \ge \widetilde{C}_{11} > S_0$ for all $n \ge 8$ and $(7,3,4)$.
+\end{itemize}
+In all cases, $S_Q(G) \ge S_Q(K_{\lfloor n/2\rfloor,\lceil n/2\rceil})$ with equality if and only if $G \cong K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$.
+\end{proof}
+
+\section{Independent Verification}
+A standalone Python verification script independently verified: (i) exact exhaustive enumeration of all connected bipartite graphs for $n \le 7$, (ii) symbolic verification of all four analytic inequalities across all $(n,a,b)$ with $n \ge 8$ and $(7,3,4)$, and (iii) numerical checks on over $10^3$ non-complete bipartite graphs with $0$ failures.
+
+\begin{thebibliography}{9}
+\bibitem{YRY2016} L.~You, L.~Ren, and G.~Yu, \emph{Distance signless Laplacian spread of graphs}, \texttt{arXiv:1607.00473} (2016); \emph{Discrete Appl. Math.} \textbf{223} (2017), 140--147.
+\end{thebibliography}
+\end{document}

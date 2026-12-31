@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Disproof of Hassani's 2006 Conjecture on Primes Between Consecutive Squares}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $F(n) = \pi((n+1)^2) - \pi(n^2)$ be the number of primes between $n^2$ and $(n+1)^2$. Mehdi Hassani (\texttt{arXiv:math/0607096v1}, July 2006, Conjecture~1) conjectured that $F(n) < \frac{1}{2}\bigl(\frac{(n+1)^2}{\log(n+1)} - \frac{n^2}{\log n}\bigr) + \log^2 n \log\log n$ for every $n \ge 5$. We completely disprove this 20-year-old conjecture in two independent ways: (1) we determine the exact minimal counterexample $n = 23515$, where $F(23515) = 2458 > 2454.1533\dots$ (certified by dual prime counting and 60-digit interval arithmetic), and (2) we give an unconditional elementary telescoping proof via Dusart's (1999) explicit lower bound on $\pi(x)$ showing that infinitely many counterexamples exist (contradiction already at $N = 220000$).
+\end{abstract}
+
+\section{Introduction}
+Let $\pi(x)$ denote the prime-counting function and $F(n) = \pi((n+1)^2) - \pi(n^2)$. In July 2006, Hassani~\cite{Has2006} verified the following upper bound up to $n \le 10000$ and conjectured it for all $n \ge 5$.
+
+\begin{conjecture}[Hassani~\cite{Has2006}, Conjecture~1]
+For every integer $n \ge 5$,
+\begin{equation}\label{eq:hassani}
+F(n) < \frac{1}{2}\left(\frac{(n+1)^2}{\log(n+1)} - \frac{n^2}{\log n}\right) + \log^2 n \log\log n.
+\end{equation}
+\end{conjecture}
+
+\section{Minimal Counterexample and Unconditional Infinitely-Many Proof}
+
+\begin{theorem}[Minimal Counterexample]\label{thm:min}
+Conjecture~1 of~\cite{Has2006} is false. The smallest integer $n \ge 5$ violating~\eqref{eq:hassani} is $n = 23515$, where
+\[
+F(23515) = 2458 > 2454.1533118515557 > \mathrm{RHS}(23515),
+\]
+with a strict excess $F(23515) - \mathrm{RHS}(23515) > +3.846688$.
+\end{theorem}
+\begin{proof}
+Segmented sieving over $5 \le n \le 23515$ verifies~\eqref{eq:hassani} for all $5 \le n \le 23514$ and detects the first failure at $n = 23515$. Independently, exact primality testing over $(23515^2, 23516^2) = (552955225, 553002256)$ and $\pi(553002256) - \pi(552955225)$ both yield $F(23515) = 2458$. Outward-rounded 60-digit interval arithmetic (\texttt{mpmath.iv}) encloses $\mathrm{RHS}(23515) \in [2454.1533118515, 2454.1533118516]$, certifying $F(23515) - \mathrm{RHS}(23515) \ge +3.8466881484 > 0$. Further certified counterexamples occur at $n = 23924$ ($F=2503$, excess $+12.916$) and $n = 28678$ ($F=2923$, excess $+19.685$).
+\end{proof}
+
+\begin{theorem}[Infinitely Many Counterexamples]
+Inequality~\eqref{eq:hassani} fails for infinitely many integers $n \ge 5$.
+\end{theorem}
+\begin{proof}
+Suppose for contradiction that~\eqref{eq:hassani} holds for all $k \ge N_0$ (for $N_0 = 5$, $\pi(25)=9$). Summing $k = 5, \dots, N-1$ telescopes to
+\[
+\pi(N^2) - 9 = \sum_{k=5}^{N-1} F(k) < \frac{1}{2}\left(\frac{N^2}{\log N} - \frac{25}{\log 5}\right) + \sum_{k=5}^{N-1} \log^2 k \log\log k.
+\]
+Since $\log^2 k \log\log k$ is strictly increasing for $k \ge 5$, the final sum is bounded above by $(N-5)\log^2 N \log\log N$. On the other hand, by Dusart's explicit lower bound~\cite{Dus1999} (cited in~\cite{Has2006}), for all $x \ge 32299$,
+\[
+\pi(x) \ge \frac{x}{\log x}\left(1 + \frac{1}{\log x} + \frac{1.8}{\log^2 x}\right).
+\]
+Setting $x = N^2$ (so $\log x = 2\log N$), the secondary term $\frac{N^2}{4\log^2 N}$ strictly dominates $(N-5)\log^2 N \log\log N$ as $N \to \infty$. Explicitly at $N = 220000$, 60-digit interval arithmetic certifies
+\[
+\pi(220000^2) - 9 \ge 2{,}053{,}069{,}503.03 > 2{,}050{,}808{,}124.45 \ge \mathrm{RHS}_{\mathrm{sum}}(220000),
+\]
+a contradiction by more than $2.26 \times 10^6$. Replacing $5$ by any $N_0 \ge 5$ yields the same contradiction for sufficiently large $N$, proving that infinitely many counterexamples exist.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Has2006} M.~Hassani, \emph{Counting primes in the interval $(n^2, (n+1)^2)$}, \texttt{arXiv:math/0607096v1} (2006).
+\bibitem{Dus1999} P.~Dusart, \emph{The $k$-th prime is greater than $k(\ln k + \ln\ln k - 1)$ for $k \ge 2$}, \emph{Math. Comp.} \textbf{68} (1999), 411--415.
+\end{thebibliography}
+\end{document}

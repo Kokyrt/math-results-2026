@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Disproof of the Das--Swaminathan Conjecture on Pick Functions Associated with Multiple Gamma Functions}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Das and Swaminathan (\texttt{arXiv:1601.03167v1}, January 2016, Conjecture~1) conjectured that for every $n \in \mathbb{N}$, the function $f_n(z) = \frac{\log G_n(z+1)}{z^n \operatorname{Log} z}$ associated with Barnes' multiple Gamma function $G_n$ is a Pick function admitting a Stieltjes representation. We disprove this conjecture for every $n \ge 3$ satisfying $c_n := (\log G_n)'(1) \neq 0$ by an elementary small-$|z|$ asymptotic sign-change proof in the open upper half-plane $\mathbb{H} = \{\operatorname{Im} z > 0\}$. We certify $c_3 < 0$ via outward-rounded interval arithmetic, verify $(-1)^n c_n > 0$ for $1 \le n \le 12$, provide explicit finite-point counterexamples in $\mathbb{H}$ for $n=3,4,5,6$, and show that even after subtracting the full degree-$(n-1)$ Taylor polynomial of $\log G_n(1+z)$ at $z=0$, the $n=4$ analogue still fails to be a Pick function.
+\end{abstract}
+
+\section{Introduction}
+Let $G_n(z)$ be the Barnes multiple Gamma function of order $n$ normalized by $G_n(1)=1$ and $G_n(z+1) = G_{n-1}(z)G_n(z)$ with $G_1(z)=\Gamma(z)$. A holomorphic function $f:\mathbb{H}\to\mathbb{C}$ on the upper half-plane $\mathbb{H}=\{z\in\mathbb{C}:\operatorname{Im} z > 0\}$ is a \emph{Pick (Nevanlinna--Herglotz) function} if $\operatorname{Im} f(z) \ge 0$ for all $z\in\mathbb{H}$. Every function with a Stieltjes representation $f(z) = a - \int_0^\infty \frac{d\mu(t)}{t+z}$ ($d\mu \ge 0$) is necessarily a Pick function because $\operatorname{Im}\bigl(-\frac{1}{t+z}\bigr) = \frac{\operatorname{Im} z}{|t+z|^2} > 0$.
+
+\begin{conjecture}[Das--Swaminathan~\cite{DS2016}, Conjecture~1]
+For every $n \in \mathbb{N}$, the function $f_n(z) = \frac{\log G_n(z+1)}{z^n \operatorname{Log} z}$, $z \in \mathbb{C}\setminus(-\infty,0]$, is a Pick function with a Stieltjes representation.
+\end{conjecture}
+
+Note that in a subsequent paper~\cite{DPS2017}, Das, Pedersen, and Swaminathan treated only a modified $n=3$ function with the linear term subtracted; Conjecture~1 of~\cite{DS2016} itself remained unrefuted in general.
+
+\section{Asymptotic Sign-Change Theorem and Counterexamples}
+
+\begin{theorem}\label{thm:pick}
+Let $n \ge 3$ be an integer such that $c_n := (\log G_n)'(1) \neq 0$. Then $\operatorname{Im} f_n(z)$ takes strictly negative values in $\mathbb{H}$; consequently, $f_n$ is neither a Pick function nor a Stieltjes transform of a nonnegative measure.
+\end{theorem}
+\begin{proof}
+Since $G_n(1)=1$, $\log G_n(z+1) = c_n z + O(z^2)$ as $z \to 0$. For $z = r e^{i\theta}$ with $0 < r < 1$ and $\theta \in (0,\pi)$, we have $\operatorname{Log} z = \ln r + i\theta = -|\ln r|\bigl(1 + O(|\ln r|^{-1})\bigr)$, hence
+\[
+f_n(r e^{i\theta}) = -\frac{c_n}{r^{n-1}|\ln r|} e^{-i(n-1)\theta}\bigl(1 + O(|\ln r|^{-1}) + O(r)\bigr).
+\]
+Taking imaginary parts yields
+\[
+\operatorname{Im} f_n(r e^{i\theta}) = \frac{c_n \sin\bigl((n-1)\theta\bigr)}{r^{n-1}|\ln r|} + O\!\left(\frac{1}{r^{n-1}|\ln r|^2}\right) \qquad (r \to 0^+).
+\]
+Because $n - 1 \ge 2$, the image of $(0,\pi)$ under $\theta \mapsto (n-1)\theta$ contains $(0,2\pi)$, so $\sin((n-1)\theta)$ assumes both strictly positive and strictly negative values on $(0,\pi)$. Choosing $\theta \in (0,\frac{\pi}{n-1})$ when $c_n < 0$, or $\theta \in (\frac{\pi}{n-1},\frac{2\pi}{n-1})$ when $c_n > 0$, makes $c_n \sin((n-1)\theta) < 0$. Thus $\operatorname{Im} f_n(r e^{i\theta}) < 0$ for all sufficiently small $r > 0$.
+\end{proof}
+
+\begin{corollary}
+For $n=3$, $c_3 = \frac{3}{8} - \frac{1}{4}\log(2\pi) - \log A \in [-0.333223743636121, -0.333223743636120] < 0$ (where $A$ is the Glaisher--Kinkelin constant), certified by outward-rounded interval arithmetic. Hence both Conjecture~1 and Theorem~3.1/3.2 of~\cite{DS2016} are false.
+\end{corollary}
+
+\section{Explicit Finite-Point Counterexamples and Verification}
+Independent high-precision evaluation (60~dps vs.\ 100~dps agreement to $< 10^{-61}$) using the Hurwitz zeta representation of $\log G_n(z)$ verifies $(-1)^n c_n > 0$ for all $1 \le n \le 12$ and certifies the following explicit points in $\mathbb{H}$:
+\begin{itemize}
+\item $n=3$: $\operatorname{Im} f_3(1+i) = -0.03978744141733004 < 0$;
+\item $n=4$: $\operatorname{Im} f_4(1+i) = -0.01879223138932018 < 0$;
+\item $n=5$: $\operatorname{Im} f_5(0.2+0.1i) = -34.47525664516992 < 0$;
+\item $n=6$: $\operatorname{Im} f_6(1+i) = -0.00558473738772082 < 0$.
+\end{itemize}
+Moreover, even after subtracting the entire degree-$3$ Taylor polynomial $P_3(z)$ of $\log G_4(1+z)$ at $z=0$, the modified function $g_4(z) = (\log G_4(1+z) - P_3(z))/(z^4 \operatorname{Log} z)$ satisfies $\operatorname{Im} g_4(-1.5 + 0.1i) = -0.01791684075253211 < 0$.
+
+\begin{thebibliography}{9}
+\bibitem{DS2016} S.~Das and A.~Swaminathan, \emph{Pick functions related to the multiple Gamma functions of order $n$}, \texttt{arXiv:1601.03167v1} (2016).
+\bibitem{DPS2017} S.~Das, H.~L.~Pedersen, and A.~Swaminathan, \emph{Pick functions related to the triple Gamma function}, \emph{J. Math. Anal. Appl.} \textbf{455}(2) (2017), 1124--1138.
+\end{thebibliography}
+\end{document}
