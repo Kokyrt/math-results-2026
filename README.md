@@ -1,34 +1,21 @@
-# Math Results 2026
+# Math Results 2026 — K. Itsuwa
 
-Papers, records and verification code by **K. Itsuwa**.
+Papers, records and verification code. Each result links to its paper (PDF/TeX) and a runnable verification script.
 
-Keywords: Zhi-Wei Sun conjecture, Franel numbers supercongruence, Amalgamation Nim
-counterexample, Locke-Handley conjecture, Conway 99-graph, Frankl star closure,
-ordered Ramsey numbers, forest decomposition, Erdős problem 86, C4-free hypercube,
-B4 sets, Graham rearrangement, Brualdi-Cao, IDP polytope, Lean 4 formalization.
+## Highlights
 
-## Papers (`papers/`)
+- **Covering systems**: counterexample to Klein Conjecture 1, M(6) <= 150 — `wave13/papers/covering_m6_max150.pdf`, verify with `wave13/code/verify_m6_max150.py`
+- **Sun conjectures**: Franel supercongruences proof (`papers/`), errata for arXiv:2603.29973 (`wave13/`), q-log-convexity of Franel polynomials (`wave14/papers/bt4_sun_franel_qlogconvex.pdf`)
+- **Amalgamation Nim**: counterexamples to Locke-Handley Conjecture 10 (`papers/`, Lean in `lean/locke/`)
+- **Records**: Erdős #86 ex(Q10,C4)>=3318, ex(Q11,C4)>=7230 (`report-erdos86.md`); B4 sets R4^{-1}(k) k=7..10 (`report-b4.md`)
+- **Ordered Ramsey**: forest decomposition bound (`papers/`, Lean in `lean/ramsey/`)
+- **Wave 14 breakthroughs #2-#6**: Garg misère quotient, Kempton Cheeger disproof, Sun q-log-convexity, D'León-Wachs disproof, Szykuła Conjecture 8 (`wave14/`)
 
-- **Two supercongruences for Franel numbers: a proof of a conjecture of Zhi-Wei Sun**
-  (`sun-franel-supercongruences.pdf`) — proof of Conjecture 3.3 of arXiv:2607.07638v1.
-- **Counterexamples and an infinite P-position family in Amalgamation Nim**
-  (`locke-handley-counterexample.pdf`) — disproof of Locke–Handley Conjecture 10
-  (Integers 21, #G2, 2021), with verification code in `code/locke/`.
-- **Uniform edge abundance in star closures of bounded-codegree hypergraphs**
-  (`frankl-star-closure.pdf`).
-- **Excluding four or more triangles in the two-mask case of Conway's 99-graph problem**
-  (`conway99-two-masks.pdf`) — conditional exclusion (T=6, two masks), CP-SAT certificates.
-- **Forest decomposition of AP-free ordered graphs** (`ramsey-forest-decomposition.pdf`).
-- **Small results** (`notes-small-results.md`) — Graham rearrangement families,
-  a Brualdi–Cao upper bound, and a 34-dimensional smooth IDP polytope
-  (independent rediscovery; see the note for prior work).
+## Layout
 
-## Records (`data/`, `code/`)
+- `papers/` — main papers and notes
+- `lean/` — Lean 4 formalizations (sun, locke, ramsey) with verification matrix
+- `data/`, `code/` — record data and verification/search code
+- `wave13/`, `wave14/` — dated result batches (covering systems, Sun errata, Conway involution; five breakthroughs)
 
-- **Erdős problem 86**: C4-free subgraphs of hypercubes with
-  ex(Q10, C4) ≥ 3,318 and ex(Q11, C4) ≥ 7,230 (edge lists in `data/erdos86/`,
-  verifier in `code/erdos86/`). See `report-erdos86.md`.
-- **B4 sets**: R4^{-1}(k) ≤ 220 / 490 / 1028 / 2066 for k = 7..10
-  (witnesses in `data/b4/`, verifiers in `code/b4/`). See `report-b4.md`.
-
-All verification scripts are included so every claim can be checked independently.
+Keywords: supercongruence, Franel numbers, Amalgamation Nim, Erdős problem 86, B4 sets, covering systems, Cheeger constant, q-log-convexity, synchronizing automaton, ordered Ramsey numbers.
