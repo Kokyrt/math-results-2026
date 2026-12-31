@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{25,65,120}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Mis\`ere Quotients of Subtraction Games $\mathcal{S}_m = \{1,\dots,m\}$:\\Resolution of Garg's Conjecture~6.2(2) and Remark~6.4(1)}}
+\author{K. Itsuwa}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Conjecture~6.2(2) and Remark~6.4(1) of Arnav Garg (\emph{Impartial Combinatorial Games and the Nuclear Escalation Ladder}, arXiv:2606.29015, 2026). For the impartial subtraction game with subtraction set $S_m = \{1, 2, \dots, m\}$ ($m \ge 1$) under mis\`ere play, we prove that every single-heap position of size $r \ge m+1$ is mis\`ere-equivalent to the heap of size $r - (m+1)$ modulo all finite impartial games. Consequently, the mis\`ere quotient $\mathcal{Q}_m = \mathcal{Q}(S_m)$ is finite for every $m \ge 1$: specifically, $\mathcal{Q}_1 \cong \mathbb{Z}_2$ of order $2$, and for every $m \ge 2$ with $\ell = \lfloor \log_2 m \rfloor + 1$, $\mathcal{Q}_m$ is isomorphic to the commutative monoid $M_\ell = (\{0\} \times \{0,1\}) \sqcup (\{1\} \times \mathbb{Z}_2^\ell)$ of exact order $2^\ell + 2$, with explicit bipartite $\mathcal{P}$-portion $\mathcal{P} = \{(0,1), (1,0)\}$ and presentation $\langle a, b_1, \dots, b_{\ell-1} \mid a^2 = 1,\, b_j^3 = b_j,\, b_i^2 = b_j^2 \rangle_{\mathrm{comm}}$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+In~\cite{Garg2026}, Garg investigates impartial subtraction games with subtraction set $S_m = \{1, 2, \dots, m\}$ under mis\`ere play (the last player able to move loses). Letting $\mathcal{A}_m$ denote the closure of the single-heap positions $\{h_r : r \ge 0\}$ under disjunctive sum, the mis\`ere quotient $\mathcal{Q}_m = \mathcal{Q}(\mathcal{A}_m)$ is the quotient of the free commutative monoid on $\{h_r\}$ by mis\`ere indistinguishability: $G \equiv_{\mathcal{A}_m} G'$ if and only if $o^-(G + H) = o^-(G' + H)$ for every $H \in \mathcal{A}_m$, where $o^-(X) \in \{\mathcal{N}, \mathcal{P}\}$ denotes the mis\`ere outcome of $X$.
+
+Garg~\cite[Conjecture~6.2(2) and Remark~6.4(1)]{Garg2026} conjectured that $\mathcal{Q}_m$ is finite for every $m \ge 1$ and asked for an explicit description of $\mathcal{Q}_m$ for $m \ge 3$. We prove both statements completely.
+
+\begin{theorem}\label{thm:main}
+Let $m \ge 1$ and let $\mathcal{Q}_m$ be the mis\`ere quotient of the subtraction game with subtraction set $S_m = \{1, \dots, m\}$.
+\begin{enumerate}
+\item For $m = 1$, $\mathcal{Q}_1 \cong \mathbb{Z}_2 = \{1, a \mid a^2 = 1\}$ has order $2$, with $\mathcal{P}$-portion $\mathcal{P}_1 = \{a\}$ and quotient map $\Phi(h_r) = a^{r \bmod 2}$.
+\item For every $m \ge 2$, set $\ell = \lfloor \log_2 m \rfloor + 1 \ge 2$. Define the commutative monoid
+\[
+M_\ell \;=\; \bigl(\{0\} \times \{0,1\}\bigr) \;\sqcup\; \bigl(\{1\} \times \mathbb{Z}_2^\ell\bigr)
+\]
+with identity $(0,0)$ and operation $(t_1, v_1) \cdot (t_2, v_2) = (\max\{t_1, t_2\},\, v_1 \oplus v_2)$, where $\oplus$ is bitwise XOR on $\mathbb{Z}_2^\ell \cong \{0, 1, \dots, 2^\ell - 1\}$ and $0, 1 \in \{0,1\}$ are identified with $0, 1 \in \mathbb{Z}_2^\ell$. Then $\mathcal{Q}_m \cong M_\ell$ as bipartite monoids, with:
+\begin{itemize}
+\item exact order $|\mathcal{Q}_m| = 2^\ell + 2$;
+\item quotient homomorphism $\Phi(h_r) = (\mathbf{1}_{q \ge 2},\, q)$, where $q = r \bmod (m+1) \in \{0, 1, \dots, m\}$;
+\item $\mathcal{P}$-portion $\mathcal{P}_m = \{(0,1), (1,0)\}$;
+\item commutative monoid presentation
+\[
+\mathcal{Q}_m \;\cong\; \bigl\langle a, b_1, \dots, b_{\ell-1} \;\big|\; a^2 = 1,\; b_j^3 = b_j,\; b_i^2 = b_j^2 \;\; (1 \le i, j \le \ell-1) \bigr\rangle_{\mathrm{comm}},
+\]
+via $a \mapsto (0,1)$ and $b_j \mapsto (1, 2^j)$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Note that $|\mathcal{Q}_m|$ depends only on $\ell = \lfloor \log_2 m \rfloor + 1$: in particular, $\mathcal{Q}_3 \cong \mathcal{Q}_2$ (order $6$), $|\mathcal{Q}_4| = |\mathcal{Q}_5| = |\mathcal{Q}_6| = |\mathcal{Q}_7| = 10$, and $|\mathcal{Q}_8| = 18$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We first establish a strong periodicity lemma holding against \emph{all} finite impartial games $H$ (not merely sums of $S_m$-heaps).
+
+\begin{lemma}[Universal $(m+1)$-periodicity]\label{lem:period}
+For every integer $m \ge 1$, every integer $r \ge m+1$, and every finite impartial game $H$,
+\[
+o^-(h_r + H) \;=\; o^-(h_{r-(m+1)} + H).
+\]
+\end{lemma}
+
+\begin{proof}
+We proceed by strong induction on $r + \mathrm{rank}(H)$, where $\mathrm{rank}(H)$ is the height of the game tree of $H$ (with $\mathrm{rank}(0) = 0$). Write $r' = r - (m+1) \ge 0$.
+
+\smallskip\noindent\emph{Direction 1: $o^-(h_{r'} + H) = \mathcal{P} \implies o^-(h_r + H) = \mathcal{P}$.}
+Suppose $h_{r'} + H \in \mathcal{P}^-$. We must show that every move from $h_r + H$ leads to an $\mathcal{N}^-$-position.
+\begin{itemize}
+\item If the first player moves in $H$ to an option $H'$, then $h_{r'} + H'$ is an option of $h_{r'} + H \in \mathcal{P}^-$, so $o^-(h_{r'} + H') = \mathcal{N}$. Since $\mathrm{rank}(H') < \mathrm{rank}(H)$, the induction hypothesis gives $o^-(h_r + H') = o^-(h_{r'} + H') = \mathcal{N}$.
+\item If the first player removes $d \in \{1, \dots, m\}$ tokens from $h_r$, leaving $h_{r-d} + H$, there are two subcases:
+  \begin{enumerate}
+  \item If $r - d \ge m+1$, then $r' - d = (r - d) - (m+1) \ge 0$, so $h_{r'-d} + H$ is a legal option of $h_{r'} + H \in \mathcal{P}^-$, whence $o^-(h_{r'-d} + H) = \mathcal{N}$. By the induction hypothesis (as $r - d < r$), $o^-(h_{r-d} + H) = o^-(h_{r'-d} + H) = \mathcal{N}$.
+  \item If $r - d \le m$, set $d' = (m+1) - d$. Since $1 \le d \le m$, we have $d' \in \{1, \dots, m\} = S_m$, and $(r - d) - d' = r - (m+1) = r' \ge 0$. Hence the second player can immediately remove $d'$ tokens from $h_{r-d}$ to reach $h_{r'} + H \in \mathcal{P}^-$. Therefore $o^-(h_{r-d} + H) = \mathcal{N}$.
+  \end{enumerate}
+\end{itemize}
+Since every option of $h_r + H$ is in $\mathcal{N}^-$, we conclude $o^-(h_r + H) = \mathcal{P}$.
+
+\smallskip\noindent\emph{Direction 2: $o^-(h_{r'} + H) = \mathcal{N} \implies o^-(h_r + H) = \mathcal{N}$.}
+Suppose $h_{r'} + H \in \mathcal{N}^-$. If $h_{r'} + H = 0$ (i.e., $r' = 0$ and $H = 0$), then $h_r + H = h_{m+1}$. Removing $m$ tokens moves to $h_1$, whose sole option is $0 \in \mathcal{N}^-$, so $h_1 \in \mathcal{P}^-$ and thus $h_{m+1} \in \mathcal{N}^-$.
+
+Otherwise, $h_{r'} + H$ has a winning move to some $\mathcal{P}^-$-position:
+\begin{itemize}
+\item If $h_{r'} + H' \in \mathcal{P}^-$ for some option $H'$ of $H$, then by the induction hypothesis $h_r + H' \in \mathcal{P}^-$, so $h_r + H \in \mathcal{N}^-$.
+\item If $h_{r'-d} + H \in \mathcal{P}^-$ for some $d \in S_m$ (with $r' \ge d$), then $r - d \ge m+1$ and by the induction hypothesis $h_{r-d} + H \in \mathcal{P}^-$, so $h_r + H \in \mathcal{N}^-$.
+\end{itemize}
+This completes the induction.
+\end{proof}
+
+\begin{lemma}[Identification with Nim heaps]\label{lem:nim}
+For every $q \in \{0, 1, \dots, m\}$, the game $h_q$ is literally identical to the Nim heap $*q$ of size $q$.
+\end{lemma}
+
+\begin{proof}
+Since $q \le m$, the legal moves from $h_q$ remove any $d \in \{1, \dots, q\}$, yielding $\{h_0, h_1, \dots, h_{q-1}\}$, which is identical to the game tree of $*q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:period} applied iteratively to each summand, any disjunctive sum $G = h_{r_1} + \dots + h_{r_k} \in \mathcal{A}_m$ has the exact same mis\`ere outcome as $G' = h_{q_1} + \dots + h_{q_k}$, where $q_i = r_i \bmod (m+1) \in \{0, \dots, m\}$. By Lemma~\ref{lem:nim}, $G'$ is the Nim position $*q_1 + \dots + *q_k$.
+
+By Bouton's classical theorem for mis\`ere Nim~\cite{Bouton1901}, a Nim sum $*q_1 + \dots + *q_k$ is a $\mathcal{P}^-$-position if and only if either:
+\begin{itemize}
+\item all heaps satisfy $q_i \le 1$ and the number of heaps of size $1$ is odd (i.e., $\bigoplus_i q_i = 1$ with $\max_i q_i \le 1$); or
+\item at least one heap satisfies $q_i \ge 2$ and $\bigoplus_i q_i = 0$.
+\end{itemize}
+For $m = 1$, every $q_i \in \{0,1\}$, so $o^-(G) = \mathcal{P} \iff \bigoplus_i q_i = 1$. Thus $\Phi(h_r) = a^{r \bmod 2}$ factors to an isomorphism $\mathcal{Q}_1 \cong \mathbb{Z}_2$ with $\mathcal{P}_1 = \{a\}$.
+
+Now assume $m \ge 2$ and set $\ell = \lfloor \log_2 m \rfloor + 1$, so $2^{\ell-1} \le m < 2^\ell$. Define the monoid homomorphism $\Phi : \mathcal{A}_m \to M_\ell$ on generators by $\Phi(h_r) = (\mathbf{1}_{q \ge 2}, q)$ where $q = r \bmod (m+1)$. For any sum $G = \sum_i h_{r_i}$, $\Phi(G) = (t, v)$ where $t = 1$ iff at least one $q_i \ge 2$, and $v = \bigoplus_i q_i \in \mathbb{Z}_2^\ell$. By Bouton's criterion,
+\[
+o^-(G) = \mathcal{P} \;\iff\; \Phi(G) \in \mathcal{P}_m := \{(0,1), (1,0)\}.
+\]
+In particular, $\Phi(G) = \Phi(G') \implies G \equiv_{\mathcal{A}_m} G'$. It remains to prove two facts:
+
+\smallskip\noindent\emph{1. Surjectivity of $\Phi$.}
+We have $\Phi(0) = (0,0)$ and $\Phi(h_1) = (0,1)$. Since $2^{\ell-1} \le m$, every power of two $2^j$ with $1 \le j \le \ell-1$ satisfies $2 \le 2^j \le m$, so $b_j := \Phi(h_{2^j}) = (1, 2^j) \in \operatorname{im}(\Phi)$. Also $b_1^2 = (1, 2) \cdot (1, 2) = (1, 0) \in \operatorname{im}(\Phi)$. For any $v = \sum_{j=0}^{\ell-1} c_j 2^j \in \mathbb{Z}_2^\ell$ ($c_j \in \{0,1\}$),
+\[
+(1, v) \;=\; b_1^2 \cdot a^{c_0} \cdot \prod_{j=1}^{\ell-1} b_j^{c_j} \;\in\; \operatorname{im}(\Phi),
+\]
+where $a = (0,1)$. Hence $\Phi : \mathcal{A}_m \to M_\ell$ is surjective.
+
+\smallskip\noindent\emph{2. Pairwise distinguishability in $(M_\ell, \mathcal{P}_m)$.}
+Let $x = (t_1, v_1)$ and $y = (t_2, v_2)$ be distinct elements of $M_\ell$.
+\begin{itemize}
+\item If $v_1 \neq v_2$: take $z = (1, v_1) \in M_\ell$. Then $x \cdot z = (1, 0) \in \mathcal{P}_m$, whereas $y \cdot z = (1, v_2 \oplus v_1) \notin \mathcal{P}_m$ since $v_2 \oplus v_1 \neq 0$.
+\item If $v_1 = v_2$ and $t_1 \neq t_2$: since $t \in \{0,1\}$ and $v_1 \in \{0,1\}$ when $t_1 = 0$, we must have $\{x, y\} = \{(0, v), (1, v)\}$ for $v \in \{0,1\}$. Taking $z = (0, 0)$ immediately separates them: $(0,0) \notin \mathcal{P}_m$ while $(1,0) \in \mathcal{P}_m$, and $(0,1) \in \mathcal{P}_m$ while $(1,1) \notin \mathcal{P}_m$.
+\end{itemize}
+Thus no two distinct elements of $M_\ell$ are indistinguishable, so $\mathcal{Q}_m \cong M_\ell$ of exact order $|M_\ell| = 2 + 2^\ell$.
+
+\smallskip\noindent\emph{3. Monoid presentation.}
+In $M_\ell$, $a = (0,1)$ and $b_j = (1, 2^j)$ ($1 \le j \le \ell-1$) generate $M_\ell$ and satisfy $a^2 = (0,0) = 1$, $b_j^2 = (1,0) = e$ (independent of $j$), and $b_j^3 = e \cdot b_j = b_j$. Conversely, in the commutative monoid $P_\ell$ defined by these relations, let $e = b_1^2$; then $b_j^2 = e$ and $e b_j = b_j$ for all $j$, so $e^2 = e$. Any word with no $b_j$ reduces via $a^2 = 1$ to $1$ or $a$ ($2$ normal forms); any word containing at least one $b_j$ can be multiplied by $e$ without change and reduced modulo $a^2 = 1, b_j^2 = e$ to $e \cdot a^{c_0} \prod_{j=1}^{\ell-1} b_j^{c_j}$ ($2^\ell$ normal forms). Thus $|P_\ell| \le 2^\ell + 2 = |M_\ell|$, forcing $P_\ell \cong M_\ell$.
+\end{proof}
+
+\section{Computational Verification and Scope}
+
+The accompanying standalone Python script \texttt{verify\_bt2\_garg\_2606\_29015.py} independently verifies:
+\begin{enumerate}
+\item Exact mis\`ere dynamic programming of Lemma~\ref{lem:period} (periodicity $r \equiv r - (m+1)$) and Theorem~\ref{thm:main} on multi-heap sums for $m = 1, \dots, 8$ (zero discrepancies across all checked states);
+\item Surjectivity and pairwise distinguishability in $(M_\ell, \mathcal{P}_m)$ for $m = 1, \dots, 8$;
+\item Bijectivity of the $2^\ell + 2$ normal forms of the presentation for $\ell = 2, \dots, 8$.
+\end{enumerate}
+
+\noindent\textbf{Claim Scope and Unconfirmed Items.}
+Theorem~\ref{thm:main} completely resolves Conjecture~6.2(2) and Remark~6.4(1) of~\cite{Garg2026} for all $m \ge 1$. General subtraction sets $S \subset \mathbb{Z}_{\ge 1}$ not of the form $\{1, \dots, m\}$ are outside the scope of this note. The author's email address for~\cite{Garg2026} was not present in the arXiv TeX source.
+
+\begin{thebibliography}{9}
+\bibitem{Bouton1901}
+C.~L. Bouton, \emph{Nim, a game with a complete mathematical theory}, Ann. of Math. (2) \textbf{3} (1901--1902), 35--39.
+\bibitem{Garg2026}
+A. Garg, \emph{Impartial Combinatorial Games and the Nuclear Escalation Ladder}, arXiv:2606.29015 (2026), \url{https://arxiv.org/abs/2606.29015}.
+\end{thebibliography}
+
+\end{document}
