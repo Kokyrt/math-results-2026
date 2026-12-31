@@ -34,8 +34,9 @@ $\Rord(K_k,\AP_\ell)\le 2(\ell-2)(k-1)+1$ for all $k\ge2$ and
 $\ell\ge3$. For $\ell=3$ this gives the exact value
 $\Rord(K_k,\AP_3)=2k-1$. For $\ell=4$ the bound is $4k-3$, which is
 weaker than the value $\lceil 7k/2\rceil-3$ predicted by
-Conjecture~4.22 of Kucheriya--Petr--Yan; we do not resolve that
-conjecture.
+Conjecture~4.22 of Ba\v{s}i\'c, Damnjanovi\'c, Stevanovi\'c and
+Sto\v{s}i\'c (recorded as open in \cite{KPY26}); we do not resolve
+that conjecture.
 \end{abstract}
 
 \maketitle
@@ -56,11 +57,13 @@ x_1,\ x_\ell,\ x_2,\ x_{\ell-1},\ x_3,\ x_{\ell-2},\ \dots
 Thus $\AP_3$ has edges $x_1x_3,x_2x_3$, and $\AP_4$ has edges
 $x_1x_4,x_2x_4,x_2x_3$. Alternating paths and their ordered Ramsey and
 Tur\'an numbers have been studied by Balko, Cibulka, Kr\'al and
-Kyn\v{c}l, and more recently by Kucheriya, Lo, Petr, Sgueglia and Yan
+Kyn\v{c}l \cite{BCKK20}, and more recently by Kucheriya, Lo, Petr,
+Sgueglia and Yan
 \cite{KLP+26}, who determined the exact ordered Tur\'an number of
 $\AP_\ell$. Kucheriya, Petr and Yan \cite{KPY26} further studied small
-cyclic and ordered Ramsey numbers, leaving open, among others, their
-Conjecture~4.22, which predicts in particular
+cyclic and ordered Ramsey numbers, recording as open, among others,
+Conjecture~4.22 of Ba\v{s}i\'c, Damnjanovi\'c, Stevanovi\'c and
+Sto\v{s}i\'c \cite{BDSS}, which predicts in particular
 $\Rord(K_k,\AP_4)=\lceil 7k/2\rceil-3$.
 
 The purpose of this note is a short structural observation: forbidding
@@ -70,7 +73,7 @@ leftmost edge at each vertex and reversing the order. The resulting
 degeneracy bound gives a linear upper bound for $\Rord(K_k,\AP_\ell)$
 for every fixed $\ell$. We emphasise that for $\ell=4$ this bound,
 $4k-3$, is weaker than the conjectured value $\lceil 7k/2\rceil-3$ of
-\cite[Conjecture~4.22]{KPY26}; the note does not resolve that
+Conjecture~4.22 of \cite{BDSS} (see \cite[Table~1]{KPY26}); the note does not resolve that
 conjecture, and the gap of about $k/2$ remains open.
 
 \section{The forest decomposition}
@@ -126,7 +129,8 @@ decomposes $B$ into $\ell-2$ forests.
 \end{proof}
 
 \begin{corollary}
-Every $\AP_\ell$-free ordered graph $B$ on $m\ge1$ vertices satisfies
+For $\ell\ge3$, every $\AP_\ell$-free ordered graph $B$ on
+$m\ge1$ vertices satisfies
 $|E(B)|\le(\ell-2)(m-1)$. In particular $B$ is $(2\ell-5)$-degenerate
 and $\chi(B)\le2(\ell-2)$.
 \end{corollary}
@@ -174,7 +178,7 @@ edge, so it has at most $k-1$ vertices.
 \begin{remark}
 For $\ell=4$ the theorem gives $\Rord(K_k,\AP_4)\le4k-3$. This is
 weaker than the value $\lceil7k/2\rceil-3$ predicted by
-Conjecture~4.22 of \cite{KPY26}, so it does not settle that
+Conjecture~4.22 of \cite{BDSS}, so it does not settle that
 conjecture; closing the remaining gap of about $k/2$ would require
 using more of the structure of $\AP_4$-free ordered graphs than
 degeneracy alone. We also note that edge counts in $\AP_\ell$-free
@@ -185,6 +189,17 @@ which degeneracy and the Ramsey bound follow directly.
 \end{remark}
 
 \begin{thebibliography}{9}
+
+\bibitem{BCKK20}
+M.~Balko, J.~Cibulka, D.~Kr\'al, and J.~Kyn\v{c}l,
+Electron.\ J.\ Combin.\ \textbf{27} (2020), no.~1, P1.16;
+doi:10.37236/7816.
+
+\bibitem{BDSS}
+B.~Ba\v{s}i\'c, N.~Damnjanovi\'c, D.~Stevanovi\'c, and
+M.~Sto\v{s}i\'c, Conjecture~4.22, as recorded in
+\cite[Table~1]{KPY26} (full bibliographic details of the original
+source not verified here).
 
 \bibitem{KLP+26}
 G.~Kucheriya, A.~Lo, J.~Petr, A.~Sgueglia, and J.~Yan,

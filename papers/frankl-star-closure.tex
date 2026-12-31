@@ -54,8 +54,8 @@ hypergraphs, and prove that under explicit degree conditions every
 element of the ground set, not merely some element, has frequency at
 least $1/2$.
 
-Let $H=(V,E)$ be a finite nonempty $r$-uniform hypergraph, $r\ge 2$,
-without isolated vertices. Write $\delta$ and $\Delta$ for the minimum
+Let $H=(V,E)$ be a finite nonempty simple $r$-uniform hypergraph
+(no repeated edges), $r\ge 2$, without isolated vertices. Write $\delta$ and $\Delta$ for the minimum
 and maximum vertex degrees, and
 \[
 c:=\max_{\{u,v\}\in\binom{V}{2}}|\{e\in E:\{u,v\}\subseteq e\}|\ge 1
@@ -115,7 +115,8 @@ d\ge & 3 & 14 & 40 & 100 & 237
 \end{array}
 \]
 Moreover, for $r=2$ and $d=3$ every edge has frequency at least
-$0.586737$, and for $r=2$ and $d\ge 4$ at least $2/3$.
+$0.586737$; for $r=2$ and $d=4$ at least $0.664174$; and for $r=2$
+and $d\ge 5$ at least $2/3$.
 \end{corollary}
 
 The numerical values in Corollary~\ref{cor:regular} are certified by
@@ -301,11 +302,17 @@ $M_{d+1}/M_d$ decreases in $d$, and at the stated starting degrees the
 ratio is $0.625$, $0.791$, $0.891$, $0.945$, $0.972$ respectively, all
 below $1$. Hence $4pM\le1$ for all larger $d$, and
 Corollary~\ref{cor:elem} gives frequency at least $1-2^{1-r}\ge1/2$.
-For $r=2$ and $d\ge4$ the sharper bound in
-Corollary~\ref{cor:elem} gives
-$p_e(\F(H))\ge 1-\frac{1/4}{1-d/2^{d}}\ge\frac23$, since $d/2^{d}$ is
-decreasing for $d\ge2$ and equals $1/4$ at $d=4$. This proves
-Corollary~\ref{cor:regular}. \qed
+For $r=2$ we have $p=2^{-(d+1)}$ and $M=2d$, so
+$2pM=d/2^{d-1}$ and Corollary~\ref{cor:elem} gives
+$p_e(\F(H))\ge 1-\frac{1/4}{1-d/2^{d-1}}$, which is at least $2/3$
+for $d\ge6$ (at $d=6$ it equals $9/13$), since $d/2^{d-1}$ is
+decreasing for $d\ge2$. For $d=4$ and $d=5$, Theorem~\ref{thm:main}
+directly, with the optimal root $x$ of $x(1-x)^d=2^{-(d+1)}$
+($x=0.036219\ldots$ for $d=4$ and $x=0.017025\ldots$ for $d=5$,
+certified by the interval computation of
+Section~\ref{sec:numerics}), gives frequency at least
+$0.664174$ for $d=4$ and at least $0.703162\ge2/3$ for $d=5$.
+This proves Corollary~\ref{cor:regular}. \qed
 
 \begin{remark}
 As a sanity check, exact enumeration for $K_4$, $K_{3,3}$, the cube
@@ -318,6 +325,7 @@ Corollary~\ref{cor:regular}.
 \end{remark}
 
 \begin{thebibliography}{9}
+\sloppy
 
 \bibitem{BruhnSchaudt}
 H.~Bruhn and O.~Schaudt,
@@ -326,16 +334,15 @@ Graphs Combin.\ 31 (2015), 2043--2074; arXiv:1309.3297.
 
 \bibitem{ErdosSpencer}
 P.~Erd\H{o}s and J.~Spencer,
-\emph{The lopsided Lov\'asz Local Lemma and Latin transversals},
+\emph{Lopsided Lov\'asz Local Lemma and Latin transversals},
 Discrete Appl.\ Math.\ 30 (1991), 151--154.
 
 \bibitem{Frankl1979}
 P.~Frankl, 1979, unpublished; see \cite{BruhnSchaudt}.
 
 \bibitem{Gilmer}
-J.~Gilmer,
-\emph{A constant lower bound for the union-closed sets conjecture},
-arXiv:2211.09055 (2022).
+J.~Gilmer, \emph{A constant lower bound for the union-closed sets
+conjecture}, arXiv:2211.09055 (2022).
 
 \bibitem{Harris}
 T.~E.~Harris,

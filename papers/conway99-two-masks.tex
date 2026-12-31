@@ -71,6 +71,11 @@ T=6,
 so there are $6$ triangle orbits, forming a set $\cT$, and $27$
 independent orbits, forming a set $\cI$. The complementary case
 $T=27$ is not treated in this note, and no claim about it is made.
+(The trace condition on the quotient matrix alone would allow
+$T\in\{6,13,20,27\}$; the exclusion of $T=13$ and $T=20$, leaving
+$T\in\{6,27\}$, is a known result for fixed-point-free order-$3$
+automorphisms of a putative $(99,14,1,2)$ graph, see
+Makhnev--Minakova \cite{MakhnevMinakova}.)
 
 Let $Q$ be the $33\times 33$ orbit quotient matrix: $Q_{ij}$ is the
 number of neighbours in orbit $j$ of a fixed vertex of orbit $i$.
@@ -212,7 +217,11 @@ $\sum c_j^2=108$, so $\sum_{j\in\cI}(c_j-2)^2=0$ and $c_j=2$ for all
 $j$.
 \end{proof}
 
-For the two masks of Corollary~\ref{cor:masks}, each $j\in\cI$
+Note that $c_j=2$ for all $j$ already follows from
+$G_6\in\{K_{3,3},K_3\mathbin{\square}K_2\}$ alone (that is, from
+$e=9$ and $\sum d_i^2=54$ via \eqref{eq:csums}), not from $k=9$;
+hence it is available for every $k$ treated below. For the two
+masks of Corollary~\ref{cor:masks}, each $j\in\cI$
 corresponds to an unordered pair $\{u,v\}\subset\{0,\dots,5\}$, namely
 its two neighbours in $\cT$, with multiplicity
 \begin{equation}\label{eq:mult}
@@ -261,9 +270,10 @@ Q_{r_a,j}$ equals $3-A_{uv}$ if $w\in\{u,v\}$ and
 $4-A_{wu}-A_{wv}$ otherwise, where $t(w)$ indexes the vertex of $C_t$
 whose pair contains $w$;
 \item $BQ_{\cI}$ at $(w,j)$, $j\in R$ with pair $\{u,v\}$:
-$\sum_{r}Q_{r_{\mathrm{loc}(r,w)},j}
+$\sum_{r}Q_{r_{t_r(w)},j}
 +\sum_{l\in R\setminus\{j\}:\,w\in\mathrm{pair}(l)}Q_{j,l}$ equals
-$3-A_{uv}$ if $w\in\{u,v\}$ and $6-A_{wu}-A_{wv}$ otherwise;
+$3-A_{uv}$ if $w\in\{u,v\}$ and $6-A_{wu}-A_{wv}$ otherwise,
+where $t_r(w)$ indexes the vertex of $C_r$ whose pair contains $w$;
 \item $R\times R$, $i<j$ in $R$:
 $\sum_{r,a}Q_{r_a,i}Q_{r_a,j}
 +\sum_{l\in R\setminus\{i,j\}}Q_{i,l}Q_{j,l}+Q_{i,j}=6-b_{ij}$;
@@ -313,7 +323,9 @@ orbit is CP-SAT infeasible. Totals: $39$ (prism) and $27$ ($K_{3,3}$).}
 \section{Reproducibility and scope}
 \sloppy
 
-The verification code accompanies this note. Running
+The verification code and the full log accompany this note in the
+public repository \url{https://github.com/Kokyrt/math-results-2026}.
+Running
 \texttt{python3 dump\_orbit\_unsat.py} (Python 3.10+, NumPy,
 OR-Tools 9.14.6206) enumerates the configuration orbits for both
 masks and $k\in\{9,7,6,5,4\}$, solves each integer system, and
@@ -341,6 +353,7 @@ are provided for independent checking.
 \end{remark}
 
 \begin{thebibliography}{9}
+\sloppy
 
 \bibitem{BehbahaniLam}
 M.~Behbahani and C.~Lam,
@@ -348,10 +361,15 @@ M.~Behbahani and C.~Lam,
 Discrete Math.\ \textbf{311} (2011), 132--144.
 
 \bibitem{CesarzWoldar}
-J.~Cesarz and A.~Woldar,
-\emph{On the nonexistence of a $(99,14,1,2)$ strongly regular graph
-with an automorphism of order $3$},
-Algebr.\ Comb.\ \textbf{8} (2025), no.~2.
+P.~G.~Cesarz and A.~J.~Woldar,
+\emph{On the automorphism group of a putative Conway 99-graph},
+Algebraic Combinatorics \textbf{8} (2025), no.~2, 379--398;
+doi:10.5802/alco.418.
+
+\bibitem{MakhnevMinakova}
+A.~A.~Makhnev and I.~M.~Minakova,
+Discrete Math.\ Appl.\ \textbf{14} (2004), no.~2, 201--210;
+doi:10.1515/156939204872374.
 
 \bibitem{ORTools}
 L.~Perron and F.~Didier,
