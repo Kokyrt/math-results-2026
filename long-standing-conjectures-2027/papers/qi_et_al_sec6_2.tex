@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Closed-Form L\'evy--Khintchine and Laplace Measures for a Ratio of Finitely Many Gamma Functions}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the Second Open Problem (Section~6.2) and First Open Problem (Section~6.1) of Qi, Li, Yu, Du, and Guo (arXiv:1911.05883v1, November 14, 2019; \emph{RACSAM} 115 (2021), Paper~39). Using Gauss's digamma integral and the convexity and super-additivity of $x\mapsto(e^{1/x}-1)^{-1}$, we obtain the unique L\'evy--Khintchine triple $(a,b,\mathrm{d}\sigma)=(0,0,\mu_2(s)\,\mathrm{d}s)$ at $\rho=2$, its exact generalization for $\rho\le 2$, and the Laplace measure $s\,\mu_\rho(s)\,\mathrm{d}s$.
+\end{abstract}
+
+\section{Main Theorem}
+Let $\lambda=(\lambda_{ij})_{1\le i\le m,\,1\le j\le n}$ have $\lambda_{ij}>0$, row sums $\alpha_i=\sum_j\lambda_{ij}$, column sums $\beta_j=\sum_i\lambda_{ij}$, total sum $\Lambda=\sum_{i,j}\lambda_{ij}$, and define $f_{m,n;\lambda,\alpha,\beta;\rho}(t) = \bigl(\prod_i\Gamma(1+\alpha_i t)\prod_j\Gamma(1+\beta_j t)\bigr)/\bigl(\prod_{i,j}\Gamma(1+\lambda_{ij}t)\bigr)^\rho$ for $t>0$ \cite{Qi2019}. Define
+\[
+\mu_\rho(s) := \sum_{i=1}^m \frac{1}{e^{s/\alpha_i}-1} + \sum_{j=1}^n \frac{1}{e^{s/\beta_j}-1} - \rho\sum_{i=1}^m\sum_{j=1}^n \frac{1}{e^{s/\lambda_{ij}}-1} \qquad (s>0).
+\]
+
+\begin{theorem}
+For every $\rho\le 2$, $\mu_\rho(s)\ge 0$ on $(0,\infty)$ with $\int_0^\infty\min\{1,s\}\,\mu_\rho(s)\,\mathrm{d}s<\infty$, and for all $t>0$:
+\begin{align}
+[\ln f_{m,n;\lambda,\alpha,\beta;\rho}(t)]' &= -\gamma(2-\rho)\Lambda + \int_0^\infty (1-e^{-ts})\,\mu_\rho(s)\,\mathrm{d}s, \label{eq:lk}\\
+[\ln f_{m,n;\lambda,\alpha,\beta;\rho}(t)]'' &= \int_0^\infty e^{-ts}\,s\,\mu_\rho(s)\,\mathrm{d}s. \label{eq:lap}
+\end{align}
+At $\rho=2$, $[\ln f_{m,n;\lambda,\alpha,\beta;2}(t)]'$ is a Bernstein function with unique parameters $a=0$, $b=0$, and finite positive L\'evy measure $\mathrm{d}\sigma(s)=\mu_2(s)\,\mathrm{d}s$ of total mass $\sum_i\alpha_i\ln\alpha_i+\sum_j\beta_j\ln\beta_j-2\sum_{i,j}\lambda_{ij}\ln\lambda_{ij}$. For $\rho<2$, $a=-\gamma(2-\rho)\Lambda<0$ (so only the shifted function is Bernstein); for $\rho>2$, $\mu_\rho(s)<0$ near $0^+$.
+\end{theorem}
+
+\section{Proof}
+Set $\varphi(x)=(e^{1/x}-1)^{-1}$ for $x>0$ and $\varphi(0)=0$. Then $\varphi''(x)=e^{1/x}q(x)/(x^4(e^{1/x}-1)^3)$ where $q(x)=e^{1/x}(1-2x)+2x+1$ satisfies $q''(x)=e^{1/x}/x^4>0$ and $\lim_{x\to\infty}q(x)=\lim_{x\to\infty}q'(x)=0$. Hence $q'<0$ and $q>0$ on $(0,\infty)$, so $\varphi$ is strictly convex on $[0,\infty)$ with $\varphi(0)=0$, hence super-additive. Applying super-additivity to $\alpha_i/s=\sum_j\lambda_{ij}/s$ and $\beta_j/s=\sum_i\lambda_{ij}/s$ gives $\mu_\rho(s)\ge (2-\rho)\sum_{i,j}(e^{s/\lambda_{ij}}-1)^{-1}\ge 0$ for all $\rho\le 2$.
+
+From Gauss's digamma representation $\psi(1+ct)+\gamma = \int_0^\infty \frac{1-e^{-ctu}}{e^u-1}\,\mathrm{d}u$, substituting $s=cu$ yields $c[\psi(1+ct)+\gamma]=\int_0^\infty \frac{1-e^{-ts}}{e^{s/c}-1}\,\mathrm{d}s$. Summing over $\alpha_i,\beta_j,-\rho\lambda_{ij}$ and using $\sum_i\alpha_i+\sum_j\beta_j-\rho\sum_{i,j}\lambda_{ij}=(2-\rho)\Lambda$ establishes \eqref{eq:lk}. As $s\to 0^+$, $\mu_\rho(s)=(2-\rho)\Lambda/s+(\rho mn-m-n)/2+O(s)$, and as $s\to\infty$, $\mu_\rho(s)=O(e^{-s/M})$ with $M=\max(\{\alpha_i\}\cup\{\beta_j\})$, confirming $\int_0^\infty\min\{1,s\}\mu_\rho(s)\,\mathrm{d}s<\infty$ and allowing differentiation under the integral sign to obtain \eqref{eq:lap}. At $\rho=2$, monotone convergence as $t\to\infty$ yields the exact total mass. Uniqueness follows from the uniqueness of L\'evy--Khintchine and Laplace representations. \qed
+
+\begin{thebibliography}{9}
+\bibitem{Qi2019} F. Qi, W.-H. Li, S.-B. Yu, X.-Y. Du, and B.-N. Guo, \emph{A ratio of finitely many gamma functions and its properties with applications}, arXiv:1911.05883v1 (Nov 14, 2019); \emph{RACSAM} 115 (2021), Paper No.~39.
+\end{thebibliography}
+
+\end{document}

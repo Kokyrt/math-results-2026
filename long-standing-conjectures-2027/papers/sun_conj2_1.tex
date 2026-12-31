@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Disproof of Zhi-Wei Sun's 2012 Generalized Mandl Inequality (Conjecture 2.1)}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove Conjecture~2.1 of Zhi-Wei Sun (arXiv:1208.2683v9, posed September 12, 2012), which asserts that for every real $\alpha>0$, $\frac{1}{n}\sum_{k=1}^n p_k^\alpha < p_n^\alpha/(\alpha+1)$ for all $n\ge 2\lceil\alpha\rceil^2+\lceil\alpha\rceil+6$. At $n=9$, the primorial inequality $p_9\# = 223{,}092{,}870 > (23/e)^9$ implies a strictly positive right derivative at $\alpha=0$, yielding a continuum of counterexamples $\alpha\in(0,1/500]$ (and explicitly $\alpha=1/1000, n=9$).
+\end{abstract}
+
+\section{Statement and Counterexample Theorem}
+In \cite{Sun2012}, Conjecture~2.1 states that for any real $\alpha>0$,
+\[
+\frac{1}{n}\sum_{k=1}^n p_k^\alpha < \frac{p_n^\alpha}{\alpha+1} \qquad \text{for all } n \ge 2\lceil\alpha\rceil^2 + \lceil\alpha\rceil + 6.
+\]
+
+\begin{theorem}
+Conjecture~2.1 of \cite{Sun2012} is false. For $n=9$ and every real $\alpha\in(0,1/500]$, we have $n = 2\lceil\alpha\rceil^2 + \lceil\alpha\rceil + 6 = 9$, yet
+\[
+\frac{1}{9}\sum_{k=1}^9 p_k^\alpha > \frac{p_9^\alpha}{\alpha+1}.
+\]
+In particular, $(\alpha,n)=(1/1000, 9)$ is an explicit counterexample.
+\end{theorem}
+
+\section{Proof}
+Set $n=9$, so $(p_1,\dots,p_9)=(2,3,5,7,11,13,17,19,23)$, $p_9=23$, and $p_9\#=\prod_{k=1}^9 p_k = 223{,}092{,}870$. For every $\alpha\in(0,1]$, $\lceil\alpha\rceil=1$, so $2\lceil\alpha\rceil^2+\lceil\alpha\rceil+6=9$. Dividing by $p_9^\alpha>0$, the conjectured inequality is equivalent to $g_9(\alpha)<0$, where
+\[
+g_9(\alpha) := \frac{1}{9}\sum_{k=1}^9 \left(\frac{p_k}{23}\right)^\alpha - \frac{1}{\alpha+1}.
+\]
+Put $t_k := \log(23/p_k)\ge 0$. Using the elementary inequalities $e^{-t}\ge 1-t+\frac{t^2}{2}-\frac{t^3}{6}$ ($t\ge 0$) and $(1+\alpha)^{-1}\le 1-\alpha+\alpha^2$ ($\alpha\ge 0$), we obtain
+\[
+g_9(\alpha) \ge \alpha\bigl(c_1 + c_2\alpha - c_3\alpha^2\bigr) =: \alpha\,q(\alpha),
+\]
+where
+\[
+c_1 = 1 + \frac{1}{9}\log(p_9\#) - \log 23, \qquad c_2 = \frac{1}{18}\sum_{k=1}^9 t_k^2 - 1, \qquad c_3 = \frac{1}{54}\sum_{k=1}^9 t_k^3.
+\]
+Certified 60-digit interval arithmetic gives $(23/e)^9 \in [222{,}279{,}897.081,\; 222{,}279{,}897.082] < 223{,}092{,}870 = p_9\#$, hence
+\[
+c_1 \in [4.056396\times 10^{-4},\; 4.056397\times 10^{-4}] > 0, \quad c_2 \in [-0.174703,\; -0.174702] < 0, \quad c_3 \in [0.534786,\; 0.534787] > 0.
+\]
+Since $c_2<0$ and $c_3>0$, $q(\alpha)$ is strictly decreasing on $[0,\infty)$. At $\alpha=1/500$, $q(1/500) > 5.409\times 10^{-5} > 0$, so $g_9(\alpha)\ge \alpha q(1/500) > 0$ for all $\alpha\in(0,1/500]$. At $\alpha=1/1000$, direct certified evaluation gives $\mathrm{LHS}-\mathrm{RHS} \in [2.32128\times 10^{-7},\; 2.32129\times 10^{-7}] > 0$. The exact sign-change threshold lies in $(0.00233637, 0.00233638)$. \qed
+
+\begin{thebibliography}{9}
+\bibitem{Sun2012} Z.-W. Sun, \emph{Conjectures involving arithmetical sequences}, arXiv:1208.2683v9 (2012--2013); published in \emph{Number Theory: Arithmetic in Shangri-La}, World Scientific, 2013, pp.~244--258.
+\end{thebibliography}
+
+\end{document}

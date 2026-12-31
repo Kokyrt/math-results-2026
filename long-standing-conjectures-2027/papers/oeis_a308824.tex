@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Proof of Colin Barker's 2019 Generating-Function and Recurrence Conjectures for OEIS A308824}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Colin Barker's June 30, 2019 conjectures for OEIS A308824, the sum of the fourth largest parts over all partitions of $n$ into $5$ positive parts. Passing to nonnegative Ferrers-difference coordinates factors the generating function into five independent geometric and arithmetico-geometric series, yielding the exact rational generating function $x^5(1+x^3+x^6)/\bigl((1-x)^6(1+x)^3(1+x^2)^2(1+x+x^2+x^3+x^4)^2\bigr)$ and the conjectured order-21 linear recurrence for all $n>20$.
+\end{abstract}
+
+\section{Main Theorem}
+Let $a(n)$ denote the sum of the fourth largest parts $p_4$ over all integer partitions $p_1\ge p_2\ge p_3\ge p_4\ge p_5\ge 1$ of $n$ into $5$ positive parts (OEIS A308824, \url{https://oeis.org/A308824}, authored by W. I. Hurt, Jun 26, 2019). On June 30, 2019, Colin Barker conjectured both the rational generating function and an order-21 linear recurrence for $n>20$.
+
+\begin{theorem}
+The ordinary generating function $A(x)=\sum_{n\ge 0} a(n)x^n$ is given by
+\[
+A(x) = \frac{x^5(1+x^3+x^6)}{(1-x)^6(1+x)^3(1+x^2)^2(1+x+x^2+x^3+x^4)^2}.
+\]
+Consequently, for all $n>20$ (indeed all $n\ge 12$), $a(n)$ satisfies
+\begin{align*}
+a(n) &= a(n-1)+a(n-2)-a(n-3)+2a(n-4)-4a(n-6)+a(n-8)-3a(n-9)\\
+     &\quad +4a(n-10)+4a(n-11)-3a(n-12)+a(n-13)-4a(n-15)+2a(n-17)\\
+     &\quad -a(n-18)+a(n-19)+a(n-20)-a(n-21).
+\end{align*}
+\end{theorem}
+
+\section{Proof}
+Every partition $p_1\ge p_2\ge p_3\ge p_4\ge p_5\ge 1$ of $n$ into $5$ parts corresponds bijectively to a $5$-tuple of nonnegative integers $(d_1,d_2,d_3,d_4,d_5)\in\mathbb{Z}_{\ge 0}^5$ via
+\[
+d_5 = p_5 - 1, \quad d_4 = p_4 - p_5, \quad d_3 = p_3 - p_4, \quad d_2 = p_2 - p_3, \quad d_1 = p_1 - p_2.
+\]
+Under this bijection, the fourth largest part is $p_4 = 1 + d_4 + d_5$, and the partition weight is
+\[
+n = p_1+p_2+p_3+p_4+p_5 = 5 + d_1 + 2d_2 + 3d_3 + 4d_4 + 5d_5.
+\]
+Summing $p_4 x^n$ over all $(d_1,\dots,d_5)\in\mathbb{Z}_{\ge 0}^5$ factors immediately using $\sum_{d\ge 0}x^{kd}=(1-x^k)^{-1}$ and $\sum_{d\ge 0}d\,x^{kd}=x^k(1-x^k)^{-2}$:
+\[
+A(x) = \frac{x^5}{(1-x)(1-x^2)(1-x^3)(1-x^4)(1-x^5)}\left(1 + \frac{x^4}{1-x^4} + \frac{x^5}{1-x^5}\right).
+\]
+Combining the parenthetical sum gives
+\[
+1 + \frac{x^4}{1-x^4} + \frac{x^5}{1-x^5} = \frac{(1-x^4)(1-x^5)+x^4(1-x^5)+x^5(1-x^4)}{(1-x^4)(1-x^5)} = \frac{1-x^9}{(1-x^4)(1-x^5)}.
+\]
+Factoring $1-x^9=(1-x^3)(1+x^3+x^6)$ cancels $(1-x^3)$ against the denominator, yielding
+\[
+A(x) = \frac{x^5(1+x^3+x^6)}{(1-x)(1-x^2)(1-x^4)^2(1-x^5)^2}.
+\]
+Substituting $1-x^2=(1-x)(1+x)$, $1-x^4=(1-x)(1+x)(1+x^2)$, and $1-x^5=(1-x)(1+x+x^2+x^3+x^4)$ produces the exact denominator
+\[
+D(x) = (1-x)^6(1+x)^3(1+x^2)^2(1+x+x^2+x^3+x^4)^2.
+\]
+Expanding $D(x)$ yields a degree-$21$ polynomial whose coefficients match the stated recurrence identically. Since $\deg(x^5(1+x^3+x^6))=11<21$, $[x^n](D(x)A(x))=0$ for all $n\ge 12$, and in particular for all $n>20$. \qed
+
+\begin{thebibliography}{9}
+\bibitem{A308824} OEIS Foundation Inc., Entry A308824 (authored by W. I. Hurt, Jun 26, 2019; conjectures by C. Barker, Jun 30, 2019), \url{https://oeis.org/A308824}.
+\end{thebibliography}
+
+\end{document}

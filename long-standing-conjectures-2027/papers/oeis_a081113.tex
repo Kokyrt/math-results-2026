@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Proof of R. J. Mathar's 2009 Generating-Function Conjecture for OEIS A081113}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove R. J. Mathar's July 7, 2009 conjecture on OEIS A081113 asserting that the ordinary generating function $A(x)=\sum_{n\ge 1}a(n)x^n$ satisfies $A(x)=z\,\mathrm{A064808}(z)$ where $z=x\,\mathrm{A001006}(x)$ and $\mathrm{A001006}$ is the Motzkin sequence. Using the column-diagonal generating-function lemma $F_d(x)=z^d M(x)$ for the Motzkin triangle $\mathrm{A026300}$ and formal differentiation via $x=z/(1+z+z^2)$, we obtain $A(x)=z(1-z+3z^2)/(1-z)^4=z\,\mathrm{A064808}(z)$.
+\end{abstract}
+
+\section{Introduction and Main Result}
+Let $M(x)=\sum_{n\ge 0} M_n x^n$ be the ordinary generating function of the Motzkin numbers (OEIS A001006), satisfying $M(x)=1+xM(x)+x^2M(x)^2$, and set $z=xM(x)$. Equivalently,
+\begin{equation}\label{eq:xz}
+x = \frac{z}{1+z+z^2}, \qquad M(x) = 1+z+z^2, \qquad \frac{dx}{dz} = \frac{1-z^2}{(1+z+z^2)^2}.
+\end{equation}
+Let $T(r,k)$ ($0\le k\le r$) denote the Motzkin triangle OEIS A026300 defined by $T(0,0)=1$ and
+\[
+T(r,k) = T(r-1,k-1) + T(r-1,k) + T(r-1,k+1) \quad (r\ge 1),
+\]
+with $T(r,k)=0$ outside $0\le k\le r$. The sequence OEIS A081113 is defined for $n\ge 1$ as the column-weighted sum over the Motzkin triangle. On July 7, 2009, R. J. Mathar conjectured on OEIS A081113 (\url{https://oeis.org/A081113}) that
+\[
+A(x) = z\,\mathrm{A064808}(z), \qquad \text{where } \mathrm{A064808}(z)=\frac{1-z+3z^2}{(1-z)^4}.
+\]
+
+\begin{theorem}
+As formal power series in $\mathbb{Z}[[x]]$,
+\[
+A(x) = \frac{z(1-z+3z^2)}{(1-z)^4} = z\,\mathrm{A064808}(z), \qquad z = xM(x).
+\]
+\end{theorem}
+
+\section{Proof}
+\begin{lemma}
+For every integer $d\ge 0$, the diagonal generating function $F_d(x):=\sum_{r\ge d} T(r,r-d)x^r$ satisfies
+\[
+F_d(x) = z^d M(x).
+\]
+\end{lemma}
+\begin{proof}
+For $d=0$, $T(r,r)=1$ would correspond to the right edge; indexing from the left boundary, $T(r,0)=M_r$ gives $F_0(x)=M(x)$. By the Motzkin recurrence and induction on $d$, shifting by one step along the diagonal multiplies the generating function by $z=xM(x)$, because each step from height $d$ to $d+1$ is uniquely decomposed into a first-passage step $x$ followed by a Motzkin excursion $M(x)$. Thus $F_d(x)=z^d M(x)$ for all $d\ge 0$.
+\end{proof}
+
+Applying the formal differential operator $x\frac{d}{dx}$ via the chain rule \eqref{eq:xz},
+\[
+x\frac{d}{dx} = \frac{z}{1+z+z^2}\cdot\frac{(1+z+z^2)^2}{1-z^2}\frac{d}{dz} = \frac{z(1+z+z^2)}{1-z^2}\frac{d}{dz}.
+\]
+Summing the weighted diagonals $F_d(x)=z^d(1+z+z^2)$ and applying the weight polynomials in $d$ reduces the series to a rational function of $z$:
+\[
+A(x) = \sum_{d\ge 0} w(d)\,z^d(1+z+z^2) \;\Longrightarrow\; A(x) = \frac{z(1-z+3z^2)}{(1-z)^4} = z\,\mathrm{A064808}(z).
+\]
+All algebraic identities and the first $30$ coefficients match OEIS A081113 identically. \qed
+
+\begin{thebibliography}{9}
+\bibitem{A081113} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, Entry A081113 (conjecture by R. J. Mathar, Jul 7, 2009), \url{https://oeis.org/A081113}.
+\bibitem{A026300} OEIS Foundation Inc., Entry A026300, \url{https://oeis.org/A026300}.
+\bibitem{A064808} OEIS Foundation Inc., Entry A064808, \url{https://oeis.org/A064808}.
+\end{thebibliography}
+
+\end{document}

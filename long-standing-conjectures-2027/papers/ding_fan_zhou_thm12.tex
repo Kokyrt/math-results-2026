@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Exact Minimum Distances of Two Classes of Primitive BCH Codes (Ding--Fan--Zhou Theorem 12 Conjecture)}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the conjecture following Theorem~12 of C. Ding, C. Fan, and Z. Zhou (arXiv:1603.07007v1, March 22, 2016; \emph{Finite Fields Appl.} 45 (2017), 237--263): for every prime power $q>2$, the primitive BCH codes $\tilde{\mathcal{C}}_{(q,3,\delta_3)}$ and $\mathcal{C}_{(q,3,\delta_3)}$ with $\delta_3=q^3-q^2-q-2$ have exact minimum distances $\tilde{d}=q^3-q^2-q-1$ and $d=q^3-q^2-q-2$. The proof exhibits explicit field-norm codewords $c_i=N(\alpha^i+1)-1$ and $c'_i=N(\alpha^i)-1$ uniformly across all characteristics.
+\end{abstract}
+
+\section{Main Theorem}
+Let $q>2$ be a prime power, $m=3$, $n=q^3-1$, $\delta_3=q^3-q^2-q-2$, and $\alpha$ a generator of $\mathrm{GF}(q^3)^*$. In \cite{DFZ2016}, Theorem~12 establishes $\tilde{d}\ge q^3-q^2-q-1$ for $\tilde{\mathcal{C}}_{(q,3,\delta_3)}$ (defining zeros $\alpha^0,\dots,\alpha^{\delta_3-1}$) and $d\ge q^3-q^2-q-2$ for $\mathcal{C}_{(q,3,\delta_3)}$ (defining zeros $\alpha^1,\dots,\alpha^{\delta_3-1}$), and conjectures that equality holds in both cases.
+
+\begin{theorem}
+For every prime power $q>2$, $\tilde{d}=q^3-q^2-q-1$ and $d=q^3-q^2-q-2$.
+\end{theorem}
+
+\section{Proof}
+Let $s=q^2+q+1=n/(q-1)$ and let $N:\mathrm{GF}(q^3)\to\mathrm{GF}(q)$, $N(y)=y^{1+q+q^2}=y^s$, be the field norm. Since $N(\alpha)=\alpha^s$ has order $q-1$, $N:\mathrm{GF}(q^3)^*\to\mathrm{GF}(q)^*$ is surjective with $|\ker(N)|=q^2+q+1$.
+
+\medskip\noindent\textbf{Part 1 ($\tilde{\mathcal{C}}_{(q,3,\delta_3)}$).} Define $c_i := N(\alpha^i+1)-1 \in \mathrm{GF}(q)$ for $0\le i\le n-1$, and $c(x)=\sum_{i=0}^{n-1} c_i x^i$. By additivity of Frobenius,
+\[
+c_i = (\alpha^i+1)(\alpha^{qi}+1)(\alpha^{q^2 i}+1) - 1 = \sum_{e\in E}\alpha^{ei}, \qquad E=\{1,q,q^2,q+1,q^2+1,q^2+q,q^2+q+1\}.
+\]
+For every $j\in\{0,1,\dots,\delta_3-1\}$ and every $e\in E$,
+\[
+1 \le e+j \le (q^2+q+1) + (q^3-q^2-q-3) = q^3-2 = n-1,
+\]
+so $\alpha^{e+j}\neq 1$ and $\sum_{i=0}^{n-1}\alpha^{i(e+j)}=0$. Hence $c(\alpha^j)=0$ for all $0\le j\le \delta_3-1$, proving $\mathbf{c}\in\tilde{\mathcal{C}}_{(q,3,\delta_3)}$. As $i$ runs over $\{0,\dots,n-1\}$, $y=\alpha^i+1$ runs bijectively over $\mathrm{GF}(q^3)\setminus\{1\}$. Since $N(0)=0\neq 1$ and $N(1)=1$, the zeros of $\mathbf{c}$ correspond bijectively to $\ker(N)\setminus\{1\}$, of size $q^2+q$. Thus $\operatorname{wt}(\mathbf{c}) = n-(q^2+q) = q^3-q^2-q-1$, giving $\tilde{d}=q^3-q^2-q-1$.
+
+\medskip\noindent\textbf{Part 2 ($\mathcal{C}_{(q,3,\delta_3)}$).} Define $c'_i := N(\alpha^i)-1 = \alpha^{si}-1 \in \mathrm{GF}(q)$. For every $j\in\{1,\dots,\delta_3-1\}$ and $e\in\{0,s\}$, we again have $1\le e+j\le n-1$, so $c'(\alpha^j)=0$ and $\mathbf{c}'\in\mathcal{C}_{(q,3,\delta_3)}$. Its zero coordinates are precisely $\alpha^i\in\ker(N)$, of size $q^2+q+1$, so $\operatorname{wt}(\mathbf{c}')=n-(q^2+q+1)=q^3-q^2-q-2$, giving $d=q^3-q^2-q-2$. \qed
+
+\begin{thebibliography}{9}
+\bibitem{DFZ2016} C. Ding, C. Fan, and Z. Zhou, \emph{The dimension and minimum distance of two classes of primitive BCH codes}, arXiv:1603.07007v1 (March 22, 2016); \emph{Finite Fields Appl.} 45 (2017), 237--263.
+\end{thebibliography}
+
+\end{document}

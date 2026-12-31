@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Complete Resolution of Colin Barker's 2017 Conjectures for OEIS A210377}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We completely resolve the three conjectures posed by Colin Barker on December 7, 2017 for OEIS A210377, the number of $2\times 2$ matrices with entries in $\{0,1,\dots,n\}$ and entry sum $n+5$. We prove Part~1 (the rational generating function) and Part~2 (the cubic closed form for all $n>3$), and we disprove Part~3 (the order-4 linear recurrence for $n>5$) via the explicit counterexample $n=7$, where $a(7)=315\neq 309$. We show the recurrence holds sharply for $n=6$ and all $n>7$.
+\end{abstract}
+
+\section{Main Theorem}
+Let $a(n)$ ($n\ge 0$) be the number of $4$-tuples $(w,x,y,z)\in\{0,1,\dots,n\}^4$ such that $w+x+y+z=n+5$ (OEIS A210377, \url{https://oeis.org/A210377}). On December 7, 2017, Colin Barker conjectured:
+\begin{enumerate}
+\item $\sum_{n\ge 0} a(n)x^n = x^2(4+15x-20x^2-4x^3+6x^5)/(1-x)^4$;
+\item $a(n) = (-504+146n+21n^2+n^3)/6$ for all $n>3$;
+\item $a(n) = 4a(n-1)-6a(n-2)+4a(n-3)-a(n-4)$ for all $n>5$.
+\end{enumerate}
+
+\begin{theorem}
+Parts~1 and~2 hold for all integers $n\ge 0$ and $n>3$, respectively. Part~3 is false as stated: at $n=7$, $a(7)=315$ whereas $4a(6)-6a(5)+4a(4)-a(3)=309$. The fourth backward difference $\Delta^4 a(n)$ vanishes for $n\ge 4$ if and only if $n=6$ or $n\ge 8$.
+\end{theorem}
+
+\section{Proof and Counterexample}
+By generating functions in $t$, $a(n)=[t^{n+5}](1+t+\dots+t^n)^4=[t^{n+5}](1-t^{n+1})^4(1-t)^{-4}$, giving the exact inclusion--exclusion formula for all $n\ge 0$:
+\begin{equation}\label{eq:ie}
+a(n) = \sum_{\substack{0\le j\le 4\\ n+5-j(n+1)\ge 0}} (-1)^j \binom{4}{j}\binom{n+8-j(n+1)}{3}.
+\end{equation}
+For $n\ge 4$ and $j\ge 2$, we have $n+5-j(n+1)\le 3-n\le -1<0$, so only $j=0,1$ survive:
+\[
+a(n) = \binom{n+8}{3} - 4\binom{7}{3} = \frac{(n+8)(n+7)(n+6)}{6} - 140 = \frac{n^3+21n^2+146n-504}{6} =: P(n).
+\]
+This proves Part~2. Direct evaluation of \eqref{eq:ie} yields $a(0..7)=(0,0,4,31,80,146,224,315)$. Since $P(n)$ has degree~$3$, its fourth backward difference $\Delta^4 P(n)$ vanishes identically. For every $n\ge 8$, all five terms $a(n-4),\dots,a(n)$ equal $P(n-4),\dots,P(n)$, hence $[x^n]((1-x)^4 G(x))=\Delta^4 a(n)=0$ for all $n\ge 8$. Computing the coefficients for $0\le n\le 7$ directly gives
+\[
+(1-x)^4 G(x) = 4x^2 + 15x^3 - 20x^4 - 4x^5 + 0x^6 + 6x^7 = x^2(4+15x-20x^2-4x^3+6x^5),
+\]
+proving Part~1. Finally, reading off $[x^7]((1-x)^4 G(x))=6\neq 0$ immediately disproves Part~3:
+\[
+a(7) = 315 \neq 4(224)-6(146)+4(80)-31 = 309,
+\]
+while $[x^6]=0$ and $[x^n]=0$ for all $n\ge 8$ show the recurrence holds sharply for $n=6$ and all $n>7$. \qed
+
+\begin{thebibliography}{9}
+\bibitem{A210377} OEIS Foundation Inc., Entry A210377 (authored by C. Kimberling, 2012; conjectures by C. Barker, Dec 7, 2017), \url{https://oeis.org/A210377}.
+\end{thebibliography}
+
+\end{document}

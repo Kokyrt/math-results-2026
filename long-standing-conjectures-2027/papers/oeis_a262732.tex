@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Proof of Peter Bala's 2021 Supercongruence Conjecture for OEIS A262732}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Peter Bala's September 15, 2021 supercongruence conjecture on OEIS A262732: for every prime $p\ge 5$ and all positive integers $n,k$, $a(np^k)\equiv a(np^{k-1})\pmod{p^{3k}}$, where $a(n)=4^n\binom{(5n-1)/2}{n}$. In fact, we establish the sharper congruence $a(np^k)\equiv a(np^{k-1})\pmod{p^{3(k+v_p(n))+v_p(a(np^{k-1}))}}$ via an exact quotient identity, harmonic sum congruences, and an elementary self-contained generalized Morley congruence modulo $p^{3r}$.
+\end{abstract}
+
+\section{Main Theorem}
+Let $a(n)=4^n\binom{(5n-1)/2}{n}=\sum_{i=0}^n\binom{5n}{i}\binom{4n-i-1}{n-i}\in\mathbb{Z}$ (OEIS A262732, \url{https://oeis.org/A262732}). On September 15, 2021, Peter Bala conjectured that $a(np^k)\equiv a(np^{k-1})\pmod{p^{3k}}$ for all primes $p\ge 5$ and positive integers $n,k$.
+
+\begin{theorem}
+For every prime $p\ge 5$ and all positive integers $n,k\ge 1$, letting $r=k+v_p(n)$, we have
+\[
+\frac{a(np^k)}{a(np^{k-1})} \equiv 1 \pmod{p^{3r}} \quad\text{in }\mathbb{Z}_p,
+\]
+and hence $a(np^k)\equiv a(np^{k-1})\pmod{p^{3r+v_p(a(np^{k-1}))}}$ (in particular, $\bmod\; p^{3k}$).
+\end{theorem}
+
+\section{Proof}
+Writing $a(m)=\frac{2^m}{m!}\prod_{i=0}^{m-1}(3m+1+2i)$ and factoring out the $p$-divisible indices $i=pj+\frac{p-1}{2}$ in $a(pm)$ yields the exact identity in $\mathbb{Q}$:
+\begin{equation}\label{eq:quot}
+\frac{a(pm)}{a(m)} = 2^{(p-1)m}\frac{\prod_{0\le i<pm,\,p\nmid(3pm+1+2i)}(3pm+1+2i)}{\prod_{1\le t\le pm,\,p\nmid t} t}.
+\end{equation}
+Fix a prime $p\ge 5$ and $r\ge 1$. Let $T_r=\{1\le w<p^r:p\nmid w\}$ and $I_r=\{1\le v\le(p^r-1)/2:p\nmid v\}$, so $|T_r|=\varphi(p^r)$ and $|I_r|=\varphi(p^r)/2$.
+
+\begin{lemma}
+In $\mathbb{Z}_p$, $\sum_{w\in T_r}w^{-2}\equiv 0\pmod{p^r}$, $\sum_{v\in I_r}v^{-2}\equiv 0\pmod{p^r}$, $\sum_{w\in T_r}w^{-1}\equiv 0\pmod{p^{2r}}$, and $e_2(T_r)=\sum_{w_1<w_2\in T_r}(w_1w_2)^{-1}\equiv 0\pmod{p^r}$.
+\end{lemma}
+\begin{proof}
+Scaling $T_r$ by $2$ gives $S_2\equiv\frac{1}{4}S_2\pmod{p^r}$, hence $S_2\equiv 0\pmod{p^r}$ since $p\ge 5$. Pairing $v$ with $p^r-v$ gives $2\sum_{v\in I_r}v^{-2}\equiv S_2\equiv 0\pmod{p^r}$ and $S_1 = p^r\sum_{v\in I_r}v^{-1}(p^r-v)^{-1}\equiv -p^r\sum_{v\in I_r}v^{-2}\equiv 0\pmod{p^{2r}}$, whence $e_2(T_r)=\frac{1}{2}(S_1^2-S_2)\equiv 0\pmod{p^r}$.
+\end{proof}
+
+\begin{lemma}[Generalized Morley congruence]
+$R(p,r) := (-1)^{|I_r|}4^{\varphi(p^r)}\bigl(\prod_{v\in I_r}v^2\bigr)/\bigl(\prod_{w\in T_r}w\bigr) \equiv 1\pmod{p^{3r}}$.
+\end{lemma}
+\begin{proof}
+Pairing $T_r$ as $\{v,p^r-v\}$ versus $\{2v,p^r-2v\}$ (evens and odds) gives the exact identity $2^{\varphi(p^r)}\prod_{v\in I_r}(1-\frac{p^r}{2v})=\prod_{v\in I_r}(1-\frac{p^r}{v})$. Setting $u=p^r\sum_{v\in I_r}v^{-1}\in p^r\mathbb{Z}_p$ and using $\sum_{v\in I_r}v^{-2}\equiv 0\pmod{p^r}$ yields $2^{\varphi(p^r)}(1-\frac{u}{2}+\frac{u^2}{8})\equiv 1-u+\frac{u^2}{2}\pmod{p^{3r}}$. Multiplying by $1+\frac{u}{2}+\frac{u^2}{8}$ gives $2^{\varphi(p^r)}\equiv 1-\frac{u}{2}+\frac{u^2}{8}\pmod{p^{3r}}$; squaring gives $4^{\varphi(p^r)}\equiv 1-u+\frac{u^2}{2}\equiv\prod_{v\in I_r}(1-\frac{p^r}{v})\pmod{p^{3r}}$, which is $R(p,r)\equiv 1\pmod{p^{3r}}$.
+\end{proof}
+
+Now write $np^k=sp^r$ and $np^{k-1}=sp^{r-1}$ with $m=sp^{r-1}$ in \eqref{eq:quot}, and partition both products into $s$ blocks of length $p^r$. In block $j$, substituting $u=\frac{p^r-1}{2}+v$ pairs $v$ with $-v$ so all $O(p^r)$ terms cancel, giving
+\[
+2^{\varphi(p^r)}N_j \equiv (-1)^{|I_r|}4^{\varphi(p^r)}\prod_{v\in I_r}v^2 \pmod{p^{3r}}, \qquad D_j \equiv \prod_{w\in T_r}w \pmod{p^{3r}}.
+\]
+Hence every block ratio satisfies $2^{\varphi(p^r)}N_j/D_j \equiv R(p,r)\equiv 1\pmod{p^{3r}}$. Multiplying over $0\le j<s$ completes the proof. \qed
+
+\begin{thebibliography}{9}
+\bibitem{A262732} OEIS Foundation Inc., Entry A262732 (conjecture by P. Bala, Sep 15, 2021; note \url{https://oeis.org/A262732/a262732.pdf}), \url{https://oeis.org/A262732}.
+\end{thebibliography}
+
+\end{document}

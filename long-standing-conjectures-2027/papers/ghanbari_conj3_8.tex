@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Infinite Families of Connected Graphs with Integer-Valued Sombor Energy}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove Conjecture~3.8 of Nima Ghanbari (arXiv:2108.08552v1, August 19, 2021), which asserts that no nontrivial graph has integer-valued Sombor energy. We construct two infinite families of connected simple bipartite chain graphs $G_k$ ($21k$ vertices, $35k^2$ edges) and $H_k$ ($48k$ vertices, $152k^2$ edges) satisfying $En_{SO}(G_k)=200k^2\in\mathbb{Z}$ and $En_{SO}(H_k)=1020k^2\in\mathbb{Z}$ for every integer $k\ge 1$.
+\end{abstract}
+
+\section{Introduction and Main Theorem}
+For a simple graph $G=(V,E)$, the Sombor matrix $A_{SO}(G)=(r_{ij})$ has $r_{ij}=\sqrt{d_i^2+d_j^2}$ if $ij\in E$ and $0$ otherwise; its Sombor energy is $En_{SO}(G)=\sum_{i=1}^n |\rho_i|$, where $\rho_1,\dots,\rho_n$ are the eigenvalues of $A_{SO}(G)$ \cite{Ghanbari2021}. Conjecture~3.8 of \cite{Ghanbari2021} asserts that no nontrivial graph has integer-valued Sombor energy.
+
+\begin{theorem}
+Conjecture~3.8 of \cite{Ghanbari2021} is false. For every integer $k\ge 1$, the connected simple bipartite chain graphs $G_k = G(2k,3k;k,15k)$ and $H_k = G(2k,4k;17k,25k)$ satisfy
+\[
+En_{SO}(G_k) = 200k^2 \in \mathbb{Z}, \qquad En_{SO}(H_k) = 1020k^2 \in \mathbb{Z}.
+\]
+\end{theorem}
+
+\section{Proof}
+For positive integers $a,c,b_1,b_2$, let $G(a,c;b_1,b_2)$ be the bipartite graph on $n=a+c+b_1+b_2$ vertices with parts $(A\cup C, B_1\cup B_2)$ of sizes $(a,c,b_1,b_2)$, complete bipartite between $A$ and $B_1\cup B_2$ and between $C$ and $B_1$, and no edges between $C$ and $B_2$. It is simple, connected of diameter~$3$, and has $m=a(b_1+b_2)+cb_1$ edges. The vertex degrees are $b_1+b_2$ on $A$, $b_1$ on $C$, $a+c$ on $B_1$, and $a$ on $B_2$, giving edge weights
+\[
+w_{11}=\sqrt{(b_1+b_2)^2+(a+c)^2}, \qquad w_{12}=\sqrt{(b_1+b_2)^2+a^2}, \qquad w_{21}=\sqrt{b_1^2+(a+c)^2}.
+\]
+Decompose $\mathbb{R}^n = W\oplus W^\perp$, where $W$ consists of vectors constant on each of $A,C,B_1,B_2$. Twin-vertex differences span $W^\perp$ of dimension $n-4$ and lie in $\ker A_{SO}(G)$. On $W$, in the orthonormal indicator basis, $A_{SO}(G)|_W = \begin{psmallmatrix}0&S\\S^T&0\end{psmallmatrix}$ with
+\[
+S = \begin{pmatrix} \sqrt{ab_1}\,w_{11} & \sqrt{ab_2}\,w_{12} \\ \sqrt{cb_1}\,w_{21} & 0 \end{pmatrix}.
+\]
+Thus the four remaining eigenvalues are $\pm\lambda_1, \pm\lambda_2$ ($\lambda_1\ge\lambda_2>0$), where $\lambda_1^2+\lambda_2^2=\operatorname{tr}(S^TS)=ab_1w_{11}^2+ab_2w_{12}^2+cb_1w_{21}^2$ and $\lambda_1\lambda_2=|\det S|=\sqrt{acb_1b_2 w_{12}^2w_{21}^2}$. Consequently,
+\[
+En_{SO}\bigl(G(a,c;b_1,b_2)\bigr) = 2(\lambda_1+\lambda_2) = 2\sqrt{\operatorname{tr}(S^TS) + 2|\det S|}.
+\]
+For $G_k = G(2k,3k;k,15k)$, we have $w_{11}^2=281k^2$, $w_{12}^2=260k^2$, $w_{21}^2=26k^2$, so
+\[
+\operatorname{tr}(S^TS) = 8440k^4, \qquad |\det S| = \sqrt{608400k^8} = 780k^4, \qquad En_{SO}(G_k) = 2\sqrt{10000k^4} = 200k^2.
+\]
+For $H_k = G(2k,4k;17k,25k)$, we have $w_{11}^2=1800k^2$, $w_{12}^2=1768k^2$, $w_{21}^2=325k^2$, $\operatorname{tr}(S^TS)=171700k^4$, $|\det S|=44200k^4$, and $En_{SO}(H_k)=2\sqrt{260100k^4}=1020k^2$. \qed
+
+\begin{thebibliography}{9}
+\bibitem{Ghanbari2021} N. Ghanbari, \emph{On the Sombor characteristic polynomial and Sombor energy of a graph}, arXiv:2108.08552v1 (August 19, 2021).
+\end{thebibliography}
+
+\end{document}

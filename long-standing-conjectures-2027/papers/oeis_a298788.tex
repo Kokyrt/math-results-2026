@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Proof of Colin Barker's 2018 Coordination Sequence Conjecture for OEIS A298788 (bey Net, Trivalent Node)}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Colin Barker's January 29, 2018 conjectures for OEIS A298788, the coordination sequence of the \texttt{bey} net with respect to a trivalent node. Using row compression, an exact graph automorphism $T(dx,r)=(dx,-3-r)$, and a 1-Lipschitz/predecessor distance certificate, we obtain $a(0)=1$, $a(3q)=12q$ ($q\ge 1$), $a(3q+1)=10q+3$, $a(3q+2)=10q+7$, the generating function $(1+x)^2(1+x+4x^2+x^3+x^4)/((1-x)^2(1+x+x^2)^2)$, and the recurrence $a(n)=2a(n-3)-a(n-6)$ for all $n>6$.
+\end{abstract}
+
+\section{Main Theorem}
+Let $a(n)$ be the coordination sequence of the \texttt{bey} net rooted at a trivalent node (OEIS A298788, \url{https://oeis.org/A298788}, embedding in \url{https://oeis.org/A298788/a298788.gp.txt}).
+
+\begin{theorem}
+For all $n\ge 0$, $a(0)=1$, $a(3q)=12q$ ($q\ge 1$), $a(3q+1)=10q+3$, and $a(3q+2)=10q+7$ ($q\ge 0$). Consequently,
+\[
+\sum_{n=0}^\infty a(n)x^n = \frac{(1+x)^2(1+x+4x^2+x^3+x^4)}{(1-x)^2(1+x+x^2)^2}
+\qquad\text{and}\qquad
+a(n) = 2a(n-3)-a(n-6) \quad (n>6).
+\]
+\end{theorem}
+
+\section{Proof}
+Centering R. Sigrist's embedding at the trivalent root $(1,0)$ and compressing $y=6q+\{0,2,3,5\}\mapsto r=4q+\{0,1,2,3\}$ gives an isomorphism onto $G=(\mathbb{Z}^2,E)$ with root $(0,0)$, horizontal edges $(dx,r)\sim(dx\pm 1,r)$, dense vertical layers $(dx,2j+1)\sim(dx,2j+2)$, and sparse vertical layers $(dx,2j)\sim(dx,2j+1)\iff dx\equiv j+1\pmod 2$. The involution $T(dx,r)=(dx,-3-r)$ preserves all horizontal, dense, and sparse edges and is therefore a graph automorphism.
+
+Define $D:\mathbb{Z}^2\to\mathbb{Z}_{\ge 0}$ by $D(dx,0)=|dx|$, $D(dx,r)=|r|+|dx|$ for $r\in\{-1,-2\}$, $D(dx,r)=3+D(dx,-3-r)$ for $r\le -3$, and for $r>0$ with $k=\lceil r/2\rceil$:
+\[
+D(dx,r) = \begin{cases}
+r + |dx| & |dx|\ge k, \\
+3k-1 + \mathbf{1}_{dx\not\equiv k\pmod 2} & r=2k-1,\ |dx|<k, \\
+3k + \mathbf{1}_{dx\not\equiv k\pmod 2} & r=2k,\ |dx|<k.
+\end{cases}
+\]
+Direct case verification establishes: (i) $D(0,0)=0$; (ii) $|D(u)-D(v)|\le 1$ on every edge $uv\in E$; and (iii) every $u\neq(0,0)$ has a neighbor $v\sim u$ with $D(v)=D(u)-1$. By induction on shortest-path length, $d_G((0,0),u)=D(u)$ for all $u\in\mathbb{Z}^2$.
+
+Let $U(n)=\#\{(dx,r):r\ge 0, D(dx,r)=n\}$ and $M(n)=\#\{(dx,r):r\in\{-1,-2\}, D(dx,r)=n\}$. Counting row-by-row gives $U(0)=1, U(1)=2, U(2)=4$, and for $q\ge 1$: $U(3q)=6q+1$, $U(3q+1)=5q+2$, $U(3q+2)=5q+4$. By the automorphism shift, $a(n)=U(n)+M(n)+U(n-3)$ (with $U(m)=0$ for $m<0$), yielding $a(0)=1$, $a(3q)=12q$ ($q\ge 1$), $a(3q+1)=10q+3$, and $a(3q+2)=10q+7$. Hence $a(n)=2a(n-3)-a(n-6)$ for all $n>6$, and $(1-x^3)^2 A(x) = 1+3x+7x^2+10x^3+7x^4+3x^5+x^6 = (1+x)^2(1+x+4x^2+x^3+x^4)$. \qed
+
+\begin{thebibliography}{9}
+\bibitem{A298788} OEIS Foundation Inc., Entry A298788 (N. J. A. Sloane, R. Sigrist, and C. Barker, Jan 2018), \url{https://oeis.org/A298788}.
+\end{thebibliography}
+
+\end{document}

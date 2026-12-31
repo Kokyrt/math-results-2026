@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Proof of Colin Barker's 2018 Coordination Sequence Conjecture for OEIS A298789 (bey Net, Tetravalent Node)}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Colin Barker's January 29, 2018 conjectures for OEIS A298789, the coordination sequence of the \texttt{bey} net with respect to a tetravalent node. Collapsing the periodic row embedding into an alternating dense/sparse layer graph on $\mathbb{Z}^2$ yields an exact closed-form graph distance $L(x,r)$, exact shell counts $a(0)=1$, $a(3k)=10k$ ($k\ge 1$), $a(3k+1)=11k+4$, $a(3k+2)=11k+7$, the generating function $(1+x)^4(1+x^2)/((1-x)^2(1+x+x^2)^2)$, and the recurrence $a(n)=2a(n-3)-a(n-6)$ for all $n>6$.
+\end{abstract}
+
+\section{Main Theorem}
+Let $a(n)$ be the coordination sequence of the \texttt{bey} net rooted at a tetravalent node (OEIS A298789, \url{https://oeis.org/A298789}, coordinate embedding in \url{https://oeis.org/A298789/a298789.gp.txt}).
+
+\begin{theorem}
+For all $n\ge 0$, $a(0)=1$ and for $k\ge 0$: $a(3k)=10k$ ($k\ge 1$), $a(3k+1)=11k+4$, $a(3k+2)=11k+7$. Consequently,
+\[
+\sum_{n=0}^\infty a(n)x^n = \frac{(1+x)^4(1+x^2)}{(1-x)^2(1+x+x^2)^2}
+\qquad\text{and}\qquad
+a(n) = 2a(n-3)-a(n-6) \quad (n>6).
+\]
+\end{theorem}
+
+\section{Proof}
+Map the vertex set $V_{\mathrm{Sig}}=\{(x,y)\in\mathbb{Z}^2: y\bmod 6\in\{0,2,3,5\}\}$ bijectively onto $\mathbb{Z}^2$ via $\phi(x,6k+s)=(x,4k+\tau(s))$ with $\tau(0,2,3,5)=(0,1,2,3)$. Then $\phi(0,0)=(0,0)$ and $\phi$ is a graph isomorphism onto $G=(\mathbb{Z}^2,E)$ having horizontal edges $(x,r)\sim(x+1,r)$, dense vertical layers $(x,2j-1)\sim(x,2j)$ for all $x,j$, and sparse vertical layers $B_j$: $(x,2j)\sim(x,2j+1)\iff x\equiv j\pmod 2$. Clearly $G$ is bipartite ($d(x,r)\equiv x+r\pmod 2$) and invariant under $(x,r)\mapsto(-x,r)$.
+
+Define $t(0)=0$, $t(r)=\lfloor(r-1)/2\rfloor$ for $r>0$, $t(r)=\lfloor|r|/2\rfloor$ for $r<0$, and
+\[
+L(x,r) := |r| + \begin{cases} |x| & |x|\ge t(r), \\ t(r) & |x|<t(r),\ x\equiv t(r)\pmod 2, \\ t(r)+1 & |x|<t(r),\ x\not\equiv t(r)\pmod 2. \end{cases}
+\]
+\emph{Lower bound:} Any path from $(0,0)$ to $(x,r)$ uses $V\ge |r|$ vertical edges and $H\ge |x|$ horizontal edges. Moreover, for $r>0$ it must cross $B_0,\dots,B_{t(r)}$ in order at columns of alternating parity, forcing $H\ge t(r)$; for $r\le -2$ it must cross $B_{-1},\dots,B_{-t(r)}$ starting from $x_0=0\not\equiv -1\pmod 2$, again forcing $H\ge t(r)$. Bipartiteness adds $+1$ when $|x|<t(r)$ and $x\not\equiv t(r)\pmod 2$, giving $d(x,r)\ge L(x,r)$.
+
+\emph{Upper bound:} Choosing a sign sequence $(\varepsilon_i)\in\{\pm 1\}^{t(r)}$ with the exact required net horizontal displacement constructs an explicit path of length $L(x,r)$ in every case. Hence $d(x,r)=L(x,r)$.
+
+Counting $c(r,n)=\#\{x\in\mathbb{Z}:L(x,r)=n\}$ across the five row families $r=0$, $r=\pm(2j+1)$, $r=2j+2$, and $r=-(2j+2)$ yields $a(0)=1$, $a(3k)=10k$ ($k\ge 1$), $a(3k+1)=11k+4$, and $a(3k+2)=11k+7$. Since each residue class mod~$3$ is affine-linear for $n\ge 1$, $(1-x^3)^2 A(x)$ is a polynomial of degree~$6$, namely $1+4x+7x^2+8x^3+7x^4+4x^5+x^6=(1+x)^4(1+x^2)$, proving both conjectures. \qed
+
+\begin{thebibliography}{9}
+\bibitem{A298789} OEIS Foundation Inc., Entry A298789 (N. J. A. Sloane, R. Sigrist, and C. Barker, Jan 2018), \url{https://oeis.org/A298789}.
+\end{thebibliography}
+
+\end{document}
