@@ -1,0 +1,4 @@
+[PASS] Conj 3.2 (3.4): printed gap = 184.767749, corrected err = 1.395e-29
+[PASS] Conj 3.3 (3.5): printed gap = 8.654385, corrected err = 7.664e-39
+[PASS] Conj 5.17 (g_17'): analytic Im(sum g_17'(k)) = 48/pi = 15.278874536822 != 0
+TRACK 3 SUN ERRATA VERIFIED OK

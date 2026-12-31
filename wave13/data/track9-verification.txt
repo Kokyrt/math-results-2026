@@ -1,0 +1,8 @@
+TRACK 9 COVERING SYSTEM VERIFIED OK
+  classes      : 55
+  min modulus  : 6
+  max modulus  : 150
+  LCM          : 1663200
+  uncovered    : 0 / 1663200
+  min unique   : 16 (irredundant: True)
+  sum(1/m)     : 14612/7425 (1.96794613)
