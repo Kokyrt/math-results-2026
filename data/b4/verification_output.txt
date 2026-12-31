@@ -1,0 +1,10 @@
+PY_VERIFY k=7: diam=219 R4^-1<=220 sums=210 distinct=210 status=PASS (neg_ctrl_collisions=28)
+PY_VERIFY k=8: diam=489 R4^-1<=490 sums=330 distinct=330 status=PASS (neg_ctrl_collisions=21)
+PY_VERIFY k=9: diam=1027 R4^-1<=1028 sums=495 distinct=495 status=PASS (neg_ctrl_collisions=165)
+PY_VERIFY k=10: diam=2065 R4^-1<=2066 sums=715 distinct=715 status=PASS (neg_ctrl_collisions=8)
+ALL PYTHON EXACT-INTEGER CHECKS PASSED.
+C_VERIFY k=7: diam=219 R4^-1<=220 sums=210 dups=0 status=PASS (neg_ctrl_dups=28)
+C_VERIFY k=8: diam=489 R4^-1<=490 sums=330 dups=0 status=PASS (neg_ctrl_dups=21)
+C_VERIFY k=9: diam=1027 R4^-1<=1028 sums=495 dups=0 status=PASS (neg_ctrl_dups=165)
+C_VERIFY k=10: diam=2065 R4^-1<=2066 sums=715 dups=0 status=PASS (neg_ctrl_dups=8)
+ALL C INT64 SORT-BASED CHECKS PASSED.
