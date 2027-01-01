@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+
+
+\usepackage{amsmath,amssymb,amsthm}
+
+
+
+
+
+
+\setlength{\parskip}{5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\DeclareMathOperator{\cs}{cs}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Alt}{Alt}
+
+
+\title{\textbf{A Counterexample to Kourovka Notebook Problem~20.28 and a Correction to Gorshkov's Characterization of $\SL_2(5)$ by Class Sizes}}
+\author{K.~Itsuwa}
+\date{January 1, 2027}
+
+
+\begin{document}
+
+
+\maketitle
+
+
+\begin{abstract}
+Let $L$ be a non-abelian finite simple group, and let $H(L) = M(L).L$ denote its universal perfect central extension, where $M(L)$ is the Schur multiplier of $L$. Problem~20.28 of the \emph{Kourovka Notebook} asks whether a finite group $G$ having the same set of conjugacy class sizes as $H(L)$ must be isomorphic to $H(L) \times A$ for some abelian group $A$, noting that this was proved for $L = \Alt_5$ (so $H(L) = \SL_2(5)$) by I.~B.~Gorshkov (\emph{J.~Algebra Appl.} \textbf{21} (2022), no.~11, 2250226). We show that the answer to Problem~20.28 is \textbf{negative} for every non-abelian finite simple group $L$ with nontrivial Schur multiplier $M(L) \neq 1$. In particular, the central product $G = \SL_2(5) \circ_{C_2} C_4 \cong \mathrm{SmallGroup}(240, 93)$ has the exact same set of conjugacy class sizes $\{1, 12, 20, 30\}$ as $\SL_2(5)$, is directly indecomposable, and is not isomorphic to $\SL_2(5) \times A$ for any abelian group $A$. This also refutes Theorem~1 of Gorshkov (2022). We pinpoint the exact gap in Gorshkov's proof and observe that the natural repaired conclusion is a central product $G \cong H(L) \circ A$ rather than a direct product.
+\end{abstract}
+
+
+\section{Introduction}
+
+
+For a finite group $G$, let $\cs(G) = \{ |g^G| : g \in G \}$ denote the set of sizes of conjugacy classes of $G$ (denoted $N(G)$ in~\cite{Gorshkov2022}). A central theme in finite group theory is the extent to which $\cs(G)$ determines the structure of $G$ up to direct factors of abelian groups, since $\cs(H \times A) = \cs(H)$ whenever $A$ is abelian.
+
+
+In the \emph{Kourovka Notebook}~\cite{Kourovka21}, I.~B.~Gorshkov posed the following problem:
+\begin{quote}
+\textbf{Problem 20.28.} Let $L$ be a non-abelian finite simple group, and let $H(L) = M(L).L$ be the universal perfect central extension, where $M(L)$ is the Schur multiplier of $L$. Suppose that $G$ is a finite group such that the set of class sizes of $G$ is the same as the set of class sizes of $H(L)$. Is it true that $G \simeq H(L) \times A$, where $A$ is an abelian group? This is proved for $L = \Alt_5$ in (\emph{J.~Algebra Appl.}, 21, no.~11 (2022), Article ID 2250226, 8~p.).
+\end{quote}
+The case $L = \Alt_5$, where $H(\Alt_5) \cong \SL_2(5)$, appears as Theorem~1 of~\cite{Gorshkov2022} and continues to be cited in recent surveys (e.g.,~\cite{Vasilev2026}).
+
+
+The purpose of this note is to show that Problem~20.28 has a negative answer for \emph{every} non-abelian finite simple group $L$ with $M(L) \neq 1$, and that Theorem~1 of~\cite{Gorshkov2022} is false as stated. The obstruction is elementary: conjugacy class sizes are invariant not only under direct products with abelian groups, but also under \emph{central products} with abelian groups.
+
+
+\section{An Infinite Family of Counterexamples}
+
+
+\begin{theorem}\label{thm:main}
+Let $L$ be a non-abelian finite simple group whose Schur multiplier $M(L)$ is nontrivial, and let $H = H(L)$ be the universal perfect central extension of $L$. Choose a prime $p$ dividing $|M(L)|$ and a cyclic direct summand $\langle z \rangle \cong C_{p^e}$ ($e \ge 1$) of $Z(H) \cong M(L)$, so that $Z(H) = \langle z \rangle \times K$ for some subgroup $K \le Z(H)$. For each integer $k \ge 1$, let $C = \langle c \rangle \cong C_{p^{e+k}}$ and define the central product
+\[
+  G_k \;=\; H \circ_{\langle z \rangle} C \;=\; (H \times C) / N, \qquad N = \langle (z, c^{-p^k}) \rangle.
+\]
+Then the following hold:
+\begin{enumerate}
+  \item $|G_k| = |H|\,p^k$ and $G_k' \cong H$.
+  \item $\cs(G_k) = \cs(H)$; moreover, every conjugacy class size in $\cs(H)$ occurs in $G_k$ with $p^k$ times its multiplicity in $H$.
+  \item $Z(G_k) \cong K \times C_{p^{e+k}}$.
+  \item $G_k \not\cong H \times A$ for any abelian group $A$.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{proof}
+Since $o(z) = p^e$ and $o(c^{-p^k}) = p^{e+k}/p^k = p^e$, the central subgroup $N = \langle (z, c^{-p^k}) \rangle \le Z(H \times C)$ has order $p^e$. Let $\pi : H \times C \to G_k$ be the canonical epimorphism. Because $(H \times \{1\}) \cap N = 1$ and $(\{1\} \times C) \cap N = 1$, the subgroups $\bar{H} = \pi(H \times \{1\}) \cong H$ and $\bar{C} = \pi(\{1\} \times C) \cong C$ satisfy $G_k = \bar{H}\bar{C}$, $[\bar{H}, \bar{C}] = 1$, and $\bar{H} \cap \bar{C} = \langle \bar{z} \rangle \cong C_{p^e}$, where $\bar{z} = \pi(z,1) = \pi(1, c^{p^k})$.
+
+
+\textbf{(1)} We have $|G_k| = |H||C|/|N| = |H|\,p^{e+k}/p^e = |H|\,p^k$. Since $[\bar{H}, \bar{C}] = 1$, $\bar{C}$ is abelian, and $\bar{H}$ is perfect, it follows that $G_k' = [\bar{H}\bar{C}, \bar{H}\bar{C}] = \bar{H}' = \bar{H} \cong H$.
+
+
+\textbf{(2)} Let $\bar{c} = \pi(1, c) \in Z(G_k)$. Because $\bar{H} \cap \bar{C} = \langle \bar{c}^{p^k} \rangle$, the group $G_k$ is the disjoint union of the $p^k$ cosets $\bar{H}\bar{c}^j$ ($0 \le j < p^k$). Since $\bar{C} \le Z(G_k)$, conjugation by any element $x = \bar{h}_1 \bar{c}_1 \in G_k$ maps $\bar{h}\bar{c}^j$ to $\bar{h}^{\bar{h}_1}\bar{c}^j$, preserving each coset $\bar{H}\bar{c}^j$. Thus the conjugacy class of $\bar{h}\bar{c}^j$ in $G_k$ is $(\bar{h}^{\bar{H}})\bar{c}^j$, which has cardinality $|\bar{h}^{\bar{H}}| \in \cs(H)$. Consequently, the conjugacy classes of $G_k$ inside each coset $\bar{H}\bar{c}^j$ are in size-preserving bijection with the conjugacy classes of $\bar{H}$. This yields $\cs(G_k) = \cs(H)$ with every class-size multiplicity multiplied by $p^k$.
+
+
+\textbf{(3)} Since $\bar{C} \le Z(G_k)$ and $G_k = \bar{H}\bar{C}$, we have
+\[
+  Z(G_k) = Z(\bar{H})\bar{C} = (\bar{K} \times \langle \bar{z} \rangle)\bar{C} = \bar{K}\bar{C},
+\]
+where $\bar{K} = \pi(K \times \{1\}) \cong K$. Moreover, $\bar{K} \cap \bar{C} \le \bar{K} \cap (\bar{H} \cap \bar{C}) = \bar{K} \cap \langle \bar{z} \rangle = 1$, so $Z(G_k) = \bar{K} \times \bar{C} \cong K \times C_{p^{e+k}}$.
+
+
+\textbf{(4)} Suppose for contradiction that $G_k \cong H \times A$ for some abelian group $A$. Comparing orders gives $|A| = p^k$, so $A$ is a nontrivial finite abelian $p$-group. Comparing Sylow $p$-subgroups of the centers yields
+\[
+  \Syl_p(K) \times C_{p^{e+k}} \;\cong\; \Syl_p(Z(G_k)) \;\cong\; \Syl_p(Z(H)) \times A \;\cong\; \Syl_p(K) \times C_{p^e} \times A.
+\]
+By the uniqueness of elementary divisors for finite abelian groups, canceling $\Syl_p(K)$ gives $C_{p^{e+k}} \cong C_{p^e} \times A$. However, $C_{p^{e+k}}$ is cyclic, whereas $C_{p^e} \times A$ is a direct product of two nontrivial $p$-groups (as $e \ge 1$ and $|A| = p^k \ge p$), which is not cyclic. This contradiction proves that $G_k \not\cong H \times A$.
+\end{proof}
+
+
+\begin{corollary}\label{cor:sl25}
+Let $L = \Alt_5$, so $H(\Alt_5) = \SL_2(5)$ with $|H| = 120$, $Z(H) \cong C_2$, and $\cs(\SL_2(5)) = \{1, 12, 20, 30\}$. The group
+\[
+  G_1 \;=\; \SL_2(5) \circ_{C_2} C_4 \;\cong\; \mathrm{SmallGroup}(240, 93)
+\]
+has order $240$, satisfies $\cs(G_1) = \{1, 12, 20, 30\} = \cs(\SL_2(5))$, is directly indecomposable, has $Z(G_1) \cong C_4$, and is not isomorphic to $\SL_2(5) \times A$ for any abelian group $A$. In particular, both Kourovka Problem~20.28 and Theorem~1 of~\cite{Gorshkov2022} are false.
+\end{corollary}
+
+
+\begin{proof}
+Applying Theorem~\ref{thm:main} with $L = \Alt_5$, $p = 2$, $e = 1$, $K = 1$, and $k = 1$ gives $\cs(G_1) = \cs(\SL_2(5)) = \{1, 12, 20, 30\}$, $Z(G_1) \cong C_4$, and $G_1 \not\cong \SL_2(5) \times A$. To see directly that $G_1$ is directly indecomposable, suppose $G_1 = U \times V$ with nontrivial normal subgroups $U, V \trianglelefteq G_1$. Since $G_1' \cong \SL_2(5)$ is quasisimple and $U' \times V' = G_1'$, one factor (say $U$) contains $G_1'$, while $V$ is abelian and hence $V \le Z(G_1) \cong C_4$. Because $Z(G_1') \cong C_2$ is the unique minimal subgroup of $Z(G_1) \cong C_4$ and $Z(G_1') \le U$, we have $Z(G_1') \le U \cap V$, contradicting $U \cap V = 1$.
+\end{proof}
+
+
+Table~\ref{tab:examples} records explicit computational verifications of Theorem~\ref{thm:main} across several small covers (verified in GAP~4.12 and, for $L = \Alt_5$, independently over $\mathbb{F}_5$).
+
+
+\begin{table}[!htbp]
+\centering
+\caption{Explicit central-product counterexamples to Kourovka Problem~20.28.}
+\label{tab:examples}
+\begin{tabular}{lrrlp{5cm}p{5cm}}
+\hline
+$L$ & $|H(L)|$ & $|G_1|$ & $(p, k)$ & $Z(H(L))$ & $Z(G_1)$ \\
+\hline
+$\Alt_5$ & $120$ & $240$ & $(2,1)$ & $C_2$ & $C_4$ \\
+$\PSL_2(7)$ & $336$ & $672$ & $(2,1)$ & $C_2$ & $C_4$ \\
+$\Alt_6$ & $2\,160$ & $4\,320$ & $(2,1)$ & $C_2 \times C_3$ & $C_4 \times C_3$ \\
+$\Alt_6$ & $2\,160$ & $6\,480$ & $(3,1)$ & $C_2 \times C_3$ & $C_2 \times C_9$ \\
+$\Alt_7$ & $15\,120$ & $30\,240$ & $(2,1)$ & $C_2 \times C_3$ & $C_4 \times C_3$ \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\section{Location of the Gap in Gorshkov (2022) and Suggested Repair}
+
+
+In the final paragraph of Section~2 of~\cite{Gorshkov2022} (see also~\cite{Gorshkov2019arXiv}), the proof of Theorem~1 decomposes $G = T \times A$, where $A$ is abelian and $T$ has no nontrivial abelian direct factors, and lets $R$ denote the soluble radical of $T$. After establishing that $T/R \cong \Alt_5$ and $R \le Z(T)$, the argument concludes:
+\begin{quote}
+``Using this reasoning, we can show that $R \leq Z(T)$. Since $T$ does not include direct factors, we see that $R = M(T)$. Hence, $T = M(F).F \simeq \SL_2(5)$.''
+\end{quote}
+This implication is invalid. The assumption that $T$ has no nontrivial abelian direct factors implies only that $R \cap T'$ has no direct-factor complement in $R$; it does \emph{not} force $R \le T'$. Indeed, $T = \SL_2(5) \circ_{C_2} C_4$ has no nontrivial direct factors at all, satisfies $T/R \cong \Alt_5$ and $R = Z(T) \cong C_4$, yet $R \cap T' \cong C_2$ is a proper subgroup of $R$.
+
+
+\begin{remark}
+The argument of~\cite{Gorshkov2022} up to $R \le Z(T)$ and $T/R \cong \Alt_5$ shows that $T = T' \cdot Z(T)$ with $T' \cong \SL_2(5)$ (assuming $T'$ is nonsplit over $T' \cap R$). Thus the natural corrected statement for both Theorem~1 of~\cite{Gorshkov2022} and Kourovka Problem~20.28 is to replace the direct product $G \cong H(L) \times A$ by a \emph{central product} $G \cong H(L) \circ A$ with an abelian group $A$ (equivalently, $G = H \cdot Z(G)$ with $H = G' \cong H(L)$). Note that when $M(L) = 1$, we have $Z(H(L)) = Z(L) = 1$, so any central product $H(L) \circ A$ automatically splits as $L \times A$; thus the original direct-product formulation of Problem~20.28 remains open precisely for non-abelian finite simple groups with trivial Schur multiplier.
+\end{remark}
+
+
+\begin{thebibliography}{9}
+
+
+\bibitem{Gorshkov2019arXiv}
+I.~B.~Gorshkov, \emph{On the set of class sizes of $\SL_2(5)$}, arXiv:1912.07206 (2019), \url{https://arxiv.org/abs/1912.07206}.
+
+
+\bibitem{Gorshkov2022}
+I.~B.~Gorshkov, \emph{On the set of class sizes of $\SL_2(5)$}, Journal of Algebra and Its Applications \textbf{21} (2022), no.~11, Article ID 2250226, 8~pp., \url{https://www.worldscientific.com/doi/10.1142/S0219498822502267}.
+
+
+\bibitem{Kourovka21}
+E.~I.~Khukhro and V.~D.~Mazurov (eds.), \emph{The Kourovka Notebook: Unsolved Problems in Group Theory}, 21st edition, Sobolev Institute of Mathematics, Novosibirsk, 2026, \url{https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf}.
+
+
+\bibitem{Vasilev2026}
+A.~V.~Vasil'ev, \emph{Finite groups and their class sizes}, arXiv:2608.12783v1 (2026), \url{https://arxiv.org/html/2608.12783v1}.
+
+
+\end{thebibliography}
+
+
+\end{document}
