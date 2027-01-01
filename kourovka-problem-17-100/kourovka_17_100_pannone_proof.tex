@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\GU}{GU}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\PSU}{PSU}
+\DeclareMathOperator{\PSp}{PSp}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Aut}{Aut}
+
+\title[On Pannone's Conjecture (Kourovka Problem 17.100)]{Non-Vanishing of Odd-Degree Characters on Odd-Length Conjugacy Classes in Finite Simple Groups}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+
+\begin{document}
+
+\begin{abstract}
+We prove Pannone's conjecture (Problem~17.100 of the \emph{Kourovka Notebook}): no finite simple group admits an irreducible complex character of odd degree that vanishes on a conjugacy class of odd length. Using a $2$-adic reduction lemma together with the classification of Sylow $2$-subgroup centralizers in finite simple groups (via the Classification of Finite Simple Groups), the problem reduces to odd-order elements in $C_G(P)$ ($P \in \Syl_2(G)$) for the two families $\PSL_m^\varepsilon(q)$ ($q$ odd, $m \ge 3$ not a power of $2$) and $E_6^\varepsilon(q)$ ($q$ odd). In both remaining families, we show via Deligne--Lusztig induction, the Bonnaf\'e--Michel Mackey formula for $q > 2$, and $2$-adic valuations of Levi indices that every $\chi \in \Irr_{2'}(G)$ satisfies $\chi(g) \equiv \zeta \pmod{\mathfrak{p}}$ for a single root of unity $\zeta$ and any prime ideal $\mathfrak{p} \mid 2$ in $\mathbb{Z}[\zeta_{|G|}]$, and hence $\chi(g) \neq 0$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In Problem~17.100 of the \emph{Kourovka Notebook}~\cite{Kourovka}, V.~Pannone proposed the following conjecture:
+
+\medskip
+\noindent\emph{Conjecture (Pannone, 2010).} A finite group is not simple if it has an irreducible complex character of odd degree vanishing on a conjugacy class of odd length.
+\medskip
+
+Pannone observed that the truth of this conjecture implies the Feit--Thompson Odd Order Theorem (since a non-abelian simple group of odd order would possess a non-linear irreducible character of odd degree, which by Burnside's theorem vanishes on some conjugacy class, necessarily of odd length), and remarked that a proof independent of the Classification of Finite Simple Groups (CFSG) would therefore be of special interest. In this note, we establish the conjecture completely assuming CFSG.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite simple group, let $\chi \in \Irr_{2'}(G)$ be an irreducible complex character of odd degree, and let $g^G$ be a conjugacy class of odd length. Then $\chi(g) \neq 0$. More precisely, if $\mathfrak{p}$ is a prime ideal lying over $2$ in the ring of integers of $\mathbb{Q}(\zeta_{|G|})$, then $\chi(g) \equiv \zeta \pmod{\mathfrak{p}}$ for some root of unity $\zeta \in \mathbb{Q}(\zeta_{|G|})$.
+\end{theorem}
+
+The proof proceeds in three stages. First, in Section~\ref{sec:reduction}, we prove an elementary $2$-adic reduction lemma showing that $\chi(g) \equiv \chi(g_{2'}) \pmod{\mathfrak{p}}$, which immediately settles every finite simple group $G$ whose Sylow $2$-subgroup $P$ satisfies $C_G(P) \le P$. By the classification of normalizers and centralizers of Sylow $2$-subgroups in finite simple groups due to Carter--Fong~\cite{CarterFong}, Kondrat'ev--Mazurov~\cite{KM01,KM03}, and Kondrat'ev~\cite{Kon05}, only two infinite families of odd-characteristic groups of Lie type remain: $L_m^\varepsilon(q) = \PSL_m^\varepsilon(q)$ ($m \ge 3$ not a power of $2$) and $E_6^\varepsilon(q)$. Sections~\ref{sec:linear} and~\ref{sec:E6} resolve these two families uniformly via Deligne--Lusztig restriction and the Mackey formula for $q > 2$~\cite{BM11}.
+
+\section{The $2$-Adic Reduction and CFSG Filtering}\label{sec:reduction}
+
+Throughout, for a finite group $G$, $\Irr_{2'}(G)$ denotes the set of irreducible complex characters of odd degree, and $\mathfrak{p}$ denotes a fixed prime ideal lying over $2$ in $\mathcal{O} = \mathbb{Z}[\zeta_{|G|}]$.
+
+\begin{lemma}\label{lem:2adic}
+Let $G$ be a finite group, $\chi \in \Irr(G)$, and $g \in G$. Write $g = g_2 g_{2'} = g_{2'} g_2$ for the decomposition of $g$ into its $2$-part and $2'$-part. Then
+\[
+\chi(g) \equiv \chi(g_{2'}) \pmod{\mathfrak{p}}.
+\]
+In particular, if $\chi \in \Irr_{2'}(G)$ and $g$ is a $2$-element, then $\chi(g) \equiv \chi(1) \equiv 1 \pmod{\mathfrak{p}}$, so $\chi(g) \neq 0$.
+\end{lemma}
+
+\begin{proof}
+Restricting a representation affording $\chi$ to the cyclic group $\langle g \rangle = \langle g_2 \rangle \times \langle g_{2'} \rangle$, the eigenvalues of $g$ take the form $\zeta_j \eta_j$ ($1 \le j \le \chi(1)$), where each $\zeta_j$ has $2$-power order $2^{a_j}$ and each $\eta_j$ has odd order. Since $(\zeta_j - 1)^{2^{a_j}} \equiv \zeta_j^{2^{a_j}} - 1 = 0 \pmod{2\mathcal{O}}$ and $\mathfrak{p}$ is prime, we have $\zeta_j \equiv 1 \pmod{\mathfrak{p}}$. Summing over $j$ gives $\chi(g) = \sum_j \zeta_j \eta_j \equiv \sum_j \eta_j = \chi(g_{2'}) \pmod{\mathfrak{p}}$. If $g$ is a $2$-element then $g_{2'} = 1$, whence $\chi(g) \equiv \chi(1) \equiv 1 \pmod{\mathfrak{p}}$.
+\end{proof}
+
+If $g^G$ has odd length, then $|G : C_G(g)|$ is odd, so $C_G(g)$ contains a Sylow $2$-subgroup $P \in \Syl_2(G)$. Replacing $g$ by a conjugate, we may assume $g \in C_G(P)$, and therefore $g_{2'} \in C_G(P)$ has odd order.
+
+\begin{proposition}\label{prop:cfsg}
+Let $G$ be a non-abelian finite simple group and $P \in \Syl_2(G)$. Then $C_G(P) \le P$ (so $C_G(P) = Z(P)$ is a $2$-group) unless $G$ is isomorphic to one of the following two families with $q$ odd:
+\begin{enumerate}
+\item $L_m^\varepsilon(q) = \PSL_m^\varepsilon(q)$ ($\varepsilon \in \{+,-\}$), where $m \ge 3$ is not a power of $2$ and $O(C_G(P)) \neq 1$;
+\item $E_6^\varepsilon(q)$ ($\varepsilon \in \{+,-\}$), where $(q-\varepsilon)_{2'} > (3, q-\varepsilon)_{2'}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By the Feit--Thompson Odd Order Theorem, $|G|$ is even. We review each family in CFSG using Kondrat'ev--Mazurov~\cite{KM01,KM03}, Kondrat'ev~\cite{Kon05}, and Burness--Guralnick~\cite[Thms.~2.1, 3.1]{BG22}.
+
+\smallskip
+\noindent\emph{Alternating groups.} For $A_n$ ($n \ge 6$), $N_{A_n}(P) = P$~\cite{KM01}, so $C_G(P) = Z(P) \le P$. For $A_5 \cong \PSL_2(5)$, $N_G(P) \cong A_4$ acts faithfully on $P \cong C_2^2$, so $C_G(P) = P$.
+
+\smallskip
+\noindent\emph{Sporadic groups.} By~\cite[Thm.~4.1(f),(g)]{KM01} and~\cite{Kon05}, $N_G(P) = P$ for $21$ of the $26$ sporadic simple groups. For $J_1$, $N_{J_1}(P) \cong 2^3:(7:3)$ with $7:3$ acting faithfully on $P \cong C_2^3$, so $C_{J_1}(P) = P$. For the remaining four groups $J_2, J_3, \mathrm{Suz}, \mathrm{HN}$, $|N_G(P):P| = 3$ and $C_G(P) \le P$~\cite[Thm.~4.1(g)]{KM01}.
+
+\smallskip
+\noindent\emph{Groups of Lie type in characteristic $2$ and the Tits group.} For every simple group of Lie type in characteristic $2$ (including ${}^2B_2(2^{2n+1})$, ${}^2F_4(2^{2n+1})$, ${}^3D_4(2^f)$, ${}^2E_6(2^f)$), $P = U$ is a maximal unipotent subgroup and $N_G(U) = B = U \rtimes H$ is a Borel subgroup. In the adjoint simple group ($Z(G)=1$), any $h \in H$ centralizing $U$ satisfies $\alpha(h) = 1$ for every simple root $\alpha$, forcing $h = 1$; hence $C_G(U) = Z(U) \le U$. For the Tits group ${}^2F_4(2)'$, $N_G(P) = P$.
+
+\smallskip
+\noindent\emph{Groups of Lie type in odd characteristic.} By~\cite[Thm.~6]{KM03} and~\cite{Kon05}, $N_G(P) = P$ (hence $C_G(P) = Z(P) \le P$) for $G_2(q)$, $F_4(q)$, ${}^3D_4(q)$, $E_7(q)$, $E_8(q)$, $P\Omega_{2m+1}(q)$, $P\Omega_{2m}^\pm(q)$, $\PSL_{2^k}(q)$ and $\PSU_{2^k}(q)$ (except $k=1$, $q \equiv \pm 3 \pmod 8$, where $N_G(P) \cong A_4$ and $C_G(P) = P$), and $\PSp_{2m}(q)$ with $q \equiv \pm 1 \pmod 8$. For ${}^2G_2(3^{2n+1})$ ($n \ge 1$), $N_G(P) \cong 2^3:(7:3)$ acts faithfully on $P \cong C_2^3$, so $C_G(P) = P$.
+
+For $\PSp_{2m}(q)$ with $q \equiv \pm 3 \pmod 8$ and $m \ge 2$, write $m = 2^{a_1} + \dots + 2^{a_r}$ ($a_1 > \dots > a_r \ge 0$) and decompose the symplectic space $V = \mathbb{F}_q^{2m} = W_1 \perp \dots \perp W_r$ with $\dim W_i = 2 \cdot 2^{a_i}$. By Carter--Fong~\cite{CarterFong}, $\widetilde{P} \in \Syl_2(\Sp_{2m}(q))$ factors as $\widetilde{P} = \prod_{i=1}^r (Q_8 \wr P_{2^{a_i}})$, where each $W_i$ is an absolutely irreducible $\mathbb{F}_q \widetilde{P}$-module and the $W_i$ are pairwise non-isomorphic. By Schur's Lemma, any $g \in C_{\Sp_{2m}(q)}(\widetilde{P})$ acts on $W_i$ as a scalar $\lambda_i I_{W_i}$; preservation of the symplectic form forces $\lambda_i = \pm 1$, so $C_{\Sp_{2m}(q)}(\widetilde{P}) \le \widetilde{P}$. Passing to $G = \Sp_{2m}(q)/\{\pm I_V\}$, any odd-order element of $\Sp_{2m}(q)$ centralizing $\widetilde{P}/\{\pm I_V\}$ also centralizes $\{\pm I_V\}$, and hence centralizes $\widetilde{P}$ by coprime stability, forcing it to be trivial. Thus $C_G(P) \le P$.
+
+The only remaining finite simple groups are $L_m^\varepsilon(q)$ ($m \ge 3$ not a power of $2$) and $E_6^\varepsilon(q)$ with $O(C_G(P)) \neq 1$.
+\end{proof}
+
+Note that if $G$ is abelian simple ($G \cong C_p$), every $\chi \in \Irr(G)$ is linear, so $\chi(g)$ is a root of unity and Theorem~\ref{thm:main} holds trivially.
+
+\section{The Linear and Unitary Families $\PSL_m^\varepsilon(q)$}\label{sec:linear}
+
+Fix an odd prime power $q$ (with characteristic $r$), $\varepsilon \in \{+1, -1\}$, and $m \ge 3$ not a power of $2$. Set $\widetilde{G} = \GL_m^\varepsilon(q)$ (where $\GL_m^{+1}(q) = \GL_m(q)$ and $\GL_m^{-1}(q) = \GU_m(q)$), $G_0 = \SL_m^\varepsilon(q)$, and $G = \PSL_m^\varepsilon(q) = G_0 / Z(G_0)$.
+
+\begin{lemma}\label{lem:v2gl}
+For every odd prime power $q$, $\varepsilon \in \{+1, -1\}$, and $m \ge 1$,
+\[
+v_2(|\GL_m^\varepsilon(q)|) = m\,v_2(q-\varepsilon) + \lfloor m/2 \rfloor\,v_2(q+\varepsilon) + v_2(\lfloor m/2 \rfloor!).
+\]
+Consequently:
+\begin{enumerate}
+\item[(a)] For $a, b \ge 1$, $v_2(|\GL_{a+b}^\varepsilon(q) : \GL_a^\varepsilon(q) \times \GL_b^\varepsilon(q)|) = 0$ if and only if $a$ and $b$ have disjoint binary expansions (i.e., $a \mathbin{\&} b = 0$).
+\item[(b)] If $s \in \widetilde{G}$ is semisimple and $2 \nmid |\widetilde{G} : C_{\widetilde{G}}(s)|$, then all eigenvalues of $s$ lie in $\mathbb{F}_q^\times$ (for $\varepsilon = +1$) or $\mu_{q+1} \subset \mathbb{F}_{q^2}^\times$ (for $\varepsilon = -1$), and $C_{\widetilde{G}}(s) \cong \prod_{j=1}^r \GL_{k_j}^\varepsilon(q)$ with pairwise binary-disjoint $k_j$ summing to $m$.
+\item[(c)] No character $\widetilde{\chi} \in \Irr_{2'}(\widetilde{G})$ splits upon restriction to $G_0 = \SL_m^\varepsilon(q)$. Hence every $\chi \in \Irr_{2'}(G)$ inflates and extends to a character $\widetilde{\chi} \in \Irr_{2'}(\widetilde{G})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $|\GL_m^\varepsilon(q)|_{r'} = \prod_{i=1}^m (q^i - \varepsilon^i)$, for odd $i$ we have $v_2(q^i - \varepsilon) = v_2(q-\varepsilon)$, while for even $i = 2t$ the Lifting-the-Exponent Lemma gives $v_2(q^{2t} - 1) = v_2(q-1) + v_2(q+1) + v_2(t)$. Summing over $1 \le i \le m$ yields the closed formula.
+
+For (a), the difference in $v_2$ equals $(\lfloor (a+b)/2 \rfloor - \lfloor a/2 \rfloor - \lfloor b/2 \rfloor) v_2(q+\varepsilon) + v_2\bigl(\binom{\lfloor(a+b)/2\rfloor}{\lfloor a/2\rfloor}\bigr)$, which vanishes iff there is no carry in the $2^0$-bit (i.e., $a,b$ are not both odd) and no carry in the higher bits by Kummer's theorem, i.e., $a \mathbin{\&} b = 0$.
+
+For (b), any irreducible factor of degree $d \ge 2$ of the characteristic polynomial of $s$ over $\mathbb{F}_q$ (for $\varepsilon = +1$) contributes a block $\GL_k(q^d) \le \GL_{dk}(q)$, whose index satisfies $v_2(|\GL_{dk}(q)|) - v_2(|\GL_k(q^d)|) > 0$. For $\varepsilon = -1$, a paired orbit $\{f, f^*\}$ of degree $d \ge 1$ and multiplicity $k$ contributes $\GL_k(q^{2d}) \le \GU_{2dk}(q)$ with
+\[
+v_2(|\GU_{2dk}(q)|) - v_2(|\GL_k(q^{2d})|) \ge (2d-1)k\,v_2(q+1) \ge k \ge 1,
+\]
+while a self-conjugate factor of odd degree $d \ge 3$ and multiplicity $k$ contributes $\GU_k(q^d) \le \GU_{dk}(q)$ with $v_2$-deficit $\ge (d-1)k\,v_2(q+1) \ge 2k \ge 2$. Combining this with (a) proves (b).
+
+For (c), a character $\widetilde{\chi} \in \mathcal{E}(\widetilde{G}, s)$ splits on $G_0$ only if $s$ is $\widetilde{G}$-conjugate to $\zeta s$ for some scalar $\zeta \neq 1$ of order $d \ge 2$. On each $\zeta$-orbit of eigenvalues, either $d$ distinct eigenvalues of equal multiplicity $k$ are cyclically permuted—giving $v_2(|\GL_{dk}^\varepsilon(q)|) - d\,v_2(|\GL_k^\varepsilon(q)|) \ge 1$ by (a) since $k \mathbin{\&} k = k > 0$—or a single irreducible block of degree $d$ is $\zeta$-invariant, which also has positive $v_2$-deficit by (b). Thus $2 \mid |\widetilde{G}:C_{\widetilde{G}}(s)|$, contradicting $\widetilde{\chi}(1)$ odd.
+\end{proof}
+
+\begin{proposition}\label{prop:linear}
+Theorem~\ref{thm:main} holds for $G = \PSL_m^\varepsilon(q)$ ($q$ odd, $m \ge 3$).
+\end{proposition}
+
+\begin{proof}
+Let $\chi \in \Irr_{2'}(G)$ and $g \in C_G(P)$. By Lemma~\ref{lem:2adic}, $\chi(g) \equiv \chi(g_{2'}) \pmod{\mathfrak{p}}$, so we may assume $g$ has odd order. By Lemma~\ref{lem:v2gl}(c), $\chi$ extends to $\widetilde{\chi} \in \Irr_{2'}(\widetilde{G})$. By Lemma~\ref{lem:v2gl}(b) and Lusztig's Jordan decomposition for $\GL_m^\varepsilon(q)$~\cite{FS82},
+\[
+\widetilde{\chi} = \pm R_M^{\widetilde{G}}\!\left(\boxtimes_{j=1}^r (\theta_j \circ \det)\,\chi_{\mu_j}\right),
+\]
+where $M = \prod_{j=1}^r \GL_{k_j}^\varepsilon(q)$ has pairwise binary-disjoint $k_j$ summing to $m$, $\theta_j$ are linear characters, and each $\chi_{\mu_j} \in \Irr_{2'}(\GL_{k_j}^\varepsilon(q))$ is an odd-degree unipotent character (so $f^{\mu_j} \equiv \chi_{\mu_j}(1) \equiv 1 \pmod 2$ by the hook-length formula).
+
+Since $g \in O(C_G(P))$ has odd order, $g$ lifts to an odd-order semisimple element $\hat{g} \in \widetilde{G}$ with $2 \nmid |\widetilde{G} : C_{\widetilde{G}}(\hat{g})|$. By Lemma~\ref{lem:v2gl}(b), $L := C_{\widetilde{G}}(\hat{g}) = \prod_{i=1}^u \GL_{b_i}^\varepsilon(q)$ with pairwise binary-disjoint $b_i$ summing to $m$, and $\hat{g} = \mathrm{diag}(\lambda_1 I_{b_1}, \dots, \lambda_u I_{b_u}) \in Z(L)^F$.
+
+By the Deligne--Lusztig character formula and the Bonnaf\'e--Michel Mackey formula~\cite{BM11} (which holds unconditionally for all $q > 2$, hence for all odd $q \ge 3$),
+\[
+\widetilde{\chi}(\hat{g}) = \pm \bigl({}^*R_L^{\widetilde{G}}(\widetilde{\chi})\bigr)(\hat{g})
+= \pm \sum_{x \in L^F \backslash \mathcal{S}(L,M)^F / M^F} \left( R_{L \cap {}^x M}^L \circ {}^*R_{L \cap {}^x M}^{{}^x M} \bigl({}^x \psi\bigr) \right)(\hat{g}),
+\]
+where $\psi = \boxtimes_{j=1}^r (\theta_j \circ \det)\chi_{\mu_j}$. For each $x \in \mathcal{S}(L, M)^F$, $K_x := L \cap {}^x M$ is an $F$-stable Levi subgroup of $L$. Since $\hat{g} \in Z(L)^F \le Z(K_x)^F$, each irreducible constituent $\eta$ of ${}^*R_{K_x}^{{}^x M}({}^x \psi)$ satisfies
+\[
+\bigl(R_{K_x}^L(\eta)\bigr)(\hat{g}) = \omega_\eta(\hat{g})\,\bigl(R_{K_x}^L(\eta)\bigr)(1) = \pm \omega_\eta(\hat{g})\,|L^F : K_x^F|_{r'}\,\eta(1).
+\]
+By Lemma~\ref{lem:v2gl}(a)--(b), $|L^F : K_x^F|_{r'}$ is odd if and only if $K_x = \prod_{i,j} \GL_{a_{j,i}}^\varepsilon(q)$ (no paired or higher-degree factors) with row sums $k_j$, column sums $b_i$, and pairwise binary-disjoint entries in each row and column. Because both $(k_j)$ and $(b_i)$ are binary-disjoint partitions of $m$, there is a \emph{unique} such matrix $A^* = (a^*_{j,i})$, given by $a^*_{j,i} = k_j \mathbin{\&} b_i$. By Witt's theorem for non-degenerate spaces (respectively Hermitian spaces for $\varepsilon = -1$), there is a \emph{unique} double coset $x^* \in L^F \backslash \mathcal{S}(L, M)^F / M^F$ attaining $A^*$.
+
+Every term with $x \neq x^*$ has even $|L^F : K_x^F|_{r'}$ and therefore vanishes modulo $\mathfrak{p}$. For $x = x^*$, the central character on $\hat{g}$ is the single root of unity $\zeta := \prod_{j=1}^r \prod_{i=1}^u \theta_j(\lambda_i)^{a^*_{j,i}}$, while by Fong--Srinivasan~\cite{FS82} the Deligne--Lusztig restriction of $\chi_{\mu_j}$ to $\prod_i \GL_{a^*_{j,i}}^\varepsilon(q)$ is given (up to signs) by Littlewood--Richardson coefficients:
+\[
+\bigl({}^*R_{\prod_i \GL_{a^*_{j,i}}^\varepsilon}^{\GL_{k_j}^\varepsilon}(\chi_{\mu_j})\bigr)(1)
+= \sum_{\nu_{j,\bullet} \vdash a^*_{j,\bullet}} \pm c^{\mu_j}_{\nu_{j,1},\dots,\nu_{j,u}} \prod_{i=1}^u \chi_{\nu_{j,i}}(1)
+\equiv \sum_{\nu_{j,\bullet}} c^{\mu_j}_{\nu_{j,1},\dots,\nu_{j,u}} \prod_{i=1}^u f^{\nu_{j,i}}
+= f^{\mu_j} \equiv 1 \pmod{2}.
+\]
+Consequently, $\chi(g) = \widetilde{\chi}(\hat{g}) \equiv \zeta \pmod{\mathfrak{p}}$. Since $\zeta$ is a root of unity, $\zeta \notin \mathfrak{p}$, and hence $\chi(g) \neq 0$.
+\end{proof}
+
+\section{The Exceptional Families $E_6(q)$ and ${}^2E_6(q)$}\label{sec:E6}
+
+Let $q$ be an odd prime power, $\varepsilon \in \{+1, -1\}$, $\mathbf{G}$ simply connected of type $E_6$, $G = \mathbf{G}^F = E_6^\varepsilon(q)_{\mathrm{sc}}$, and $S = G/Z(G)$ the simple group (where $|Z(G)| = (3, q-\varepsilon)$ is odd).
+
+\begin{proposition}\label{prop:E6}
+Theorem~\ref{thm:main} holds for $S = E_6^\varepsilon(q)$ ($q$ odd).
+\end{proposition}
+
+\begin{proof}
+Let $\chi \in \Irr_{2'}(S)$ (inflated to $G$ with $Z(G) \le \ker\chi$) and let $1 \neq g \in O(C_S(P))$ (the case $g_{2'} = 1$ follows from Lemma~\ref{lem:2adic}). By Kondrat'ev--Mazurov~\cite{KM03} and Malle~\cite[Prop.~3.2, Table~1]{Malle19}, the unique $2$-central involution $t \in Z(P)$ has centralizer $L = C_{\mathbf{G}}(t)^F = {}^\varepsilon D_5(q) \cdot T_1^\varepsilon$, an $F$-stable Levi subgroup of type $D_5$ with $|W(E_6):W(D_5)| = 27$ (odd), and $O(C_S(P)) \cong C_{(q-\varepsilon)_{2'}/(3, q-\varepsilon)_{2'}}$ lifts into $Z(L)^F \setminus Z(G)$. Because the deleted node of the $E_6$ Dynkin diagram is minuscule and $\mathbf{G}$ is simply connected, every lift $\hat{g} \in Z(L)^F \setminus Z(G)$ satisfies $C_{\mathbf{G}}(\hat{g}) = \mathbf{L}$.
+
+By Malle~\cite[Table~1, Thm.~3.4]{Malle19}, every $2$-central semisimple element $s \in G^* = E_6^\varepsilon(q)_{\mathrm{ad}}$ has connected centralizer $C_{G^*}(s) \in \{G^*, L^*\}$, where $L^* = {}^\varepsilon D_5(q) \cdot T_1^{\varepsilon*}$. Thus $\chi \in \mathcal{E}(G, s)$ falls into one of two cases.
+
+\smallskip
+\noindent\emph{Case 1: Unipotent characters ($s = 1$).}
+Of the $30$ unipotent characters of $E_6^\varepsilon(q)$~\cite[\S13.9]{Carter}, direct $2$-adic valuation of their degree polynomials shows that none of the cuspidal or $D_4$-series characters have odd degree, and there are exactly $8$ odd-degree unipotent characters (all in the principal series for $E_6(q)$, and their Ennola duals for ${}^2E_6(q)$): $\phi_{1,0}$, $\phi_{1,36}$, $\phi_{81,6}$, $\phi_{81,10}$, $\phi_{15,4}$, $\phi_{15,5}$, $\phi_{15,16}$, $\phi_{15,17}$. By the Deligne--Lusztig character formula, $\chi(\hat{g}) = \pm ({}^*R_L^G(\chi))(1)$.
+
+In $W(E_6)$, exact restriction of the $8$ odd-degree irreducible characters to $W(D_5)$ yields:
+\[
+1 \mapsto 1, \qquad 15 \mapsto 5 + 10, \qquad 81 \mapsto 15 + 6 + 10 + 10 + 20 + 20.
+\]
+In particular, every odd-degree $\eta \in \Irr_{2'}(W(E_6))$ restricts to a sum with \emph{exactly one} odd-degree constituent in $\Irr(W(D_5))$. By Lusztig's symbol degree formula~\cite[\S13.8]{Carter}, every one of the $18$ principal-series unipotent characters $\rho_\psi$ of $D_5(q)$ and ${}^2D_5(q)$ satisfies $\deg(\rho_\psi)(\varepsilon q) \equiv \psi(1) \pmod 2$ for all odd $q$, while the two $D_4$-series unipotent characters of ${}^\varepsilon D_5(q)$ have even degree (divisible by $(q-\varepsilon)^4/2$). For $E_6(q)$, Harish-Chandra restriction (Howlett--Lehrer) gives
+\[
+({}^*R_L^G(\chi_\eta))(1) = \sum_{\psi \in \Irr(W(D_5))} \langle \Res_{W(D_5)}^{W(E_6)}(\eta), \psi \rangle\,\deg(\rho_\psi)(q) \equiv \eta(1) \equiv 1 \pmod 2.
+\]
+By Ennola duality for Deligne--Lusztig restriction of unipotent characters~\cite{BMM93}, the same congruence $({}^*R_L^G(\chi))(1) \equiv 1 \pmod 2$ holds for ${}^2E_6(q)$. Hence $\chi(\hat{g})$ is odd, so $\chi(g) \neq 0$.
+
+\smallskip
+\noindent\emph{Case 2: Non-unipotent characters ($1 \neq s \in Z(L^*)^F$, $C_{G^*}(s) = L^*$).}
+By Lusztig's Jordan decomposition, $\chi = \pm R_L^G(\hat{s} \cdot \psi)$, where $\hat{s} \in \Irr(L^F)$ is a linear character corresponding to $s$ and $\psi \in \Irr_{2'}(L^F)$ is an odd-degree unipotent character. Applying the Deligne--Lusztig character formula and the Bonnaf\'e--Michel Mackey formula~\cite{BM11} (valid for all odd $q \ge 3$):
+\[
+\chi(\hat{g}) = \pm \sum_{x \in L^F \backslash \mathcal{S}(L,L)^F / L^F} \left(R_{M_x}^L \circ {}^*R_{M_x}^{{}^x L}\bigl({}^x(\hat{s}\cdot\psi)\bigr)\right)(\hat{g}),
+\]
+where $M_x := L \cap {}^x L$. In $W(E_6)$, the longest element acts as $-\tau$ (swapping the two $D_5$ subsystems), so $N_{W(E_6)}(W(D_5)) = W(D_5)$, whence $N_{G^F}(L^F) = L^F$. The three double cosets of $W(D_5)$ in $W(E_6)$ correspond to the $W(D_5)$-orbits $\mathbf{27} = \mathbf{1} + \mathbf{10} + \mathbf{16}$ on the minuscule weights; thus for $x \notin L^F$, $M_x$ is a proper $F$-stable Levi subgroup of $L$ of semisimple type $D_4$ or $A_4$.
+
+Direct $2$-adic valuation of the order formulas shows that every such intersection $M_x$ has strictly even index $|L^F : M_x^F|_{r'}$:
+\begin{itemize}
+\item Type $D_4$: $M_x \cong {}^\delta D_4(q) \cdot \SO_2^{\varepsilon\delta}(q) \cdot T_1^\varepsilon$ ($\delta \in \{\pm 1\}$) has $v_2(|L^F : M_x^F|_{r'}) = 1$ (for $\delta = +1$) or $2v_2(q-\varepsilon) + 1 \ge 3$ (for $\delta = -1$).
+\item Type $A_4$: $M_x \cong \GL_5^\varepsilon(q) \cdot T_1^\varepsilon$ has $v_2(|L^F : M_x^F|_{r'}) \ge 4$.
+\end{itemize}
+Since $\hat{g} \in Z(L)^F \le Z(M_x)^F$, each irreducible constituent $\eta$ of ${}^*R_{M_x}^{{}^x L}({}^x(\hat{s}\cdot\psi))$ satisfies $(R_{M_x}^L(\eta))(\hat{g}) = \pm \omega_\eta(\hat{g})\,|L^F : M_x^F|_{r'}\,\eta(1) \equiv 0 \pmod{\mathfrak{p}}$. Therefore every $x \notin L^F$ term vanishes modulo $\mathfrak{p}$, leaving only the identity double coset $x = 1$:
+\[
+\chi(\hat{g}) \equiv \pm (\hat{s} \cdot \psi)(\hat{g}) = \pm \hat{s}(\hat{g})\,\psi(1) \equiv \hat{s}(\hat{g}) \pmod{\mathfrak{p}}.
+\]
+As $\hat{s}(\hat{g})$ is a root of unity, $\chi(\hat{g}) \not\equiv 0 \pmod{\mathfrak{p}}$, and thus $\chi(g) \neq 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Abelian simple groups are immediate. For non-abelian finite simple groups, combine Lemma~\ref{lem:2adic}, Proposition~\ref{prop:cfsg}, Proposition~\ref{prop:linear}, and Proposition~\ref{prop:E6}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BM11}
+C.~Bonnaf\'e and J.~Michel,
+\emph{Computational proof of the Mackey formula for $q > 2$},
+J.~Algebra \textbf{327} (2011), no.~1, 506--526.
+
+\bibitem{BMM93}
+M.~Brou\'e, G.~Malle, and J.~Michel,
+\emph{Generic blocks of finite reductive groups},
+Ast\'erisque \textbf{212} (1993), 7--92.
+
+\bibitem{BG22}
+T.~C.~Burness and R.~M.~Guralnick,
+\emph{Strongly real elements in finite simple groups},
+arXiv:2204.04311v2 (2022).
+
+\bibitem{Carter}
+R.~W.~Carter,
+\emph{Finite Groups of Lie Type: Conjugacy Classes and Complex Characters},
+John Wiley \& Sons, 1985 (reprinted 1993).
+
+\bibitem{CarterFong}
+R.~Carter and P.~Fong,
+\emph{The Sylow $2$-subgroups of the finite classical groups},
+J.~Algebra \textbf{1} (1964), 139--151.
+
+\bibitem{FS82}
+P.~Fong and B.~Srinivasan,
+\emph{The blocks of finite general linear and unitary groups},
+Invent. Math. \textbf{69} (1982), 109--153.
+
+\bibitem{Kourovka}
+E.~I.~Khukhro and V.~D.~Mazurov (eds.),
+\emph{Unsolved Problems in Group Theory. The Kourovka Notebook},
+21st ed., Novosibirsk, 2026 (arXiv:1401.0300v52).
+
+\bibitem{KM01}
+A.~S.~Kondrat'ev and V.~D.~Mazurov,
+\emph{$2$-signalizers and normalizers of Sylow $2$-subgroups in finite simple groups},
+in: Groups St Andrews 2001 in Oxford, London Math. Soc. Lecture Note Ser. \textbf{305}, Cambridge Univ. Press, 2003, pp.~586--596.
+
+\bibitem{KM03}
+A.~S.~Kondrat'ev and V.~D.~Mazurov,
+\emph{$2$-signalizers of finite simple groups},
+Algebra and Logic \textbf{42} (2003), no.~5, 333--348.
+
+\bibitem{Kon05}
+A.~S.~Kondrat'ev,
+\emph{Normalizers of the Sylow $2$-subgroups in finite simple groups},
+Math. Notes \textbf{78} (2005), no.~3, 338--346.
+
+\bibitem{Malle19}
+G.~Malle,
+\emph{The Navarro--Tiep Galois conjecture for $p = 2$},
+Arch. Math. \textbf{112} (2019), 449--457.
+
+\end{thebibliography}
+
+\end{document}
