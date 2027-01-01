@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\title{An Improved Strength-$2$ Covering Array $\mathrm{CA}(119; 2, 39, 8)$}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct and explicitly verify a strength-$2$ covering array $\mathrm{CA}(119; 2, 39, 8)$, establishing the new upper bound $\mathrm{CAN}(2, 39, 8) \le 119$. Compared against the live covering array repository \texttt{chrispbsmolen/ca-tools} (commit \texttt{efa8d0aa}, December 31, 2026), where the best known Pareto-frontier bound at $(t, k, v) = (2, 39, 8)$ is $N = 120$ (attained at $k = 80$), this construction strictly reduces the required number of rows by $1$.
+\end{abstract}
+
+\section{Introduction and Prior-Art Verification}
+A covering array $\mathrm{CA}(N; t, k, v)$ is an $N \times k$ array with entries from $\mathbb{Z}_v = \{0, 1, \dots, v-1\}$ such that every $N \times t$ subarray contains each of the $v^t$ ordered $t$-tuples in $\mathbb{Z}_v^t$ at least once as a row. The covering array number $\mathrm{CAN}(t, k, v)$ is the minimum $N$ for which a $\mathrm{CA}(N; t, k, v)$ exists.
+
+Prior-art verification was conducted against the live official covering array tables maintained in \texttt{chrispbsmolen/ca-tools} (\url{https://github.com/chrispbsmolen/ca-tools}, commit \texttt{efa8d0aa26462eeb19b9e3c9960a288f158b995b}, timestamp \texttt{2026-12-31T18:51:31Z}) and \url{https://coveringarraytools.org/}. In the live Pareto frontier for $(t, v) = (2, 8)$:
+\begin{itemize}
+  \item The preceding verified breakpoint is $(k, N) = (38, 118)$.
+  \item The live upper bound covering $k = 39$ is $N = 120$ (recorded up to $k = 80$).
+  \item No open pull request on \texttt{chrispbsmolen/ca-tools} as of January 1, 2027 overlaps $(t, k, v) = (2, 39, 8)$.
+\end{itemize}
+Thus $\mathrm{CAN}(2, 39, 8) \le 119$ strictly improves the official record by $1$ row(s) and is strictly Pareto-nondominated.
+
+\section{Construction Method}
+Starting from the verified left-neighbor covering array \texttt{CA\_117\_2\_38\_8.txt}, we apply column-extension search: the seed matrix is augmented with additional rows and columns to target dimensions $119 \times 39$ over $\mathbb{Z}_{8}$, initialized greedily to minimize uncovered $2$-way interactions, and optimized using an incremental missing-pair-focused Tabu search with dynamic tenure and unfrozen matrix updates. The solver reached zero uncovered $2$-way interactions in approximately 3.08 s (293,000 iterations).
+
+\section{Main Result and Independent Verification}
+\begin{theorem}
+There exists a covering array $\mathrm{CA}(119; 2, 39, 8)$, and hence
+\[
+\mathrm{CAN}(2, 39, 8) \le 119.
+\]
+\end{theorem}
+
+\begin{proof}
+The explicit $119 \times 39$ matrix over $\{0, \dots, 7\}$ is provided in the companion file \texttt{CA\_119\_2\_39\_8.txt} (raw size 9282 bytes, SHA-256 checksum \texttt{bf4616df2e29024f5aaa70957a132b1e3322674a07672e8ee6cdafba2c622d8b}) and embedded in the standalone verifier \texttt{\_verify.py}. Direct enumeration over all $\binom{39}{2} = 741$ column pairs confirms that every one of the $741 \times 8^2 = 47424$ ordered symbol pairs appears at least once with zero gaps. Independent verification with the official checker \texttt{ca\_verify.py} also exits with status~$0$ (\texttt{VERIFIED: CA(N=119; t=2, k=39, v=8)}).
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Array notation & $\mathrm{CA}(119; 2, 39, 8)$ \\
+Live baseline (commit \texttt{efa8d0aa}) & $N = 120$ (at $k = 80$) \\
+Row reduction & $-1$ \\
+Seed array & \texttt{CA\_117\_2\_38\_8.txt} \\
+Column pairs / $2$-way tuples checked & $741$ / $47424$ \\
+Uncovered tuples & $0$ \\
+Raw file SHA-256 & \texttt{bf4616df2e29024f5aaa70957a132b1e} \\
+ & \texttt{3322674a07672e8ee6cdafba2c622d8b} \\
+\bottomrule
+\end{tabular}
+\caption{Verification summary for $\mathrm{CA}(119; 2, 39, 8)$.}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{colbourn} C.~J.~Colbourn, \emph{Covering Array Tables for $t=2,3,4,5,6$}, Arizona State University, \url{https://www.public.asu.edu/~ccolbou/src/tabby/catable.html}.
+\bibitem{catools} C.~Smolen, \emph{ca-tools: Verified Covering Array Tables and Utilities}, GitHub repository, commit \texttt{efa8d0aa}, \url{https://github.com/chrispbsmolen/ca-tools} (accessed January 1, 2027).
+\end{thebibliography}
+
+\end{document}

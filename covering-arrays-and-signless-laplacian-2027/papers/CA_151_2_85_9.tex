@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\title{An Improved Strength-$2$ Covering Array $\mathrm{CA}(151; 2, 85, 9)$}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct and explicitly verify a strength-$2$ covering array $\mathrm{CA}(151; 2, 85, 9)$, establishing the new upper bound $\mathrm{CAN}(2, 85, 9) \le 151$. Compared against the live covering array repository \texttt{chrispbsmolen/ca-tools} (commit \texttt{efa8d0aa}, December 31, 2026), where the best known Pareto-frontier bound at $(t, k, v) = (2, 85, 9)$ is $N = 153$ (attained at $k = 99$), this construction strictly reduces the required number of rows by $2$.
+\end{abstract}
+
+\section{Introduction and Prior-Art Verification}
+A covering array $\mathrm{CA}(N; t, k, v)$ is an $N \times k$ array with entries from $\mathbb{Z}_v = \{0, 1, \dots, v-1\}$ such that every $N \times t$ subarray contains each of the $v^t$ ordered $t$-tuples in $\mathbb{Z}_v^t$ at least once as a row. The covering array number $\mathrm{CAN}(t, k, v)$ is the minimum $N$ for which a $\mathrm{CA}(N; t, k, v)$ exists.
+
+Prior-art verification was conducted against the live official covering array tables maintained in \texttt{chrispbsmolen/ca-tools} (\url{https://github.com/chrispbsmolen/ca-tools}, commit \texttt{efa8d0aa26462eeb19b9e3c9960a288f158b995b}, timestamp \texttt{2026-12-31T18:51:31Z}) and \url{https://coveringarraytools.org/}. In the live Pareto frontier for $(t, v) = (2, 9)$:
+\begin{itemize}
+  \item The preceding verified breakpoint is $(k, N) = (84, 144)$.
+  \item The live upper bound covering $k = 85$ is $N = 153$ (recorded up to $k = 99$).
+  \item No open pull request on \texttt{chrispbsmolen/ca-tools} as of January 1, 2027 overlaps $(t, k, v) = (2, 85, 9)$.
+\end{itemize}
+Thus $\mathrm{CAN}(2, 85, 9) \le 151$ strictly improves the official record by $2$ row(s) and is strictly Pareto-nondominated.
+
+\section{Construction Method}
+Starting from the verified left-neighbor covering array \texttt{CA\_144\_2\_84\_9.txt}, we apply column-extension search: the seed matrix is augmented with additional rows and columns to target dimensions $151 \times 85$ over $\mathbb{Z}_{9}$, initialized greedily to minimize uncovered $2$-way interactions, and optimized using an incremental missing-pair-focused Tabu search with dynamic tenure and unfrozen matrix updates. The solver reached zero uncovered $2$-way interactions in approximately 2.93 s (120,345 iterations).
+
+\section{Main Result and Independent Verification}
+\begin{theorem}
+There exists a covering array $\mathrm{CA}(151; 2, 85, 9)$, and hence
+\[
+\mathrm{CAN}(2, 85, 9) \le 151.
+\]
+\end{theorem}
+
+\begin{proof}
+The explicit $151 \times 85$ matrix over $\{0, \dots, 8\}$ is provided in the companion file \texttt{CA\_151\_2\_85\_9.txt} (raw size 25670 bytes, SHA-256 checksum \texttt{710835b1a84e11ded9037816cc91ecddbdd4d98f7dc5420b8af60da115d7bffd}) and embedded in the standalone verifier \texttt{\_verify.py}. Direct enumeration over all $\binom{85}{2} = 3570$ column pairs confirms that every one of the $3570 \times 9^2 = 289170$ ordered symbol pairs appears at least once with zero gaps. Independent verification with the official checker \texttt{ca\_verify.py} also exits with status~$0$ (\texttt{VERIFIED: CA(N=151; t=2, k=85, v=9)}).
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Array notation & $\mathrm{CA}(151; 2, 85, 9)$ \\
+Live baseline (commit \texttt{efa8d0aa}) & $N = 153$ (at $k = 99$) \\
+Row reduction & $-2$ \\
+Seed array & \texttt{CA\_144\_2\_84\_9.txt} \\
+Column pairs / $2$-way tuples checked & $3570$ / $289170$ \\
+Uncovered tuples & $0$ \\
+Raw file SHA-256 & \texttt{710835b1a84e11ded9037816cc91ecdd} \\
+ & \texttt{bdd4d98f7dc5420b8af60da115d7bffd} \\
+\bottomrule
+\end{tabular}
+\caption{Verification summary for $\mathrm{CA}(151; 2, 85, 9)$.}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{colbourn} C.~J.~Colbourn, \emph{Covering Array Tables for $t=2,3,4,5,6$}, Arizona State University, \url{https://www.public.asu.edu/~ccolbou/src/tabby/catable.html}.
+\bibitem{catools} C.~Smolen, \emph{ca-tools: Verified Covering Array Tables and Utilities}, GitHub repository, commit \texttt{efa8d0aa}, \url{https://github.com/chrispbsmolen/ca-tools} (accessed January 1, 2027).
+\end{thebibliography}
+
+\end{document}

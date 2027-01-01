@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\title{An Improved Strength-$2$ Covering Array $\mathrm{CA}(125; 2, 158, 7)$}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct and explicitly verify a strength-$2$ covering array $\mathrm{CA}(125; 2, 158, 7)$, establishing the new upper bound $\mathrm{CAN}(2, 158, 7) \le 125$. Compared against the live covering array repository \texttt{chrispbsmolen/ca-tools} (commit \texttt{efa8d0aa}, December 31, 2026), where the best known Pareto-frontier bound at $(t, k, v) = (2, 158, 7)$ is $N = 126$ (attained at $k = 164$), this construction strictly reduces the required number of rows by $1$.
+\end{abstract}
+
+\section{Introduction and Prior-Art Verification}
+A covering array $\mathrm{CA}(N; t, k, v)$ is an $N \times k$ array with entries from $\mathbb{Z}_v = \{0, 1, \dots, v-1\}$ such that every $N \times t$ subarray contains each of the $v^t$ ordered $t$-tuples in $\mathbb{Z}_v^t$ at least once as a row. The covering array number $\mathrm{CAN}(t, k, v)$ is the minimum $N$ for which a $\mathrm{CA}(N; t, k, v)$ exists.
+
+Prior-art verification was conducted against the live official covering array tables maintained in \texttt{chrispbsmolen/ca-tools} (\url{https://github.com/chrispbsmolen/ca-tools}, commit \texttt{efa8d0aa26462eeb19b9e3c9960a288f158b995b}, timestamp \texttt{2026-12-31T18:51:31Z}) and \url{https://coveringarraytools.org/}. In the live Pareto frontier for $(t, v) = (2, 7)$:
+\begin{itemize}
+  \item The preceding verified breakpoint is $(k, N) = (155, 123)$.
+  \item The live upper bound covering $k = 158$ is $N = 126$ (recorded up to $k = 164$).
+  \item No open pull request on \texttt{chrispbsmolen/ca-tools} as of January 1, 2027 overlaps $(t, k, v) = (2, 158, 7)$.
+\end{itemize}
+Thus $\mathrm{CAN}(2, 158, 7) \le 125$ strictly improves the official record by $1$ row(s) and is strictly Pareto-nondominated.
+
+\section{Construction Method}
+Starting from the verified left-neighbor covering array \texttt{CA\_123\_2\_155\_7.txt}, we apply column-extension search: the seed matrix is augmented with additional rows and columns to target dimensions $125 \times 158$ over $\mathbb{Z}_{7}$, initialized greedily to minimize uncovered $2$-way interactions, and optimized using an incremental missing-pair-focused Tabu search with dynamic tenure and unfrozen matrix updates. The solver reached zero uncovered $2$-way interactions in approximately 1.57 s (7,102 iterations).
+
+\section{Main Result and Independent Verification}
+\begin{theorem}
+There exists a covering array $\mathrm{CA}(125; 2, 158, 7)$, and hence
+\[
+\mathrm{CAN}(2, 158, 7) \le 125.
+\]
+\end{theorem}
+
+\begin{proof}
+The explicit $125 \times 158$ matrix over $\{0, \dots, 6\}$ is provided in the companion file \texttt{CA\_125\_2\_158\_7.txt} (raw size 39500 bytes, SHA-256 checksum \texttt{e5c5c2aee1986e7a77ac6712b1786b776d704aae77e35d429353b12a8b0a0951}) and embedded in the standalone verifier \texttt{\_verify.py}. Direct enumeration over all $\binom{158}{2} = 12403$ column pairs confirms that every one of the $12403 \times 7^2 = 607747$ ordered symbol pairs appears at least once with zero gaps. Independent verification with the official checker \texttt{ca\_verify.py} also exits with status~$0$ (\texttt{VERIFIED: CA(N=125; t=2, k=158, v=7)}).
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Array notation & $\mathrm{CA}(125; 2, 158, 7)$ \\
+Live baseline (commit \texttt{efa8d0aa}) & $N = 126$ (at $k = 164$) \\
+Row reduction & $-1$ \\
+Seed array & \texttt{CA\_123\_2\_155\_7.txt} \\
+Column pairs / $2$-way tuples checked & $12403$ / $607747$ \\
+Uncovered tuples & $0$ \\
+Raw file SHA-256 & \texttt{e5c5c2aee1986e7a77ac6712b1786b77} \\
+ & \texttt{6d704aae77e35d429353b12a8b0a0951} \\
+\bottomrule
+\end{tabular}
+\caption{Verification summary for $\mathrm{CA}(125; 2, 158, 7)$.}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{colbourn} C.~J.~Colbourn, \emph{Covering Array Tables for $t=2,3,4,5,6$}, Arizona State University, \url{https://www.public.asu.edu/~ccolbou/src/tabby/catable.html}.
+\bibitem{catools} C.~Smolen, \emph{ca-tools: Verified Covering Array Tables and Utilities}, GitHub repository, commit \texttt{efa8d0aa}, \url{https://github.com/chrispbsmolen/ca-tools} (accessed January 1, 2027).
+\end{thebibliography}
+
+\end{document}
