@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A New Upper Bound for the Covering Array Number $\mathrm{CAN}(2, 20, 12) \le 220$}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an explicit strength-$2$ covering array $\mathrm{CA(220; 2, 20, 12)}$, establishing the new upper bound $\mathrm{CAN}(2, 20, 12) \le 220$. Relative to the live Covering Array Tables maintained at \texttt{coveringarraytools.org} (snapshot December~30, 2026), this improves the best known bound from $N=221$ to $N=220$ (-1 row). All $\binom{20}{2} \cdot 12^2 = 27,360$ ordered symbol pairs across all column pairs are verified covered with zero missing pairs.
+\end{abstract}
+
+\section{Main Result}
+\begin{definition}
+A covering array $\mathrm{CA}(N; t, k, v)$ is an $N \times k$ array over an alphabet of size $v$ (taken here as $\{0, 1, \dots, 11\}$) such that in every $N \times t$ subarray, each of the $v^t$ ordered $t$-tuples appears in at least one row. The covering array number $\mathrm{CAN}(t, k, v)$ is the minimum $N$ for which a $\mathrm{CA}(N; t, k, v)$ exists.
+\end{definition}
+
+\begin{theorem}
+There exists a strength-$2$ covering array $\mathrm{CA(220; 2, 20, 12)}$, and hence
+\[
+\mathrm{CAN}(2, 20, 12) \le 220.
+\]
+\end{theorem}
+
+\section{Comparison with Live World-Record Frontier}
+Against the live \texttt{ca\_table.csv} repository \cite{SmolenCATools} (accessed January~1, 2027; last updated December~30, 2026):
+\begin{itemize}
+\item \textbf{New Record}: $N = 220$, $t = 2$, $k = 20$, $v = 12$.
+\item \textbf{Previous Best}: Beats live table record $N=221$ ($k=20$, Colbourn S1 / verified Nov~12, 2026 \texttt{CS\_CMMSSY}) by 1 row.
+\item \textbf{Total Required Pairs}: $\binom{20}{2} \cdot 12^2 = 27,360$, with $0$ missing pairs.
+\end{itemize}
+
+\section{Construction and Verification Certificate}
+\textbf{Construction Method.} Direct row-deletion and zero-missing-pair repair from the live verified array $\mathrm{CA}(221; 2, 20, 12)$ using conflict-directed simulated annealing.
+
+\medskip
+\noindent\textbf{Independent Verification Certificate.} The explicit $N \times k$ array is archived as \texttt{CA\_220\_2\_20\_12.txt} and independently audited by the standalone Python script \texttt{verify\_ca\_220\_2\_20\_12.py}:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Parameter / Audit Field & Verified Value \\
+\midrule
+Dimensions ($N \times k$) & $220 \times 20$ \\
+Alphabet & $\{0, 1, \dots, 11\}$ ($v = 12$) \\
+Covered Ordered Pairs & $27,360 / 27,360$ (missing $= 0$) \\
+Array File SHA-256 & \texttt{\small 2626a239eb2223d8d3c2eca9533bdf26} \\
+                   & \texttt{\small d51499b254c07c0f90e701a9309b3ff6} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{SmolenCATools}
+C.~P.~B.~Smolen,
+\emph{Covering Array Tools and Live Covering Array Tables},
+\url{https://coveringarraytools.org/} and \url{https://github.com/chrispbsmolen/ca-tools} (accessed January 1, 2027).
+\end{thebibliography}
+\end{document}

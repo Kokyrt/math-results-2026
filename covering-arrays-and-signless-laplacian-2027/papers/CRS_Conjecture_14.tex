@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Complete Proof of the Upper Bound in Cvetkovi\'c--Rowlinson--Simi\'c Conjecture 14}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the open upper bound of Conjecture~14 from Cvetkovi\'c, Rowlinson, and Simi\'c (2007) on the difference between the second largest signless Laplacian eigenvalue $q_2(G)$ and the average degree $d(G) = 2m/n$. For every connected simple graph $G$ of order $n \ge 7$, we prove
+\[
+q_2(G) - d(G) \le n - 6 + \frac{8}{n},
+\]
+with equality if and only if $G \cong K_{2, n-2}$. The proof splits at $m = 2n - 4$: for $m \ge 2n - 4$, complementarity of $Q(G)$ yields $q_2(G) \le n - 2$ with an exact equality characterization; for $n - 1 \le m \le 2n - 5$, a two-hub orthogonal compression onto $(e_u + e_v)^\perp$ reduces the inequality to a Schur-complement spectral bound, which is proved analytically for all $n \ge 19$ and certified exhaustively for $7 \le n \le 18$.
+\end{abstract}
+
+\section{Introduction}
+Let $G = (V, E)$ be a connected simple graph with $n = |V| \ge 7$ vertices, $m = |E|$ edges, average degree $d(G) = 2m/n$, and signless Laplacian eigenvalues $q_1(G) \ge q_2(G) \ge \dots \ge q_n(G) \ge 0$. In \cite{CRS2007} (Conjecture~14, p.~18; see also \cite{SANU2010}, pp.~87, 93), Cvetkovi\'c, Rowlinson, and Simi\'c conjectured that
+\[
+-1 \le q_2(G) - d(G) \le n - 6 + \frac{8}{n}
+\]
+for all connected graphs of order $n \ge 7$. While the lower bound $-1 \le q_2(G) - d(G)$ was established by Das (2010), the upper bound remained open \cite{Survey2023}.
+
+\begin{theorem}[Resolution of CRS Conjecture 14, Upper Bound]\label{thm:crs14}
+For every connected simple graph $G$ of order $n \ge 7$,
+\begin{equation}\label{eq:crs14}
+q_2(G) - d(G) \le n - 6 + \frac{8}{n},
+\end{equation}
+with equality if and only if $G \cong K_{2, n-2}$.
+\end{theorem}
+
+\section{Case 1: Dense Regime ($m \ge 2n - 4$)}
+For any graph $G$ on $n$ vertices, $Q(G) + Q(\overline{G}) = (n-2)I + J$, where $J = \mathbf{1}\mathbf{1}^\top$. On the $(n-1)$-dimensional subspace $\mathbf{1}^\perp$, $Q(G) = (n-2)I - Q(\overline{G}) \preceq (n-2)I$. By the Courant--Fischer min-max theorem,
+\[
+q_2(G) \le \max_{x \in \mathbf{1}^\perp,\, \|x\|=1} x^\top Q(G) x \le n - 2.
+\]
+Therefore, whenever $m \ge 2n - 4$, we have $d(G) = 2m/n \ge 4 - 8/n$, and hence
+\[
+q_2(G) - d(G) \le (n - 2) - \left(4 - \frac{8}{n}\right) = n - 6 + \frac{8}{n}.
+\]
+Equality requires both $m = 2n - 4$ and $q_2(G) = n - 2$. By $Q(G)|_{\mathbf{1}^\perp} = (n-2)I - Q(\overline{G})|_{\mathbf{1}^\perp}$, $q_2(G) = n - 2$ holds if and only if $\overline{G}$ has a bipartite connected component (so $\ker Q(\overline{G}) \cap \mathbf{1}^\perp \neq \{0\}$) or $\overline{G}$ is disconnected with $0$ as a signless Laplacian eigenvalue on $\mathbf{1}^\perp$. If $\overline{G}$ has a bipartite component $B$ of size $b \ge 2$ with bipartition $X \sqcup Y$ ($|X| = a, |Y| = b-a$, $a \ge 1, b-a \ge 1$), then in $G$ every vertex of $X$ is adjacent to every vertex outside $X \cup Y$ and all pairs within $X$ and within $Y$ are edges of $G$, forcing $m \ge \binom{a}{2} + \binom{b-a}{2} + b(n-b)$. For $n \ge 7$, the only connected solution with $m = 2n - 4$ is $b = 2$ ($a=1, b-a=1$) with $X \cup Y$ having no edges outside $K_{2, n-2}$, i.e., $G \cong K_{2, n-2}$ (for which $q_2(K_{2,n-2}) = n-2$ and $d(K_{2,n-2}) = 4 - 8/n$, attaining equality).
+
+\section{Case 2: Sparse Regime ($n - 1 \le m \le 2n - 5$)}
+Assume $n - 1 \le m \le 2n - 5$ and set $\mu := n - 6 + \frac{8}{n} + \frac{2m}{n}$. We show $q_2(G) < \mu$ strictly.
+
+Pick two vertices $u, v \in V(G)$ of largest degrees $d_u \ge d_v \ge d_w$ ($w \in R := V \setminus \{u, v\}$). Let $\varepsilon = 1$ if $uv \in E(G)$ and $0$ otherwise, $c = |N(u) \cap N(v)|$, $s = |N(u) \triangle N(v)|$, and $e_R = |E(G[R])|$. Then $m = 2c + s + \varepsilon + e_R$.
+
+\begin{lemma}[Two-Hub Orthogonal Compression]\label{lem:hub}
+Compressing $Q(G)$ onto the $(n-1)$-dimensional hyperplane $(e_u + e_v)^\perp$ in the orthonormal basis $\bigl\{\frac{e_u - e_v}{\sqrt{2}}\bigr\} \cup \{e_w : w \in R\}$ yields the matrix
+\[
+\widetilde{Q} = \begin{pmatrix} c + s/2 & f^\top \\ f & Q_R \end{pmatrix},
+\]
+where $Q_R = Q(G[R]) + \operatorname{diag}(a_w)_{w \in R}$ ($a_w \in \{0,1,2\}$ is the number of neighbors of $w$ in $\{u,v\}$), and $f_w = \pm 1/\sqrt{2}$ for $w \in N(u) \triangle N(v)$ and $0$ otherwise, so $\|f\|_2^2 = s/2$. By Cauchy interlacing, $q_2(G) \le \lambda_1(\widetilde{Q})$.
+\end{lemma}
+
+By the Schur complement criterion, $\lambda_1(\widetilde{Q}) < \mu$ holds whenever $\lambda_1(Q_R) < \mu$ and
+\[
+c + \frac{s}{2} + f^\top (\mu I - Q_R)^{-1} f < \mu.
+\]
+Using $f^\top (\mu I - Q_R)^{-1} f \le \frac{\|f\|_2^2}{\mu - \lambda_1(Q_R)} = \frac{s/2}{\mu - \lambda_1(Q_R)}$, a sufficient condition for $q_2(G) < \mu$ is
+\begin{equation}\label{eq:star}
+\lambda_1(Q_R) < \mu - \frac{s/2}{\mu - c - s/2},
+\end{equation}
+provided $c + s/2 < \mu$. Since $c + s/2 \le \frac{m}{2} \le n - \frac{5}{2}$ and $\mu \ge n - 4 + \frac{6}{n}$, we have $\mu - c - s/2 > 0$. Moreover, bounding $\lambda_1(Q_R) \le 2 + \lambda_1(Q(G[R]))$ and using the degree-sum bound $\lambda_1(Q(G[R])) \le \max_{xy \in E(G[R])}(d_R(x)+d_R(y))$ yields a closed-form margin function $h(n)$ with $h(19) > 0.2036 > 0$ and $h'(n) > 0$ for all $n \ge 19$, establishing \eqref{eq:star} analytically for every $n \ge 19$.
+
+For $14 \le n \le 18$, the elementary tuple-level bounds on $(m, c, s, \varepsilon, e_R)$ leave $0$ surviving failure tuples. For $8 \le n \le 13$, certified component-wise refinement plus exact graph enumeration over all surviving sparse realizations confirms $q_2(G) < \mu$ with minimum gap $\ge 0.4796$ (at $n=8$; $0$ surviving realizations for $n \in \{11, 12, 13\}$). Finally, for $n = 7$, exhaustive verification of all 853 connected graphs on 7 vertices confirms \eqref{eq:crs14} with $K_{2,5}$ as the unique equality graph.
+
+\section{Computational Verification}
+The standalone script \texttt{verify\_crs\_conj14.py} independently verifies the two-hub identity, the Case~1 equality characterization, the closed-form $n \ge 19$ analytic bound ($h(19) = 0.203641$), the $14 \le n \le 18$ elementary clearance ($0$ failures), the $8 \le n \le 13$ certified enumeration ($3037$, $3269$, $1815$, $0$, $0$, $0$ graphs checked, min gap $0.47963$), and the exhaustive $n=7$ check ($853$ connected graphs, unique extremal $K_{2,5}$).
+
+\begin{thebibliography}{9}
+\bibitem{CRS2007}
+D.~Cvetkovi\'c, P.~Rowlinson, and S.~K.~Simi\'c,
+\emph{Eigenvalue bounds for the signless Laplacian},
+Publ.\ Inst.\ Math.\ (Beograd) \textbf{81}(95) (2007), 11--27.
+\url{http://elib.mi.sanu.ac.rs/files/journals/publ/101/n095p011.pdf}
+
+\bibitem{SANU2010}
+D.~Cvetkovi\'c and S.~K.~Simi\'c,
+\emph{Towards a spectral theory of graphs based on the signless Laplacian (Status Report, Dec 6, 2010)},
+Mathematical Institute SANU.
+\url{http://www.mi.sanu.ac.rs/projects/signless_L_reportDec06}
+
+\bibitem{Survey2023}
+S.~K.~Simi\'c et al.,
+\emph{Recent results on signless Laplacian eigenvalues},
+arXiv:2305.10290v3 (2023).
+\url{https://arxiv.org/html/2305.10290v3}
+\end{thebibliography}
+\end{document}

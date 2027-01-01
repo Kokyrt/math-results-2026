@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A New Upper Bound for the Covering Array Number $\mathrm{CAN}(2, 195, 6) \le 97$}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an explicit strength-$2$ covering array $\mathrm{CA(97; 2, 195, 6)}$, establishing the new upper bound $\mathrm{CAN}(2, 195, 6) \le 97$. Relative to the live Covering Array Tables maintained at \texttt{coveringarraytools.org} (snapshot December~30, 2026), this improves the best known bound from $N=98$ to $N=97$ (-1 row). All $\binom{195}{2} \cdot 6^2 = 680,940$ ordered symbol pairs across all column pairs are verified covered with zero missing pairs.
+\end{abstract}
+
+\section{Main Result}
+\begin{definition}
+A covering array $\mathrm{CA}(N; t, k, v)$ is an $N \times k$ array over an alphabet of size $v$ (taken here as $\{0, 1, \dots, 5\}$) such that in every $N \times t$ subarray, each of the $v^t$ ordered $t$-tuples appears in at least one row. The covering array number $\mathrm{CAN}(t, k, v)$ is the minimum $N$ for which a $\mathrm{CA}(N; t, k, v)$ exists.
+\end{definition}
+
+\begin{theorem}
+There exists a strength-$2$ covering array $\mathrm{CA(97; 2, 195, 6)}$, and hence
+\[
+\mathrm{CAN}(2, 195, 6) \le 97.
+\]
+\end{theorem}
+
+\section{Comparison with Live World-Record Frontier}
+Against the live \texttt{ca\_table.csv} repository \cite{SmolenCATools} (accessed January~1, 2027; last updated December~30, 2026):
+\begin{itemize}
+\item \textbf{New Record}: $N = 97$, $t = 2$, $k = 195$, $v = 6$.
+\item \textbf{Previous Best}: Beats live table record $N=98$ ($k=202$, PR~\#447, Dec~29, 2026, M.~Mohamed) by 1 row for $k \in [193, 195]$.
+\item \textbf{Total Required Pairs}: $\binom{195}{2} \cdot 6^2 = 680,940$, with $0$ missing pairs.
+\end{itemize}
+
+\section{Construction and Verification Certificate}
+\textbf{Construction Method.} Three-column extension ($+3$ columns) from the live verified seed $\mathrm{CA}(97; 2, 192, 6)$ via fast incremental pair-coverage simulated annealing.
+
+\medskip
+\noindent\textbf{Independent Verification Certificate.} The explicit $N \times k$ array is archived as \texttt{CA\_97\_2\_195\_6.txt} and independently audited by the standalone Python script \texttt{verify\_ca\_97\_2\_195\_6.py}:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Parameter / Audit Field & Verified Value \\
+\midrule
+Dimensions ($N \times k$) & $97 \times 195$ \\
+Alphabet & $\{0, 1, \dots, 5\}$ ($v = 6$) \\
+Covered Ordered Pairs & $680,940 / 680,940$ (missing $= 0$) \\
+Array File SHA-256 & \texttt{\small 8688d2cc852f6499b964e6d598fdae02} \\
+                   & \texttt{\small 98a0421da6c158a2ff8dc259d6072427} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{SmolenCATools}
+C.~P.~B.~Smolen,
+\emph{Covering Array Tools and Live Covering Array Tables},
+\url{https://coveringarraytools.org/} and \url{https://github.com/chrispbsmolen/ca-tools} (accessed January 1, 2027).
+\end{thebibliography}
+\end{document}

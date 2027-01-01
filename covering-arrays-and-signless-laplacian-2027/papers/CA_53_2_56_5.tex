@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A New Upper Bound for the Covering Array Number $\mathrm{CAN}(2, 56, 5) \le 53$}
+\author{K. Itsuwa}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an explicit strength-$2$ covering array $\mathrm{CA(53; 2, 56, 5)}$, establishing the new upper bound $\mathrm{CAN}(2, 56, 5) \le 53$. Relative to the live Covering Array Tables maintained at \texttt{coveringarraytools.org} (snapshot December~30, 2026), this improves the best known bound from $N=55$ to $N=53$ (-2 rows). All $\binom{56}{2} \cdot 5^2 = 38,500$ ordered symbol pairs across all column pairs are verified covered with zero missing pairs.
+\end{abstract}
+
+\section{Main Result}
+\begin{definition}
+A covering array $\mathrm{CA}(N; t, k, v)$ is an $N \times k$ array over an alphabet of size $v$ (taken here as $\{0, 1, \dots, 4\}$) such that in every $N \times t$ subarray, each of the $v^t$ ordered $t$-tuples appears in at least one row. The covering array number $\mathrm{CAN}(t, k, v)$ is the minimum $N$ for which a $\mathrm{CA}(N; t, k, v)$ exists.
+\end{definition}
+
+\begin{theorem}
+There exists a strength-$2$ covering array $\mathrm{CA(53; 2, 56, 5)}$, and hence
+\[
+\mathrm{CAN}(2, 56, 5) \le 53.
+\]
+\end{theorem}
+
+\section{Comparison with Live World-Record Frontier}
+Against the live \texttt{ca\_table.csv} repository \cite{SmolenCATools} (accessed January~1, 2027; last updated December~30, 2026):
+\begin{itemize}
+\item \textbf{New Record}: $N = 53$, $t = 2$, $k = 56$, $v = 5$.
+\item \textbf{Previous Best}: Beats live table record $N=55$ ($k=56$) by 2 rows, and beats $N=54$ ($k=55$, PR~\#214, Dec~8, 2026) by 1 row.
+\item \textbf{Total Required Pairs}: $\binom{56}{2} \cdot 5^2 = 38,500$, with $0$ missing pairs.
+\end{itemize}
+
+\section{Construction and Verification Certificate}
+\textbf{Construction Method.} Row-deletion and tabu-guided simulated annealing starting from the live $N=54, k=55$ frontier array, followed by column extension to $k=56$ at $N=53$.
+
+\medskip
+\noindent\textbf{Independent Verification Certificate.} The explicit $N \times k$ array is archived as \texttt{CA\_53\_2\_56\_5.txt} and independently audited by the standalone Python script \texttt{verify\_ca\_53\_2\_56\_5.py}:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Parameter / Audit Field & Verified Value \\
+\midrule
+Dimensions ($N \times k$) & $53 \times 56$ \\
+Alphabet & $\{0, 1, \dots, 4\}$ ($v = 5$) \\
+Covered Ordered Pairs & $38,500 / 38,500$ (missing $= 0$) \\
+Array File SHA-256 & \texttt{\small 98c607546d35dab932a347d55d89721e} \\
+                   & \texttt{\small 8dfbd274d509e393d5d261463b24ce29} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{SmolenCATools}
+C.~P.~B.~Smolen,
+\emph{Covering Array Tools and Live Covering Array Tables},
+\url{https://coveringarraytools.org/} and \url{https://github.com/chrispbsmolen/ca-tools} (accessed January 1, 2027).
+\end{thebibliography}
+\end{document}
