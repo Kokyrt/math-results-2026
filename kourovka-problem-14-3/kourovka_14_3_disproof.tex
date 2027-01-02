@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ZG}{\Z G}
+\newcommand{\Zcal}{\mathcal{Z}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Irr}{\operatorname{Irr}}
+
+\title[Counterexample to Kourovka Problem 14.3]{A Counterexample to Aleev's Question on Central Units of Integral Group Rings (Kourovka Notebook Problem 14.3)}
+
+\author{K. Itsuwa}
+\date{January 2, 2027}
+
+\begin{document}
+
+\begin{abstract}
+Problem 14.3 of the Kourovka Notebook, posed by R.~Zh.~Aleev in 1999, asks whether every central unit of the integral group ring $\ZG$ of a finite group $G$ is a product of a central element of $G$ and a symmetric central unit (i.e., a unit fixed by the canonical involution $g \mapsto g^{-1}$). We answer this question in the negative by constructing an explicit finite solvable group $G = \F_{81} \rtimes P$ of order $20{,}736$ and an explicit central unit $u \in \Zcal(\ZG)^\times$ satisfying $u^* = z u$ for the unique central involution $z \in Z(G) \cong C_2$. Since $z \notin Z(G)^2 = \{1\}$, no decomposition $u = c s$ with $c \in Z(G)$ and $s^* = s$ can exist. We also establish a $2$-adic parity obstruction showing that the property holds for every finite group with a normal Sylow $2$-subgroup (in particular, all finite nilpotent groups and all $2$-groups), explaining why a counterexample requires nontrivial $2$-fusion.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a finite group, $\ZG$ its integral group ring, and $\Zcal(\ZG)^\times$ the group of central units of $\ZG$. The canonical involution $*$ on $\ZG$ is the $\Z$-linear anti-automorphism defined by
+\[
+\Bigl(\sum_{g \in G} a_g g\Bigr)^* = \sum_{g \in G} a_g g^{-1}.
+\]
+A unit $s \in \Zcal(\ZG)^\times$ is called \emph{symmetric} if $s^* = s$. By a classical theorem of Berman and Higman (see also \cite[Theorem~13(ii)]{BakshiMaheshwaryPassi} and \cite{PolcinoMiliesSehgal}; in particular $u^* u^{-1}$ is a central torsion unit of $\ZG$, hence lies in $\pm Z(G)$), every central unit $u \in \Zcal(\ZG)^\times$ satisfies
+\[
+u^* = \pm z u \quad \text{for a unique } z \in Z(G).
+\]
+Moreover, since $\varepsilon(u^*) = \varepsilon(u) \in \{\pm 1\}$ under the augmentation map $\varepsilon \colon \ZG \to \Z$, the sign must be $+1$, so $u^* = z u$ for a unique $z \in Z(G)$. If $u = c s$ with $c \in Z(G)$ and $s \in \Zcal(\ZG)^\times$ symmetric, then
+\[
+z u = u^* = (c s)^* = s^* c^* = c^{-1} s = c^{-2} u,
+\]
+whence $z = c^{-2} \in Z(G)^2$. Conversely, if $z = c^{-2}$ for some $c \in Z(G)$, then $s := c^{-1} u \in \Zcal(\ZG)^\times$ satisfies $s^* = u^* c = z u c = c^{-1} u = s$, so $u = c s$ is a product of a central group element and a symmetric central unit. Thus:
+
+\begin{lemma}\label{lem:equiv}
+A central unit $u \in \Zcal(\ZG)^\times$ with $u^* = z u$ ($z \in Z(G)$) is a product of an element of $Z(G)$ and a symmetric central unit if and only if $z \in Z(G)^2$.
+\end{lemma}
+
+In 1999, R.~Zh.~Aleev posed the following problem in the 14th edition of the Kourovka Notebook \cite[Problem 14.3]{Kourovka21}:
+
+\medskip
+\noindent\textbf{Problem 14.3 (R.~Zh.~Aleev).} \emph{Is it true that every central unit of the integral group ring of a finite group is a product of a central element of the group and a symmetric central unit?}
+\medskip
+
+The problem remained open through the 21st edition of the Kourovka Notebook (December 2026) \cite{Kourovka21}. By Lemma~\ref{lem:equiv}, answering Problem 14.3 negatively is equivalent to finding a finite group $G$, a central element $z \in Z(G) \setminus Z(G)^2$, and a central unit $u \in \Zcal(\ZG)^\times$ such that $u^* = z u$.
+
+Our main result is an explicit, self-contained counterexample of order $20{,}736$.
+
+\begin{theorem}\label{thm:main}
+Let $P = \langle h, a \mid h^{16} = 1,\; a^{16} = h^8,\; a h a^{-1} = h^3 \rangle$ (a group of order $256$), let $H = \langle h \rangle \cong C_{16}$, and let $z = h^8 \in Z(P)$. Let $V = (\F_{81}, +) \cong C_3^4$, and let $P$ act on $V$ via $\rho \colon P \to \Aut(V)$ with $\rho(h) = \mathrm{id}_V$ and $\rho(a)(v) = \omega v$, where $\omega \in \F_{81}^\times$ has order $16$. Set $G = V \rtimes_\rho P$, a finite solvable group of order $81 \cdot 256 = 20{,}736$. Then:
+\begin{enumerate}
+\item $Z(G) = \langle z \rangle \cong C_2$, so $z \notin Z(G)^2 = \{1\}$.
+\item There exists an explicit central unit $u \in \Zcal(\ZG)^\times$ satisfying $u^* = z u$.
+\end{enumerate}
+Consequently, $u$ is not a product of a central element of $G$ and a symmetric central unit, refuting Kourovka Notebook Problem 14.3.
+\end{theorem}
+
+The construction of $u$ is completely elementary: it combines two explicit $16$-term units $u_+ \in \Z[H]^\times$ and $u_P \in \Zcal(\Z[P])^\times$ with coefficients in $\{-4, -3, -1, 0, 1, 3, 6\}$, lifted via $27$-th powers to congruence modulo $81$ and glued along orthogonal idempotents of $\Q[V]$. Every identity in the proof can be verified directly by hand.
+
+\section{A $2$-adic Necessary Condition}
+
+Before giving the counterexample, we explain why the property holds for finite nilpotent groups and all groups with a normal Sylow $2$-subgroup.
+
+\begin{proposition}\label{prop:parity}
+Let $G$ be a finite group, $z \in Z(G)$, and $u = \sum_{g \in G} a_g g \in \Zcal(\ZG)^\times$ with $u^* = z u$.
+\begin{enumerate}
+\item There exists $g \in G$ such that the conjugacy class $g^G$ has odd size and $z^{-1} g^{-1} \in g^G$.
+\item If a Sylow $2$-subgroup $P$ of $G$ is normal in $G$ (in particular, if $G$ is a $2$-group or nilpotent), then $z \in Z(G)^2$, so every central unit of $\ZG$ is a product of a central element of $G$ and a symmetric central unit.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Comparing coefficients in $u^* = z u$ gives $a_{x^{-1}} = a_{z^{-1} x}$ for all $x \in G$, i.e.\ $a_{z^{-1} g^{-1}} = a_g$ for all $g \in G$. Since $u$ is central, $a_g$ is also constant on $G$-conjugacy classes. Hence $a_g$ is constant on each orbit $\mathcal{O}$ of the group of permutations of $G$ generated by conjugation by $G$ and the involution $\tau(g) = z^{-1} g^{-1}$. Because $\sum_{g \in G} a_g = \varepsilon(u) = \pm 1$ is odd, some orbit $\mathcal{O}$ has odd size (its contribution $|\mathcal{O}| a_g$ to the sum must be odd for some $\mathcal{O}$). But $\mathcal{O}$ is a union of at most two $G$-conjugacy classes, $g^G$ and $\tau(g)^G = (z^{-1} g^{-1})^G$, which have equal size since $\tau$ maps $g^G$ bijectively onto $(z^{-1} g^{-1})^G$ (as $z$ is central). Thus $|\mathcal{O}|$ odd forces $(z^{-1} g^{-1})^G = g^G$ and $|g^G|$ odd.
+
+(2) Now suppose $P \trianglelefteq G$. Choose $g$ as in (1). Since $|G : C_G(g)| = |g^G|$ is odd, $C_G(g)$ contains a Sylow $2$-subgroup of $G$, hence contains $P$ (the unique Sylow $2$-subgroup). Thus $P$ centralizes $g$, and hence also the $2$-part $g_2$ of $g$. Moreover $g_2 \in P$, since $|G : P|$ is odd while $g_2$ is a $2$-element. Therefore $g_2 \in Z(P)$.
+
+Since $z^{-1} g^{-1}$ is $G$-conjugate to $g$, their $2$-parts are $G$-conjugate: for some $x \in G$,
+\[
+x g_2 x^{-1} = z_2^{-1} g_2^{-1},
+\]
+where $z = z_2 z_{2'}$ is the decomposition of $z$ into its $2$-part and $2'$-part. By the Schur--Zassenhaus theorem, $G = P \rtimes K$ with $|K|$ odd. Writing $x = p k$ with $p \in P$, $k \in K$, and noting that $p$ acts trivially on $Z(P)$, we get $k g_2 k^{-1} = z_2^{-1} g_2^{-1}$.
+
+By coprime action of the odd-order group $K$ on the abelian $2$-group $Z(P)$, there is a $K$-invariant decomposition $Z(P) = C_{Z(P)}(K) \times [Z(P), K]$, and $C_{Z(P)}(K) = Z(G)_2$ (the Sylow $2$-subgroup of $Z(G)$). Let $\pi \colon Z(P) \to Z(G)_2$ be the projection. Then $\pi(k g_2 k^{-1}) = \pi(g_2)$, while $\pi(z_2^{-1} g_2^{-1}) = z_2^{-1} \pi(g_2)^{-1}$ since $z_2 \in Z(G)_2$. Hence $\pi(g_2)^2 = z_2^{-1}$, so $z_2 \in (Z(G)_2)^2$. The $2'$-part $z_{2'}$ has odd order, so it is a square in the cyclic group $\langle z_{2'} \rangle \le Z(G)$. Therefore $z = z_2 z_{2'} \in Z(G)^2$, and Lemma~\ref{lem:equiv} completes the proof.
+\end{proof}
+
+\begin{remark}
+The key to the counterexample below is to arrange $z \in Z(P)^2 \setminus Z(G)^2$ for a Sylow $2$-subgroup $P$ that is \emph{not} normal in $G$: in our construction $z = (a^8)^2$ with $a^8 \in Z(P)$, but $a^8 \notin Z(G)$ because $a$ acts nontrivially on the normal $3$-subgroup $V \trianglelefteq G$, and in fact $Z(G) = \langle z \rangle \cong C_2$.
+\end{remark}
+
+\section{The Building-Block Units $u_+$ and $u_P$}
+
+Let
+\[
+P = \langle h, a \mid h^{16} = 1,\; a^{16} = h^8,\; a h a^{-1} = h^3 \rangle.
+\]
+Since $3^4 = 81 \equiv 1 \pmod{16}$, the automorphism $\varphi(h) = h^3$ of $H = \langle h \rangle \cong C_{16}$ has order $4$ and fixes $h^8$. Thus $P$ is a well-defined cyclic extension of $H$ by $C_{16}$ of order $256$, and every element of $P$ is uniquely written as $h^i a^j$ ($0 \le i, j \le 15$). Set $z := h^8 \in Z(P)$. Note that $a h^i a^{-1} = h^i \iff h^{2i} = 1 \iff 8 \mid i$, so
+\begin{equation}\label{eq:HZP}
+H \cap Z(P) = \langle z \rangle \cong C_2.
+\end{equation}
+
+Set $x := h^2$ (order $8$, with $x^4 = z$) and $t := a^2$ (order $16$, with $t^8 = a^{16} = z$). Since $a^2 h a^{-2} = h^9 = h z$, we have
+\begin{equation}\label{eq:comm-rel}
+t x t^{-1} = a^2 h^2 a^{-2} = h^{18} = h^2 = x, \qquad h t h^{-1} = t z.
+\end{equation}
+In particular, $A := \langle x, t \rangle \le P$ is an \emph{abelian} subgroup of $P$.
+
+\begin{lemma}[The unit $u_+$ in $\Z H$]\label{lem:uplus}
+Define $u_+, u_+^{-1} \in \Z[H]$ by
+\begin{align*}
+u_+ &:= -4(1 + z) + (h^2 + h^6)(1 - z) + 3 h^4 (2 + z) + 3(-h + h^3 + h^5 - h^7)(1 + z), \\
+u_+^{-1} &:= -4(1 + z) + (h^2 + h^6)(1 - z) + 3 h^{12}(2 + z) - 3(-h + h^3 + h^5 - h^7)(1 + z).
+\end{align*}
+Then:
+\begin{enumerate}
+\item $u_+ \cdot u_+^{-1} = 1$ in $\Z[H]$, so $u_+ \in \Z[H]^\times$;
+\item $u_+^* = z u_+$;
+\item $u_+ \equiv -(1 + z) + (h^2 + h^6)(1 - z) \pmod{3}$, which is fixed by conjugation by $a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $H \cong C_{16}$ is abelian, it suffices to verify $\psi(u_+)\psi(u_+^{-1}) = 1$ for every complex character $\psi \in \Irr(H)$, given by $\psi(h) = \zeta_{16}^k$ ($0 \le k \le 15$).
+\begin{itemize}
+\item \emph{Case $k$ odd} ($\psi(z) = -1$): Then $\psi(1+z) = 0$, $\psi(1-z) = 2$, $\psi(2+z) = 1$, and $\psi(h^{12}) = -\psi(h^4)$. Hence
+\[
+\psi(u_+) = 2(\zeta_8^k + \zeta_8^{3k}) + 3 \zeta_4^k, \qquad \psi(u_+^{-1}) = 2(\zeta_8^k + \zeta_8^{3k}) - 3 \zeta_4^k.
+\]
+Since $k$ is odd, $\zeta_8^k + \zeta_8^{3k} = \pm i\sqrt{2}$ has square $-2$, and $(\zeta_4^k)^2 = -1$. Therefore
+\[
+\psi(u_+)\psi(u_+^{-1}) = 4(-2) - 9(-1) = -8 + 9 = 1.
+\]
+\item \emph{Case $k \equiv 0 \pmod 4$} ($\psi(z) = 1$, $\psi(h^4) = 1$): Then $\psi(h)^4 = 1$, so $-\psi(h) + \psi(h)^3 + \psi(h)^5 - \psi(h)^7 = 0$. Thus $\psi(u_+) = \psi(u_+^{-1}) = -4(2) + 3(3) = 1$.
+\item \emph{Case $k \equiv 2 \pmod 4$} ($\psi(z) = 1$, $\psi(h^4) = -1$): Then $\psi(h)$ is a primitive $8$-th root of unity, so $-\psi(h) + \psi(h)^3 + \psi(h)^5 - \psi(h)^7 = 2(\psi(h)^3 - \psi(h)) = \pm 2\sqrt{2}$. Hence
+\[
+\psi(u_+) = -8 - 9 \pm 12\sqrt{2} = -17 \pm 12\sqrt{2}, \qquad \psi(u_+^{-1}) = -17 \mp 12\sqrt{2},
+\]
+and $\psi(u_+)\psi(u_+^{-1}) = (-17)^2 - (12\sqrt{2})^2 = 289 - 288 = 1$.
+\end{itemize}
+
+(2) Using $z^* = z$ and $z^2 = 1$, we check each summand: $(1+z)^* = z(1+z)$; $((h^2+h^6)(1-z))^* = (h^{14}+h^{10})(1-z) = z(h^6+h^2)(1-z)$; $(h^4(2+z))^* = h^{12}(2+z) = z h^4(2+z)$; and $((-h+h^3+h^5-h^7)(1+z))^* = (-h^{15}+h^{13}+h^{11}-h^9)(1+z) = (-h^7+h^5+h^3-h)z(1+z) = z(-h+h^3+h^5-h^7)(1+z)$.
+
+(3) Reducing modulo $3$ annihilates the last two summands, leaving $u_+ \equiv -(1+z) + (h^2+h^6)(1-z) \pmod 3$. Since $a z a^{-1} = z$ and $a(h^2 + h^6)a^{-1} = h^6 + h^{18} = h^6 + h^2$, this residue is $a$-invariant.
+\end{proof}
+
+\begin{lemma}[The central unit $u_P$ in $\Z P$]\label{lem:uP}
+Define $u_P, u_P^{-1} \in \Z[A] \subset \Z[P]$ (with $x = h^2$ and $t = a^2$) by
+\begin{align*}
+u_P &:= -4(1 + z) + (x + x^3)(1 - z) + 3 t^4 (2 + z) + 3 x^2(1 + z)(-t + t^3 + t^5 - t^7), \\
+u_P^{-1} &:= -4(1 + z) + (x + x^3)(1 - z) + 3 z t^4 (2 + z) - 3 x^2(1 + z)(-t + t^3 + t^5 - t^7).
+\end{align*}
+Then:
+\begin{enumerate}
+\item $u_P \cdot u_P^{-1} = 1$ in $\Z[P]$, so $u_P \in \Z[P]^\times$;
+\item $u_P \in \Zcal(\Z[P])$;
+\item $u_P^* = z u_P$;
+\item $u_P \equiv u_+ \pmod{3}$ in $\Z[P]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Both $u_P$ and $u_P^{-1}$ lie in the commutative subring $\Z[A]$. For any character $\chi \in \Irr(A)$:
+\begin{itemize}
+\item \emph{Case $\chi(z) = -1$}: Then $\chi(1+z) = 0$, $\chi(1-z) = 2$, $\chi(2+z) = 1$, $\chi(x)^4 = -1$, and $\chi(t)^8 = -1$. Thus $\chi(x)+\chi(x)^3 = \pm i\sqrt{2}$ and $\chi(t)^4 = \pm i$, giving
+\[
+\chi(u_P)\chi(u_P^{-1}) = \bigl(2(\chi(x)+\chi(x)^3) + 3\chi(t)^4\bigr)\bigl(2(\chi(x)+\chi(x)^3) - 3\chi(t)^4\bigr) = 4(-2) - 9(-1) = 1.
+\]
+\item \emph{Case $\chi(z) = 1$, $\chi(t)^4 = 1$}: Then $-\chi(t)+\chi(t)^3+\chi(t)^5-\chi(t)^7 = 0$, so $\chi(u_P) = \chi(u_P^{-1}) = -8 + 9 = 1$.
+\item \emph{Case $\chi(z) = 1$, $\chi(t)^4 = -1$}: Then $\chi(x)^2 = \pm 1$ and $-\chi(t)+\chi(t)^3+\chi(t)^5-\chi(t)^7 = \pm 2\sqrt{2}$, so
+\[
+\chi(u_P)\chi(u_P^{-1}) = (-17 + 12\sigma\sqrt{2})(-17 - 12\sigma\sqrt{2}) = 289 - 288 = 1 \quad (\sigma \in \{\pm 1\}).
+\]
+\end{itemize}
+Hence $u_P \cdot u_P^{-1} = 1$.
+
+(2) We check that $u_P$ commutes with both generators $h$ and $a$ of $P$. For $h$: by \eqref{eq:comm-rel}, $h x h^{-1} = x$, $h z h^{-1} = z$, and $h t h^{-1} = z t$. Thus $h t^4 h^{-1} = (z t)^4 = t^4$, and $h(1+z)(-t+t^3+t^5-t^7)h^{-1} = z(1+z)(-t+t^3+t^5-t^7) = (1+z)(-t+t^3+t^5-t^7)$. For $a$: $a t a^{-1} = t$, $a z a^{-1} = z$, $a(x+x^3)a^{-1} = x^3 + x^9 = x^3 + x$, and $a x^2(1+z) a^{-1} = x^6(1+z) = z x^2(1+z) = x^2(1+z)$. Therefore $u_P \in \Zcal(\Z[P])$.
+
+(3) Since $z = x^4 = t^8$, we have $(1+z)^* = z(1+z)$, $((x+x^3)(1-z))^* = z(x+x^3)(1-z)$, $(t^4(2+z))^* = z t^4(2+z)$, $x^{-2}(1+z) = x^2(1+z)$, and $(-t+t^3+t^5-t^7)^* = z(-t^7+t^5+t^3-t) = z(-t+t^3+t^5-t^7)$. Hence $u_P^* = z u_P$.
+
+(4) Reducing modulo $3$, the last two summands of $u_P$ vanish, leaving $u_P \equiv -(1+z) + (h^2+h^6)(1-z) \equiv u_+ \pmod 3$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We need the following elementary lifting lemma.
+
+\begin{lemma}\label{lem:lift}
+Let $R$ be a ring and $r, s \in R$ with $r s = s r$. If $r \equiv s \pmod{3}$, then $r^{27} \equiv s^{27} \pmod{81}$.
+\end{lemma}
+
+\begin{proof}
+If $r \equiv s \pmod{3^m}$ ($m \ge 1$), write $r = s + 3^m d$ with $d s = s d$. Then $r^3 = s^3 + 3^{m+1} s^2 d + 3^{2m+1} s d^2 + 3^{3m} d^3 \equiv s^3 \pmod{3^{m+1}}$. Applying this three times yields $r^{27} \equiv s^{27} \pmod{3^4}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First, $\rho \colon P \to \Aut(V)$ is well-defined because $\omega^{16} = 1$ in $\F_{81}^\times$ (which is cyclic of order $80 = 16 \cdot 5$) and $\rho(h) = \mathrm{id}_V$ commutes with $\rho(a)$. Clearly $\ker(\rho) = H$ and $|G| = |V||P| = 81 \cdot 256 = 20{,}736$.
+
+\medskip
+\noindent\textbf{Step 1: Determination of $Z(G)$.}
+Let $(v, g) \in Z(G)$ ($v \in V$, $g \in P$). Conjugating $(0, a)$ by $(v, g)$ forces $g a g^{-1} = a$ and $v = \rho(a)(v) = \omega v$, hence $v = 0$ since $\omega \neq 1$. Conjugating $(w, 1)$ by $(0, g)$ forces $\rho(g)(w) = w$ for all $w \in V$, so $g \in \ker(\rho) = H$. Conjugating $(0, p)$ by $(0, g)$ forces $g \in Z(P)$. By \eqref{eq:HZP}, $Z(G) = H \cap Z(P) = \langle z \rangle \cong C_2$, so $z \notin Z(G)^2 = \{1\}$.
+
+\medskip
+\noindent\textbf{Step 2: Orthogonal idempotents in $\Q[V]$.}
+Let $\widehat{V} = \operatorname{Hom}(V, \C^\times)$ be the character group of $V$, with the action $(a \cdot \lambda)(v) := \lambda(a^{-1} v a) = \lambda(\omega^{-1} v)$. For any $\lambda \in \widehat{V} \setminus \{1\}$ and $1 \le k \le 15$, multiplication by $\omega^{-k} - 1 \neq 0$ is a bijection on $V$, so $a^k \cdot \lambda \neq \lambda$. Thus $\langle a \rangle / \langle a^{16} \rangle \cong C_{16}$ acts freely on $\widehat{V} \setminus \{1\}$, partitioning its $80$ elements into $5$ orbits of size $16$. Choose orbit representatives $\lambda_1, \dots, \lambda_5$, and for $j \in \{0, 1, 2, 3\}$ set
+\[
+S_j := \{ a^{j + 4k} \cdot \lambda_r : 1 \le r \le 5,\; 0 \le k \le 3 \}, \qquad
+e_j := \sum_{\lambda \in S_j} e_\lambda, \qquad
+e_V := \frac{1}{81} \sum_{v \in V} v,
+\]
+where $e_\lambda := \frac{1}{81} \sum_{v \in V} \lambda(v^{-1}) v \in \Q(\zeta_3)[V]$.
+
+Since $\omega^8 = -1$ is the unique element of order $2$ in $\F_{81}^\times$, we have $(a^8 \cdot \lambda)(v) = \lambda(-v) = \lambda(v)^{-1} = \lambda^{-1}(v)$. Hence $a^8 \cdot S_j = S_j$ is closed under $\lambda \mapsto \lambda^{-1}$. It follows immediately that:
+\begin{enumerate}
+\item $81 e_j \in \Z[V]$ and $81 e_V \in \Z[V]$ (since $\lambda(v^{-1}) + \lambda(v) \in \{2, -1\} \subset \Z$);
+\item $e_j^* = e_j$ and $e_V^* = e_V$;
+\item $e_0, e_1, e_2, e_3, e_V$ are pairwise orthogonal idempotents in $\Q[V]$ summing to $1$;
+\item $a e_j a^{-1} = e_{j+1 \bmod 4}$ and $a e_V a^{-1} = e_V$;
+\item $h$ commutes with $e_0, e_1, e_2, e_3, e_V$ (as $H = C_P(V)$), and $e_V \in \Zcal(\Q[G])$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Step 3: Construction of the central unit $u \in \Zcal(\ZG)^\times$.}
+Set $v_+ := u_+^{27} \in \Z[H]^\times$ and $U_P := u_P^{27} \in \Zcal(\Z[P])^\times$. Note that $a^4 h a^{-4} = h^{81} = h$, so $a^4$ acts trivially on $H$ and $a^4(v_+) = v_+$. Here we write $a^j(y) := a^j y a^{-j}$.
+
+Because $u_P \in \Zcal(\Z[P])$ commutes with $u_+ \in \Z[H]$ and $u_P \equiv u_+ \pmod 3$ (Lemma~\ref{lem:uP}(4)), Lemma~\ref{lem:lift} gives $U_P \equiv v_+ \pmod{81}$. Likewise, $u_+$ and $a^j(u_+)$ lie in the commutative ring $\Z[H]$ and satisfy $a^j(u_+) \equiv u_+ \pmod 3$ (Lemma~\ref{lem:uplus}(3)), so Lemma~\ref{lem:lift} gives $a^j(v_+) \equiv v_+ \pmod{81}$ for all $j \in \Z$. Multiplying the mod-$3$ congruences by the respective inverses and applying Lemma~\ref{lem:lift} identically yields $U_P^{-1} \equiv v_+^{-1} \pmod{81}$ and $a^j(v_+^{-1}) \equiv v_+^{-1} \pmod{81}$.
+
+Define $u, w \in \Q[G]$ by
+\begin{align*}
+u &:= \sum_{j=0}^3 e_j a^j(v_+) + e_V U_P = v_+ + \sum_{j=1}^3 e_j \bigl(a^j(v_+) - v_+\bigr) + e_V (U_P - v_+), \\
+w &:= \sum_{j=0}^3 e_j a^j(v_+^{-1}) + e_V U_P^{-1} = v_+^{-1} + \sum_{j=1}^3 e_j \bigl(a^j(v_+^{-1}) - v_+^{-1}\bigr) + e_V (U_P^{-1} - v_+^{-1}).
+\end{align*}
+We verify the four required properties:
+\begin{itemize}
+\item \emph{Integrality}: Since $81 e_j, 81 e_V \in \Z[V]$ while $a^j(v_+) - v_+$, $U_P - v_+$, $a^j(v_+^{-1}) - v_+^{-1}$, and $U_P^{-1} - v_+^{-1}$ all lie in $81 \Z[P]$, both $u$ and $w$ belong to $\ZG$.
+\item \emph{Centrality}: Elements of $V$ commute with $e_j, e_V \in \Q[V]$, with $a^j(v_+) \in \Z[H]$ (since $H = C_P(V)$), and with $e_V U_P$ (since $v e_V = e_V = e_V v$ and $e_V \in \Zcal(\Q[G])$). The generator $h \in H$ commutes with $e_j, e_V$, with $a^j(v_+) \in \Z[H]$, and with $U_P \in \Zcal(\Z[P])$. Finally,
+\[
+a u a^{-1} = \sum_{j=0}^3 (a e_j a^{-1}) a^{j+1}(v_+) + (a e_V a^{-1})(a U_P a^{-1}) = \sum_{j=0}^3 e_{j+1 \bmod 4} a^{j+1}(v_+) + e_V U_P = u,
+\]
+because $a^4(v_+) = v_+$ and $U_P \in \Zcal(\Z[P])$. Hence $u \in \Zcal(\ZG)$, and similarly $w \in \Zcal(\ZG)$.
+\item \emph{Invertibility}: Since $e_0, e_1, e_2, e_3, e_V$ are pairwise orthogonal idempotents summing to $1$ that commute with $H$ (and $e_V$ commutes with $P$),
+\[
+u w = \sum_{j=0}^3 e_j a^j(v_+ v_+^{-1}) + e_V (U_P U_P^{-1}) = \sum_{j=0}^3 e_j + e_V = 1.
+\]
+Thus $u \in \Zcal(\ZG)^\times$ with $u^{-1} = w$.
+\item \emph{Skew-symmetry}: Since $27$ is odd and $z^2 = 1$, we have $v_+^* = (u_+^*)^{27} = (z u_+)^{27} = z v_+$ and $U_P^* = (u_P^*)^{27} = (z u_P)^{27} = z U_P$. Using $e_j^* = e_j$, $e_V^* = e_V$, and $z \in Z(G)$,
+\[
+u^* = \sum_{j=0}^3 a^j(v_+)^* e_j^* + U_P^* e_V^* = \sum_{j=0}^3 z a^j(v_+) e_j + z U_P e_V = z u.
+\]
+\end{itemize}
+By Lemma~\ref{lem:equiv} and Step~1 ($z \notin Z(G)^2$), $u$ cannot be written as $c s$ with $c \in Z(G)$ and $s \in \Zcal(\ZG)^\times$ symmetric.
+\end{proof}
+
+\section{Computational Verification}
+
+In addition to the self-contained algebraic proof above, all identities for $P$, $u_+$, $u_P$, the mod-$81$ lifts $v_+ = u_+^{27}$ and $U_P = u_P^{27}$, and the orthogonal idempotents $81 e_j \in \Z[V]$ have been independently verified by direct integral group-ring arithmetic in GAP (\texttt{verify\_P256\_direct.g}) and standalone exact-integer Python (\texttt{verify\_kourovka\_14\_3.py}).
+
+\begin{thebibliography}{9}
+
+\bibitem{Kourovka21}
+E.~I.~Khukhro and V.~D.~Mazurov (eds.), \emph{Unsolved Problems in Group Theory. The Kourovka Notebook}, No.~21, Sobolev Institute of Mathematics, Novosibirsk, December 2026; \texttt{arXiv:1401.0300}.
+
+\bibitem{Aleev1994}
+R.~Zh.~Aleev, \emph{Higman's central unit theory, units of integral group rings of finite cyclic groups and Fibonacci numbers}, Int.~J.~Algebra Comput.~\textbf{4} (1994), no.~3, 309--358.
+
+\bibitem{ChahalMaheshwary2025}
+S.~Chahal and S.~Maheshwary, \emph{Cut groups: the progress and the problems}, \texttt{arXiv:2505.09281}, 2025.
+
+\bibitem{JespersDelRio2016}
+E.~Jespers and \'A.~del~R\'io, \emph{Group Ring Groups, Volume 1: Orders and Generic Constructions of Units}, De Gruyter, Berlin, 2016.
+
+\bibitem{BakshiMaheshwaryPassi}
+G.~K.~Bakshi, S.~Maheshwary, and I.~B.~S.~Passi, \emph{Group rings and the RS-property}, arXiv:1805.08965.
+
+\bibitem{PolcinoMiliesSehgal}
+C.~Polcino Milies and S.~K.~Sehgal, \emph{Central units of integral group rings}, Commun. Algebra \textbf{27} (1999), no.~12, 6233--6241.
+
+\end{thebibliography}
+
+
+\section*{Acknowledgment}
+The author used Gemini Neon as an assistant for background research on the relevant literature, for independent auditing of the argument against the cited sources, and for code verification, including the computational checks reported in the accompanying verification scripts.
+
+\end{document}
+
