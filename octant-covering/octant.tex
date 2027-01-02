@@ -1,0 +1,1457 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calB}{\mathcal{B}}
+
+\title{Improved Polychromatic Coloring Bounds for Octants\\
+and Barriers to Static Reductions}
+\author{K. Itsuwa}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study polychromatic $k$-colorings (equivalently, decompositions of multiple
+coverings) of finite point sets in $\R^3$ with respect to translates of the
+positive octant, as well as the closely related families of dual homothets of a
+fixed triangle and dual bottomless rectangles.
+Building on the exact $(2r+1)$-valley self-coverability of three-dimensional
+antichains and the bound $m_2 \le 9$ of Keszegh and P\'alv\"olgyi (2015),
+Cardinal, Knauer, Micek, and Ueckerdt (2014) established the long-standing upper
+bound $m_{\mathrm{oct}}(k) \le m_2 k^{\log_2(2m_2-1)+1} = O(k^{\log_2 34}) \approx O(k^{5.0875})$.
+
+In this note we make three contributions.
+First, by performing a two-stage Mirsky-layer antichain peeling inside each
+two-color recursion step, we prove
+\[
+  m_{\mathrm{oct}}(2k) \le (4m_2 - 3)\,m_{\mathrm{oct}}(k) - (3m_2 - 3),
+\]
+which strictly improves the exponent for all three families simultaneously to
+$O(k^{\log_2 33}) \approx O(k^{5.0444})$ (and yields $m_{\mathrm{BR}}^*(3) \le 59$,
+$m_{\mathrm{BR}}^*(4) \le 75$, and $m_{\mathrm{BR}}^*(k) < 2.25\,k^{\log_2 33} + 0.75$
+for dual bottomless rectangles). We show that the layer count $2s-1$ in this
+peeling is tight via a three-dimensional branching tree, and we prove the exact
+equivalence $m_{\mathrm{seg}}(k) = m_{\mathrm{anti}}(k)$ for horizontal segments
+covered by containment-free bottomless rectangles (in particular
+$5 \le m_{\mathrm{seg}}(2) = m_{\mathrm{oct}}(2) \le 9$).
+
+Second, we extend the two-stage peeling to asymmetric three-color antichain
+profiles $(a_1, a_2, a_3)$ and prove that any profile $(9, a_2, a_2)$ with
+$a_2 \le 48$ would further improve the exponent below $\log_2 33$ (to at most
+$5.0375$), via a rounding-free negative-shift recurrence. We then prove that no
+two-stage splitting of an antichain can achieve such a profile, by constructing
+for every $M \ge 2$ an $M(M^2+M+1)$-point primal bottomless rectangle set
+admitting no asymmetric $(3, M)$ two-coloring.
+
+Third, we analyze static approaches to uniform $c$-shallow hitting sets on
+three-dimensional antichains and primal homothets of a triangle. After giving a
+sharp deterministic Beck--Fiala rounding bound $t(D,\rho) = \lceil \rho D\rceil + D - 1$
+for bounded-degree covering families $\calW$, we prove an $\Omega(\log^* N)$
+impossibility theorem: even for static two-dimensional positive quadrants on
+$[N]^2$ (which embed into primal homothets of a triangle and admit $2$-shallow
+hitting sets), no arbitrary combinatorial family $\calW$ of sets of size at most
+$\rho N$ and maximum degree $D$ can outer-cover all $N$-quadrants with at most
+$K$ sets for any constants $(D, K, \rho)$. We complement this with explicit
+counterexamples ruling out inclusion-minimal hitting sets and the Lov\'asz Local
+Lemma.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+Let $O^+ := (0,\infty)^3 \subset \R^3$ denote the open positive octant and
+$\calO := \{a + O^+ : a \in \R^3\}$ the family of its translates. For an integer
+$k \ge 1$, let $m_{\mathrm{oct}}(k)$ be the smallest integer $m$ such that every
+finite point set $P \subset \R^3$ admits a $k$-coloring $c : P \to [k]$ in which
+every octant $O \in \calO$ with $|O \cap P| \ge m$ contains all $k$ colors
+(i.e., $c(O \cap P) = [k]$). Since $p \in q + O^+ \iff q \in p + (-\infty,0)^3$,
+the range space is self-dual, and $m_{\mathrm{oct}}(k)$ is equivalently the
+smallest integer $m$ such that every finite (or locally finite) $m$-fold covering
+of a subset of $\R^3$ by translates of $O^+$ can be partitioned into $k$
+coverings.
+
+We write $p \preceq q$ for the coordinatewise dominance partial order on $\R^3$
+($p_x \le q_x$, $p_y \le q_y$, $p_z \le q_z$), and $p \prec q$ when $p \preceq q$
+and $p \ne q$. A finite set $P \subset \R^3$ is a \emph{3D antichain} if no two
+distinct elements of $P$ are comparable under $\preceq$; let
+$m_{\mathrm{anti}}(k)$ be the polychromatic $k$-coloring threshold restricted to
+3D antichains.
+
+Two planar geometric covering problems embed directly into $\calO$:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Dual homothets of a triangle.} Let $\Delta \subset \R^2$ be a
+  fixed open triangle and $m_{\mathrm{tri}}^*(k)$ the smallest $m$ such that
+  every finite $m$-fold covering of a finite point set $S \subset \R^2$ by
+  positive homothets of $\Delta$ decomposes into $k$ coverings. Up to affine
+  transformation, $\Delta = \{(x,y) : x > 0,\ y > 0,\ x+y < 1\}$, and a positive
+  homothet $T_i = \{(x,y) : x > a_i,\ y > b_i,\ x+y < s_i\}$ contains $(x,y)$
+  if and only if $(-a_i, -b_i, s_i) \in (-x,-y,x+y) + O^+$. Thus
+  $m_{\mathrm{tri}}^*(k) \le m_{\mathrm{oct}}(k)$. Note that the \emph{primal}
+  problem (coloring points with respect to homothets of $\Delta$) corresponds to
+  points on the plane $x+y+z=0$, which form a 3D antichain, so
+  $m_{\mathrm{tri}}(k) \le m_{\mathrm{anti}}(k)$.
+  \item \textbf{Dual bottomless rectangles.} A \emph{bottomless rectangle} is a
+  region $R_i = [\ell_i, r_i] \times (-\infty, h_i] \subset \R^2$ with
+  $\ell_i < r_i$. Let $m_{\mathrm{BR}}^*(k)$ be the smallest $m$ such that every
+  finite family $\calF$ of bottomless rectangles admits a $k$-coloring in which
+  every point $p \in \R^2$ covered by at least $m$ rectangles of $\calF$ is
+  covered by all $k$ colors. Mapping $R_i \mapsto q_i := (-\ell_i, r_i, h_i) \in \R^3$,
+  we have
+  \begin{equation}\label{eq:dual-bl-embed}
+    p = (x,y) \in R_i \iff q_i \in [-x,\infty) \times [x,\infty) \times [y,\infty),
+  \end{equation}
+  and similarly a horizontal segment $[\alpha,\beta]\times\{y\}$ ($\alpha \le \beta$)
+  is contained in $R_i$ if and only if
+  $q_i \in [-\alpha,\infty) \times [\beta,\infty) \times [y,\infty)$.
+  Moreover, $R_2 \subseteq R_1 \iff q_2 \preceq q_1$. Thus containment-free
+  families of bottomless rectangles correspond precisely to 3D antichains, and
+  $m_{\mathrm{BR}}^*(k) \le m_{\mathrm{tri}}^*(k) \le m_{\mathrm{oct}}(k)$ (as
+  verified explicitly in Lemma~\ref{lem:bl-to-tri} below).
+\end{itemize}
+
+\paragraph{General position and open vs.\ closed octants.}
+Throughout this note, for any finite $P \subset \R^3$ we may assume $P$ is in
+\emph{general position} (all coordinates in each axis pairwise distinct) and work
+interchangeably with open or closed octants. Indeed, let $2\delta > 0$ be the
+minimum nonzero coordinate difference $|p_{i,d} - p_{j,d}|$ across all
+$i,j \in [n]$ and $d \in \{1,2,3\}$, and set $\tilde{p}_{i,d} := p_{i,d} + i\varepsilon$
+with $0 < (n+1)\varepsilon < \delta$. For any nonempty intersection
+$F = O \cap P$ with a closed or open positive octant $O$, setting
+$\tilde{a}_d := \min_{p_i \in F}\tilde{p}_{i,d} - \varepsilon/2$ yields an open
+positive octant $\tilde{O} = (\tilde{a}_1,\infty)\times(\tilde{a}_2,\infty)\times(\tilde{a}_3,\infty)$
+with $\tilde{O} \cap \tilde{P} = \{\tilde{p}_i : p_i \in F\}$: clearly
+$\tilde{p}_i \in \tilde{O}$ for all $p_i \in F$, while if $p_j \notin F$ then
+some coordinate $d$ satisfies $p_{j,d} < p_{i^*,d}$ for the minimizer
+$p_{i^*} \in F$ (hence $p_{i^*,d} - p_{j,d} \ge 2\delta$), giving
+$\tilde{a}_d - \tilde{p}_{j,d} \ge 2\delta - n\varepsilon - \varepsilon/2 > 0$.
+Note also that the same perturbation preserves 3D antichains if $\varepsilon$ is
+chosen small enough relative to all strict inequalities $p_{i,d} > p_{j,d}$.
+
+\begin{lemma}\label{lem:bl-to-tri}
+For every $k \ge 1$, $m_{\mathrm{BR}}^*(k) \le m_{\mathrm{tri}}^*(k)$.
+\end{lemma}
+\begin{proof}
+Let $\calF = \{R_1, \dots, R_n\}$ ($R_i = [\ell_i, r_i]\times(-\infty, h_i]$) be a
+finite family of bottomless rectangles, and let $S \subset \R^2$ be a finite set
+containing one point from each cell of the arrangement of $\calF$. Enlarge each
+$R_i$ slightly to an open rectangle $R_i' = (\ell_i', r_i')\times(-\infty, h_i')$
+so that $p \in R_i \iff p \in R_i'$ for all $p \in S$, with margin at least
+$\delta_0 > 0$ from every boundary line of every $R_i'$. Set
+$H_{\max} := \max_{i, p \in S} \max(0, h_i' - y_p)$ and pick
+$0 < \varepsilon < \delta_0 / (H_{\max} + 1)$. Define
+\[
+  T_i := \big\{(x,y) \in \R^2 : y < h_i',\ x > \ell_i' + \varepsilon(h_i' - y),\
+         x < r_i' - \varepsilon(h_i' - y)\big\}.
+\]
+Writing $x = \ell_i' + \lambda u$, $y = h_i' + \lambda v$ with
+$\lambda := r_i' - \ell_i' > 0$, we see that $T_i = (\ell_i', h_i') + \lambda T_0$
+is a positive homothet of the fixed triangle
+$T_0 := \{(u,v) : v < 0,\ u > -\varepsilon v,\ u < 1 + \varepsilon v\}$.
+For every $p = (x_p, y_p) \in S$: if $p \in R_i$, then $y_p \le h_i' - \delta_0 < h_i'$,
+$x_p \ge \ell_i' + \delta_0 > \ell_i' + \varepsilon(h_i' - y_p)$, and
+$x_p \le r_i' - \delta_0 < r_i' - \varepsilon(h_i' - y_p)$, so $p \in T_i$;
+if $p \notin R_i$, then either $y_p \ge h_i'$, or $x_p \le \ell_i' < \ell_i' + \varepsilon(h_i'-y_p)$,
+or $x_p \ge r_i' > r_i' - \varepsilon(h_i'-y_p)$, so $p \notin T_i$.
+Hence any valid $k$-coloring for $\{T_i\}$ is valid for $\calF$.
+\end{proof}
+
+\paragraph{Known bounds and context.}
+In contrast to four-dimensional orthants, which are not cover-decomposable
+($m_4(2) = \infty$ via axis-parallel rectangles~\cite{CPST09}), Keszegh and
+P\'alv\"olgyi~\cite{KP12} proved $m_{\mathrm{oct}}(2) \le 12$ and later
+improved this to $5 \le m_{\mathrm{oct}}(2) \le 9$~\cite{KP15}. For primal
+bottomless rectangles, Asinowski et al.~\cite{Asinowski13} proved
+$1.67k - O(1) \le m_{\mathrm{BR}}(k) \le 3k - 2$, whereas for dual bottomless
+rectangles only $m_{\mathrm{BR}}^*(2) = 3$~\cite{Keszegh12} and
+$m_{\mathrm{BR}}^*(k) \ge 2k-1$~\cite{CKMPUV23} are known at the lower end.
+
+For general $k$, Cardinal, Knauer, Micek, and Ueckerdt~\cite{CKMU14} established
+the first polynomial bound on $m_{\mathrm{oct}}(k)$: using their exact
+$(2r+1)$-valley self-coverability for 3D antichains (\cite[Lemma~1]{CKMU14},
+cf.~\cite{KP14}), they proved $m_{\mathrm{anti}}(2k) \le (2m_2 - 1) m_{\mathrm{anti}}(k)$
+(\cite[Lemma~2]{CKMU14}), giving
+$m_{\mathrm{anti}}(k) \le m_2 k^{\log_2(2m_2-1)}$, and deduced for general
+octants (\cite[Lemma~3]{CKMU14})
+\[
+  m_{\mathrm{oct}}(k) \le (k-1)\,m_{\mathrm{anti}}(k)
+  \le m_2\,k^{\log_2(2m_2-1)+1}.
+\]
+Substituting $m_2 \le 9$ from~\cite{KP15} yields
+$m_{\mathrm{anti}}(k) \le 9\,k^{\log_2 17} \approx 9\,k^{4.0875}$ and
+\[
+  m_{\mathrm{oct}}(k),\ m_{\mathrm{tri}}^*(k),\ m_{\mathrm{BR}}^*(k)
+  \le 9\,k^{\log_2 34} \approx 9\,k^{5.0875} = O(k^{5.09}),
+\]
+which remains the best known upper bound in the December 2025
+survey~\cite{Survey25}. Whether $m_{\mathrm{oct}}(k) = O(k)$ is a major open
+problem.
+
+A natural pathway toward $O(k)$ is via \emph{$c$-shallow hitting sets}: for an
+$m$-uniform hypergraph $\calH = (V, E)$, a subset $H \subseteq V$ is a
+$c$-shallow hitting set if $1 \le |e \cap H| \le c$ for every $e \in E$.
+Cardinal et al.~\cite{CKMPUV23} proved that dual bottomless rectangles (and hence
+3D octants) do \emph{not} admit $c$-shallow hitting sets for any constant $c$. On
+the other hand, Planken and Ueckerdt~\cite{PU24} proved that uniform primal
+bottomless rectangles admit $10$-shallow hitting sets and established a general
+dual shallow-hitting theorem for bounded-degree uniform hypergraphs, leaving the
+existence of uniform shallow hitting sets for homothets of a triangle (and 3D
+antichains) open.
+
+\paragraph{Overview of results.}
+In Section~\ref{sec:main} we replace the multiplicative factor $(k-1)$ of
+\cite[Lemma~3]{CKMU14} with a two-stage Mirsky-layer antichain peeling inside
+every $2$-color recursion step (Theorem~\ref{thm:33}), yielding
+$m_{\mathrm{oct}}(k) < 8.25\,k^{\log_2 33} + 0.75 \approx 8.25\,k^{5.0444}$ for
+all three problems, and we prove both the tightness of $2s-1$ layers
+(Theorem~\ref{thm:branching}) and the exact identity
+$m_{\mathrm{seg}}(k) = m_{\mathrm{anti}}(k)$ (Theorem~\ref{thm:mseg}).
+In Section~\ref{sec:profile} we generalize two-stage peeling to asymmetric
+three-color antichain profiles $(a_1, a_2, a_3)$ (Theorem~\ref{thm:profile}),
+identify the exact threshold $(9, 48, 48)$ for further beating $\log_2 33$
+(Theorem~\ref{thm:48}), and rule out all two-stage splitting constructions via
+an explicit $(3, M)$-impossibility theorem (Theorem~\ref{thm:3M} and
+Corollary~\ref{cor:no-2stage}).
+In Section~\ref{sec:static} we establish a tight deterministic Beck--Fiala
+rounding bound (Theorem~\ref{thm:bf}) and prove an $\Omega(\log^* N)$
+impossibility theorem ruling out constant-$(D, K, \rho)$ outer-covering families
+even for static 2D quadrants (Theorem~\ref{thm:logstar}), supplemented by
+counterexamples to minimal hitting sets and local-lemma approaches
+(Proposition~\ref{prop:static-barriers}).
+
+%======================================================================
+\section{Two-Stage Antichain Peeling and $O(k^{\log_2 33})$}\label{sec:main}
+%======================================================================
+
+We begin by recording a self-contained proof of the exact $(2r+1)$-valley
+self-coverability of 3D antichains (cf.~\cite[Lemma~1]{CKMU14} and~\cite{KP14}),
+whose explicit valley characterization will be used throughout.
+
+\begin{lemma}[Exact $(2r+1)$-valley self-coverability {\cite{CKMU14,KP14}}]\label{lem:valleys}
+Let $O = (a,\infty)\times(b,\infty)\times(c,\infty) \subset \R^3$ be an open
+positive octant, let $Q = \{q_1, \dots, q_r\} \subset O$ be a finite 3D
+antichain in general position ($r \ge 0$), and set
+$K := \bigcup_{i=1}^r (q_i + (-\infty,0]^3)$. Then there exist at most $2r+1$
+(in fact, exactly $2r+1$) open positive octants $O_1, \dots, O_t \subseteq O$
+such that $O_j \cap K = \emptyset$ for all $j \in [t]$ and
+$\bigcup_{j=1}^t O_j = O \setminus K$.
+\end{lemma}
+
+\begin{proof}
+Set $\widetilde{K} := K \cup (\R^3 \setminus O)$, which is closed and
+downward-closed under $\preceq$. Call a point $v = (x^*, y^*, z^*) \in \partial\widetilde{K}$
+a \emph{valley} if:
+(i) $x^* \in \{a\}\cup\{x_i\}$, $y^* \in \{b\}\cup\{y_j\}$, $z^* \in \{c\}\cup\{z_k\}$;
+(ii) for all sufficiently small $\eta > 0$, $(x^*+\eta, y^*+\eta, z^*+\eta) \notin \widetilde{K}$;
+(iii) for all sufficiently small $\eta > 0$, the three points
+$(x^*-\eta, y^*+\eta, z^*+\eta)$, $(x^*+\eta, y^*-\eta, z^*+\eta)$, and
+$(x^*+\eta, y^*+\eta, z^*-\eta)$ all lie in $\widetilde{K}$.
+Let $V$ be the set of all valleys, and for each $v \in V$ define
+$O_v := (x^*,\infty)\times(y^*,\infty)\times(z^*,\infty) \subseteq O$.
+
+\emph{Inclusion $\bigcup_{v\in V} O_v \subseteq O \setminus K$.}
+Suppose $p \in O_v \cap K$ for some $v \in V$. Then $p \preceq q_i$ for some
+$q_i \in Q$, whence $v_x < p_x \le x_i$, $v_y < p_y \le y_i$, and
+$v_z < p_z \le z_i$. Setting
+$\eta := \frac{1}{2}\min(x_i - v_x, y_i - v_y, z_i - v_z) > 0$, we obtain
+$(v_x+\eta, v_y+\eta, v_z+\eta) \in q_i + (-\infty,0]^3 \subseteq \widetilde{K}$,
+contradicting (ii). Thus $O_v \cap K = \emptyset$.
+
+\emph{Inclusion $O \setminus K \subseteq \bigcup_{v\in V} O_v$.}
+Fix $p = (p_x, p_y, p_z) \in O \setminus K$. Since $O \setminus K$ is open,
+choose $p' = (p'_x, p'_y, p'_z) \in O \setminus K$ with
+$p'_x < p_x$, $p'_y < p_y$, $p'_z < p_z$. Define successively:
+\begin{align*}
+  x^* &:= \sup\{x \le p'_x : (x, p'_y, p'_z) \in \widetilde{K}\},\\
+  y^* &:= \max\big(\{b\} \cup \{y_j : q_j \in Q,\ x_j > x^*,\ z_j \ge p'_z\}\big),\\
+  z^* &:= \max\big(\{c\} \cup \{z_k : q_k \in Q,\ x_k > x^*,\ y_k > y^*\}\big).
+\end{align*}
+Since $(a, p'_y, p'_z) \in \widetilde{K}$, $p' \notin \widetilde{K}$, and
+$\widetilde{K}$ is a finite union of closed negative octants and halfspaces,
+$a \le x^* < p'_x$ and either $x^* = a$ or $x^* = x_i$ for some $q_i \in Q$ with
+$y_i \ge p'_y$ and $z_i \ge p'_z$. Next, if $y^* \ge p'_y$, some $q_j \in Q$
+would satisfy $x_j > x^*$, $y_j \ge p'_y$, $z_j \ge p'_z$, so for
+$0 < \eta < \min(x_j - x^*, p'_x - x^*)$ we would have
+$(x^*+\eta, p'_y, p'_z) \in \widetilde{K}$, contradicting the definition of $x^*$;
+hence $b \le y^* < p'_y$. Similarly, if $z^* \ge p'_z$, some $q_k \in Q$ would
+satisfy $x_k > x^*$, $y_k > y^*$, $z_k \ge p'_z$, making $y_k$ eligible in the
+maximum defining $y^*$ and contradicting $y_k > y^*$; hence $c \le z^* < p'_z$.
+
+Set $v := (x^*, y^*, z^*)$. Property (i) holds by construction. If some
+$q \in Q$ had $x_q > x^*$, $y_q > y^*$, $z_q > z^*$, then $z_q$ would enter the
+maximum defining $z^*$, contradicting $z_q > z^*$; hence (ii) holds. For (iii),
+if $x^* = a$ then $(x^*-\eta, y^*+\eta, z^*+\eta) \in \R^3 \setminus O \subseteq \widetilde{K}$,
+while if $x^* = x_i$ then $y_i \ge p'_y > y^*$ and $z_i \ge p'_z > z^*$ imply
+$(x^*-\eta, y^*+\eta, z^*+\eta) \in q_i + (-\infty,0]^3 \subseteq \widetilde{K}$
+for $0 < \eta < \min(y_i - y^*, z_i - z^*)$; the $y^*$ and $z^*$ directions are
+verified identically from $x_j > x^*$, $z_j \ge p'_z > z^*$ and
+$x_k > x^*$, $y_k > y^*$. Thus $v \in V$ and $p \in O_v$ since
+$x^* < p'_x < p_x$, $y^* < p'_y < p_y$, $z^* < p'_z < p_z$.
+
+\emph{Exact count $|V| = 2r+1$.}
+If $r = 0$, $V = \{(a,b,c)\}$ and $|V| = 1$. Assume $r \ge 1$. Orthogonal
+projection along $(1,1,1)$ maps $S := \partial \widetilde{K}$ homeomorphically
+onto $\R^2$, because every line $u + \R(1,1,1)$ meets $\widetilde{K}$ in a
+closed ray $(-\infty, \tau(u)]$. Compactifying by a single point $\infty$ yields
+a cell decomposition of $S^2$. Treat the three boundary halfspaces
+$W_x = \{x \le a\}$, $W_y = \{y \le b\}$, $W_z = \{z \le c\}$ as virtual
+generators. For each $q_i \in Q$, the face $F_{i,x} := S \cap \{x = x_i\}$ lies
+in $[b, y_i]\times[c, z_i]$, contains a neighborhood of $q_i$ (as $Q$ is an
+antichain in general position), and is upper-right-closed inside
+$[b, y_i]\times[c, z_i]$; its complement inside $[b, y_i]\times[c, z_i]$ is
+downward-left-closed and hence touches the lower-left boundary, so $F_{i,x}$ is
+a topological disk. The same holds for $F_{i,y}, F_{i,z}$ and for the three wall
+faces $F_{W_x}, F_{W_y}, F_{W_z}$ (compactified at $\infty$). Thus the total
+number of faces is $F = 3r + 3$.
+
+By general position, every vertex of the 1-skeleton on $S^2$ (including $\infty$,
+where the three infinite crease rays meet) has degree $3$, so $2E = 3V_{\mathrm{tot}}$.
+Orienting every edge in the coordinate-decreasing directions $\{-e_1, -e_2, -e_3\}$
+(with the three rays leaving $\infty$ oriented inward toward the staircase), the
+local 8-octant pattern of the downward-closed set $\widetilde{K}$ around any
+finite vertex $w \in S$ (which omits the positive octant $(+,+,+)$) falls into
+three exhaustive cases according to how many distinct generators among
+$Q \cup \{W_x, W_y, W_z\}$ supply the three coordinates of $w$ (note $(a,b,c)$
+lies in $\operatorname{int}(\widetilde{K})$ since $r \ge 1$):
+\begin{itemize}[leftmargin=1.8em]
+  \item $1$ generator ($w = q_i$, a \emph{peak}): $1$ octant in $\widetilde{K}$,
+  out-degree $3$ ($r$ vertices).
+  \item $2$ distinct generators (a \emph{saddle}, e.g., $w = (x_i, y_i, z_j)$
+  with $x_j > x_i, y_j > y_i, z_i > z_j$, or $w = (a, y_j, z_j)$): $5$ octants
+  in $\widetilde{K}$, out-degree $2$, in-degree $1$ (let $s$ denote their number).
+  \item $3$ distinct generators (a \emph{valley}, $w \in V$): $7$ octants in
+  $\widetilde{K}$, out-degree $0$, in-degree $3$ ($t := |V|$ vertices).
+\end{itemize}
+Euler's formula $V_{\mathrm{tot}} - \frac{3}{2}V_{\mathrm{tot}} + (3r+3) = 2$
+gives $V_{\mathrm{tot}} = 6r+2$ and $E = 9r+3$. Counting vertices gives
+$1 + r + s + t = 6r + 2$, i.e., $s + t = 5r + 1$. Counting out-degrees gives
+$3 + 3r + 2s + 0\cdot t = E = 9r + 3$, whence $s = 3r$ and
+$t = |V| = 2r + 1$.
+\end{proof}
+
+We now prove our main upper bound via a two-stage Mirsky-layer peeling. We state
+it in an asymmetric form $(s_1, s_2)$ with an explicit $r$-dependent bound, which
+also directly drives both the small-$k$ bounds and the three-color generalization
+in Section~\ref{sec:profile}.
+
+\begin{theorem}[Two-stage Mirsky-layer peeling]\label{thm:33}
+Let $m_2 := m_{\mathrm{anti}}(2) \le 9$. For any integers $s_1, s_2 \ge 1$ and
+any finite point set $P \subset \R^3$ in general position, there exists a
+$2$-coloring $P = R \sqcup B$ such that for every open positive octant $O \in \calO$:
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item If $|O \cap R| = r \le s_1 - 1$, then
+  $|O \cap B| \le (2r + s_1 + s_2 - 1)(m_2 - 1) \le (3s_1 + s_2 - 3)(m_2 - 1)$,
+  and hence $|O \cap P| \le (3m_2 - 2)s_1 + (m_2 - 1)s_2 - (3m_2 - 2)$.
+  \item Symmetrically, if $|O \cap B| = b \le s_2 - 1$, then
+  $|O \cap R| \le (2b + s_1 + s_2 - 1)(m_2 - 1) \le (s_1 + 3s_2 - 3)(m_2 - 1)$,
+  and hence $|O \cap P| \le (m_2 - 1)s_1 + (3m_2 - 2)s_2 - (3m_2 - 2)$.
+\end{enumerate}
+In particular, for $s_1 = s_2 = s$, every $O \in \calO$ with
+$|O \cap P| \ge (4m_2 - 3)s - (3m_2 - 3)$ satisfies $|O \cap R| \ge s$ and
+$|O \cap B| \ge s$.
+\end{theorem}
+
+\begin{proof}
+Set $L := s_1 + s_2 - 1$, and define the first $L$ Mirsky layers of $(P, \preceq)$
+by $L_1 := \max_{\preceq}(P)$ and
+$L_j := \max_{\preceq}\big(P \setminus \bigcup_{i=1}^{j-1} L_i\big)$ for
+$j = 2, \dots, L$. Write $P^* := \bigsqcup_{j=1}^L L_j$ and
+$U_{\mathrm{rem}} := P \setminus P^*$.
+For every $p \in P$, let $U(p) := \{q \in P : p \preceq q\}$ be its principal
+upset.
+
+\emph{Stage 1.} Each $L_j$ ($j \in [L]$) is a 3D antichain, so it admits an
+$m_2$-valid $2$-coloring $L_j = R^{(j)} \sqcup B^{(j)}$ (every octant containing
+at least $m_2$ points of $L_j$ hits both $R^{(j)}$ and $B^{(j)}$). Set
+$R^* := \bigsqcup_{j=1}^L R^{(j)}$ and $B^* := \bigsqcup_{j=1}^L B^{(j)}$.
+
+\emph{Stage 2.} For every $p \in U_{\mathrm{rem}}$, by definition of Mirsky
+layers there is a chain $q_1 \succ q_2 \succ \dots \succ q_L \succ p$ with
+$q_j \in L_j$, so $|U(p) \cap R^*| + |U(p) \cap B^*| = |U(p) \cap P^*| \ge L = s_1 + s_2 - 1$.
+Therefore at least one of $|U(p) \cap R^*| \ge s_1$ or $|U(p) \cap B^*| \ge s_2$
+holds. Partition $U_{\mathrm{rem}}$ into three disjoint sets:
+\begin{align*}
+  U_{\mathrm{both}} &:= \{p \in U_{\mathrm{rem}} : |U(p)\cap R^*| \ge s_1 \text{ and } |U(p)\cap B^*| \ge s_2\},\\
+  U_{\text{force }B} &:= \{p \in U_{\mathrm{rem}} : |U(p)\cap R^*| \ge s_1 \text{ and } |U(p)\cap B^*| < s_2\},\\
+  U_{\text{force }R} &:= \{p \in U_{\mathrm{rem}} : |U(p)\cap R^*| < s_1 \text{ and } |U(p)\cap B^*| \ge s_2\}.
+\end{align*}
+Define the final $2$-coloring by
+$R := R^* \sqcup U_{\text{force }R} \sqcup U_{\mathrm{both}}$ and
+$B := B^* \sqcup U_{\text{force }B}$.
+
+\emph{Verification of (a).} Let $O \in \calO$ satisfy $|O \cap R| = r \le s_1 - 1$.
+If there existed $p \in O \cap (U_{\text{force }B} \cup U_{\mathrm{both}})$,
+then since $O$ is upward-closed under $\preceq$ we would have $U(p) \subseteq O$,
+and because $R^* \subseteq R$ we would obtain
+$|O \cap R| \ge |U(p) \cap R^*| \ge s_1$, contradicting $|O \cap R| \le s_1 - 1$.
+Thus $O \cap U_{\text{force }B} = \emptyset$, and consequently
+$O \cap B = \bigsqcup_{j=1}^L (O \cap B^{(j)})$.
+
+For each $j \in [L]$, set $Q_j := O \cap R^{(j)}$ and $r_j := |Q_j|$. Since
+$L_j$ is a 3D antichain, $Q_j$ is a 3D antichain in $O$, and no point of
+$O \cap B^{(j)}$ lies in $K_j := \bigcup_{q \in Q_j}(q + (-\infty,0]^3)$
+(otherwise some $b \in B^{(j)}$ would satisfy $b \prec q$ for some
+$q \in R^{(j)} \subseteq L_j$, contradicting that $L_j$ is an antichain).
+By Lemma~\ref{lem:valleys}, $O \setminus K_j$ is covered by $2r_j + 1$ open
+positive octants $O_{j,1}, \dots, O_{j,2r_j+1} \subseteq O$ disjoint from $K_j$.
+Each $O_{j,\ell}$ avoids $Q_j = O \cap R^{(j)}$ and hence avoids $R^{(j)}$, so
+$O_{j,\ell} \cap L_j \subseteq B^{(j)}$, giving
+$|O_{j,\ell} \cap B^{(j)}| \le m_2 - 1$ by the $m_2$-validity of $L_j$.
+Summing over $\ell$ yields $|O \cap B^{(j)}| \le (2r_j + 1)(m_2 - 1)$.
+Since $\sum_{j=1}^L r_j = |O \cap R^*| \le |O \cap R| = r \le s_1 - 1$, summing
+over $j \in [L]$ yields
+\[
+  |O \cap B| \le \sum_{j=1}^L (2r_j + 1)(m_2 - 1)
+  = (2r + s_1 + s_2 - 1)(m_2 - 1)
+  \le (3s_1 + s_2 - 3)(m_2 - 1),
+\]
+and therefore
+\[
+  |O \cap P| = r + |O \cap B|
+  \le (s_1 - 1) + (3s_1 + s_2 - 3)(m_2 - 1)
+  = (3m_2 - 2)s_1 + (m_2 - 1)s_2 - (3m_2 - 2).
+\]
+
+\emph{Verification of (b).} If $|O \cap B| = b \le s_2 - 1$, then
+$O \cap (U_{\text{force }R} \cup U_{\mathrm{both}}) = \emptyset$ by the exact
+same upset argument (since $B^* \subseteq B$), so
+$O \cap R = \bigsqcup_{j=1}^L (O \cap R^{(j)})$ and the symmetric sum yields (b).
+Setting $s_1 = s_2 = s$ yields the final assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:log33}
+With $m_2 := m_{\mathrm{anti}}(2) \le 9$~\cite{KP15}:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item For every $k \ge 1$,
+  \[
+    m_{\mathrm{oct}}(2k) \le (4m_2 - 3)\,m_{\mathrm{oct}}(k) - (3m_2 - 3)
+    \le 33\,m_{\mathrm{oct}}(k) - 24,
+  \]
+  and consequently, for all $k \ge 1$,
+  \[
+    m_{\mathrm{BR}}^*(k) \le m_{\mathrm{tri}}^*(k) \le m_{\mathrm{oct}}(k)
+    \le \frac{33^{\lceil \log_2 k\rceil} + 3}{4}
+    < 8.25\,k^{\log_2 33} + 0.75 \approx 8.25\,k^{5.0444}.
+  \]
+  \item For dual bottomless rectangles, using the base bound
+  $m_{\mathrm{BR}}^*(2) = 3$~\cite{Keszegh12}, we have
+  $m_{\mathrm{BR}}^*(3) \le 59$, $m_{\mathrm{BR}}^*(4) \le 75$, and for all
+  $k \ge 2$,
+  \[
+    m_{\mathrm{BR}}^*(k) \le \frac{9}{4}\cdot 33^{\lceil\log_2 k\rceil - 1} + \frac{3}{4}
+    < 2.25\,k^{\log_2 33} + 0.75.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Given a finite general-position $P \subset \R^3$, apply Theorem~\ref{thm:33}
+with $s_1 = s_2 = m_{\mathrm{oct}}(k)$ to obtain $P = R \sqcup B$, and color $R$
+with $\{1,\dots,k\}$ and $B$ with $\{k+1,\dots,2k\}$ inductively. This proves
+$m_{\mathrm{oct}}(2k) \le (4m_2 - 3) m_{\mathrm{oct}}(k) - (3m_2 - 3)$.
+Define $a_1 := m_2$ and $a_{t+1} := (4m_2 - 3)a_t - (3m_2 - 3)$. By induction,
+$a_t = \frac{(4m_2 - 3)^t + 3}{4}$: this holds at $t = 1$ since
+$\frac{4m_2}{4} = m_2$, and
+$(4m_2 - 3)\frac{(4m_2 - 3)^t + 3}{4} - (3m_2 - 3) = \frac{(4m_2 - 3)^{t+1} + 3}{4}$.
+With $m_2 = 9$ we get $m_{\mathrm{oct}}(2^t) \le \frac{33^t + 3}{4}$. For general
+$k \ge 2$, set $t := \lceil \log_2 k \rceil$, so $t - 1 < \log_2 k$ and
+$33^{t-1} < k^{\log_2 33}$; hence
+$m_{\mathrm{oct}}(k) \le m_{\mathrm{oct}}(2^t) < \frac{33}{4}k^{\log_2 33} + \frac{3}{4}$.
+(For $k = 1$, $m_{\mathrm{oct}}(1) = 1 < 9$.) Lemma~\ref{lem:bl-to-tri} gives the
+chain of inequalities.
+
+(ii) Under the embedding~\eqref{eq:dual-bl-embed}, any subfamily of $\calF$ maps
+to a subset of $P$ and any point $p \in \R^2$ maps to an octant $O_p$; thus
+Theorem~\ref{thm:33} applies directly to $\calF$ and produces subfamilies
+$\calF = \calR \sqcup \calB$ of bottomless rectangles. With $m_{\mathrm{BR}}^*(2) = 3$,
+the recurrence $b_1 = 3$, $b_{t+1} = 33b_t - 24$ solves to
+$b_t = \frac{9}{4}\cdot 33^{t-1} + \frac{3}{4}$, giving
+$m_{\mathrm{BR}}^*(4) \le b_2 = 75$ and
+$m_{\mathrm{BR}}^*(k) < 2.25\,k^{\log_2 33} + 0.75$ for all $k \ge 2$.
+For $k = 3$, apply Theorem~\ref{thm:33} with $(s_1, s_2) = (3, 1)$ and $m_2 = 9$:
+part~(a) gives upper bound $25(3) + 8(1) - 25 = 58$, part~(b) gives
+$8(3) + 25(1) - 25 = 24$, so every point of depth at least $59$ hits $\calR$ at
+least $3$ times and $\calB$ at least $1$ time; $2$-coloring $\calR$ via
+$m_{\mathrm{BR}}^*(2) = 3$ and assigning color $3$ to $\calB$ yields
+$m_{\mathrm{BR}}^*(3) \le 59$.
+\end{proof}
+
+We next show that the layer depth $L = 2s - 1$ in Theorem~\ref{thm:33} cannot be
+reduced even by $1$ under any correlated coloring that keeps each Mirsky layer
+$M$-valid.
+
+\begin{theorem}[Tightness of $2s-1$ layers]\label{thm:branching}
+For every integer $M \ge 2$ and every $s \ge 1$, there exists a finite point set
+$P^* = L_1 \sqcup \dots \sqcup L_{2s-1} \subset \R^3$ in general position with
+exact Mirsky layers $L_1, \dots, L_{2s-1}$ such that in \emph{every} $2$-coloring
+$P^* = R^* \sqcup B^*$ in which each $L_j$ is $M$-valid, there exists a chain
+$v_1 \succ v_2 \succ \dots \succ v_{2s-2}$ ($v_j \in L_j$) containing exactly
+$s-1$ red points and $s-1$ blue points, and a point $v_{2s-1} \in L_{2s-1}$
+whose upset in $L_1 \cup \dots \cup L_{2s-2}$ is precisely $\{v_1,\dots,v_{2s-2}\}$.
+\end{theorem}
+
+\begin{proof}
+Construct $L_1, \dots, L_{2s-1}$ inductively. Start with $L_1 := \{(0,0,0)\}$.
+Given a finite 3D antichain $L_j$, set $\delta_1 := 1$ if $|L_j| = 1$ and
+otherwise
+\[
+  \delta_j := \min_{v \ne v' \in L_j} \max_{d \in \{x,y,z\}} (v_d - v'_d) > 0,
+\]
+which is strictly positive because $L_j$ is an antichain. For each $v \in L_j$,
+place an $M$-element general-position 3D antichain $X(v)$ inside the open ball
+of radius $\delta_j / 10$ centered at $v - (\delta_j/3, \delta_j/3, \delta_j/3)$
+(with all coordinates across all $v$ pairwise distinct), and set
+$L_{j+1} := \bigsqcup_{v \in L_j} X(v)$.
+
+For every $u \in X(v)$ and every coordinate $d$, we have
+$u_d < v_d - \delta_j/3 + \delta_j/10 < v_d$, so $u \prec v$. For any
+$v \ne v' \in L_j$, pick a coordinate $d$ with $v_d - v'_d \ge \delta_j$ and a
+coordinate $d'$ with $v'_{d'} - v_{d'} \ge \delta_j$. Then for all $u \in X(v)$
+and $u' \in X(v')$,
+\[
+  u_d > v_d - \frac{\delta_j}{3} - \frac{\delta_j}{10}
+      = v_d - \frac{13}{30}\delta_j > v'_d + \frac{17}{30}\delta_j > v'_d > u'_d,
+\]
+and symmetrically $u'_{d'} > v_{d'} > u_{d'}$. Hence $X(v)$ and $X(v')$ are
+mutually incomparable, $u \not\prec v'$, and $L_{j+1}$ is an antichain forming
+exact Mirsky layer $j+1$. By induction, for every $u \in X(v)$,
+$U(u) \cap (L_1 \cup \dots \cup L_j)$ is the unique ancestor chain of $v$.
+
+Now let $P^* = R^* \sqcup B^*$ be any $2$-coloring in which every $L_j$ is
+$M$-valid. For each $v \in L_j$, the small open ball containing $X(v)$ can be
+cut out from $L_{j+1}$ by an octant: indeed, since every $u' \in L_{j+1}\setminus X(v)$
+has $u'_{d} < v_d - \frac{13}{30}\delta_j < \min_{u \in X(v)} u_d$ in the
+coordinate $d$ witnessing $v_d - v'_d \ge \delta_j$ (for $u' \in X(v')$), the
+octant $O_v := (\min_{u\in X(v)} u_x - \eta,\infty)\times(\min_{u\in X(v)} u_y - \eta,\infty)\times(\min_{u\in X(v)} u_z - \eta,\infty)$
+with $\eta > 0$ sufficiently small satisfies $O_v \cap L_{j+1} = X(v)$. Because
+$|X(v)| = M$ and $L_{j+1}$ is $M$-valid, every $X(v)$ contains at least one red
+point and at least one blue point. Starting at $v_1 \in L_1$ and choosing
+$v_{j+1} \in X(v_j)$ for $j = 1, \dots, 2s-3$ to alternate colors
+$R, B, R, B, \dots$ produces a chain $\{v_1,\dots,v_{2s-2}\}$ with $s-1$ red and
+$s-1$ blue points, and any $v_{2s-1} \in X(v_{2s-2})$ witnesses the claim.
+\end{proof}
+
+Finally, we explain why $m_{\mathrm{BR}}^*(2) = 3$ cannot be substituted in
+place of $m_2 = 9$ into Lemma~\ref{lem:valleys}: the valley octants $O_v$ in
+the embedding~\eqref{eq:dual-bl-embed} correspond to \emph{horizontal segments}
+$[\alpha,\beta]\times\{y\}$ rather than points. Let $m_{\mathrm{seg}}(k)$
+denote the polychromatic $k$-coloring threshold for containment-free families of
+bottomless rectangles with respect to horizontal segments.
+
+\begin{theorem}[Exact equivalence $m_{\mathrm{seg}}(k) = m_{\mathrm{anti}}(k)$]\label{thm:mseg}
+For every $k \ge 1$, $m_{\mathrm{seg}}(k) = m_{\mathrm{anti}}(k)$, and the
+equality holds even when restricted to containment-free families of bottomless
+rectangles all intersecting the vertical line $x = 0$. In particular,
+\[
+  5 \le m_{\mathrm{seg}}(2) = m_{\mathrm{anti}}(2) = m_{\mathrm{oct}}(2) \le 9.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound $m_{\mathrm{seg}}(k) \le m_{\mathrm{anti}}(k)$.}
+Given a containment-free family $\calF = \{R_1, \dots, R_n\}$ with
+$R_i = [\ell_i, r_i]\times(-\infty, h_i]$, the mapped points
+$q_i = (-\ell_i, r_i, h_i) \in \R^3$ form a 3D antichain. Every horizontal
+segment $I = [\alpha,\beta]\times\{y\}$ ($\alpha \le \beta$) satisfies
+$I \subseteq R_i \iff q_i \in [-\alpha,\infty)\times[\beta,\infty)\times[y,\infty)$,
+so an $m_{\mathrm{anti}}(k)$-valid $k$-coloring of $\{q_i\}$ is valid for all
+horizontal segments.
+
+\emph{Lower bound $m_{\mathrm{seg}}(k) \ge m_{\mathrm{anti}}(k)$.}
+Let $P = \{q_1, \dots, q_n\} \subset \R^3$ ($q_i = (X_i, Y_i, Z_i)$) be any
+general-position 3D antichain. Let $\delta > 0$ be half the minimum positive
+coordinate difference in $P$ (if $n=1$, set $\delta = 1$), and set
+$L := \max_i |X_i| + \max_i |Y_i| + 1$. Define
+$\ell_i := -(X_i + L) < -1$, $r_i := Y_i + L > 1$, $h_i := Z_i$, and
+$R_i := [\ell_i, r_i] \times (-\infty, h_i]$. Every $R_i$ contains $x = 0$ on
+$(-\infty, h_i]$, and since $R_i \subseteq R_j \iff q_i \preceq q_j$, the family
+$\calF = \{R_1, \dots, R_n\}$ is containment-free.
+For any open positive octant $O$ with nonempty $F := O \cap P$, define
+$a' := \min_{q \in F} X_q - \delta/2$, $b' := \min_{q \in F} Y_q - \delta/2$,
+and $c' := \min_{q \in F} Z_q - \delta/2$. Then
+$(a',\infty)\times(b',\infty)\times(c',\infty) \cap P = F$. Setting
+$\alpha := -(a' + L) < 0 < b' + L =: \beta$ and $y := c'$, we have for every $i$:
+\[
+  [\alpha,\beta]\times\{y\} \subseteq R_i
+  \iff \ell_i \le \alpha,\ r_i \ge \beta,\ h_i \ge y
+  \iff X_i \ge a',\ Y_i \ge b',\ Z_i \ge c'
+  \iff q_i \in F.
+\]
+Hence every $m_{\mathrm{seg}}(k)$-valid $k$-coloring of $\calF$ induces an
+$m_{\mathrm{seg}}(k)$-valid $k$-coloring of $P$, proving
+$m_{\mathrm{seg}}(k) \ge m_{\mathrm{anti}}(k)$.
+
+\emph{Equality $m_{\mathrm{anti}}(2) = m_{\mathrm{oct}}(2)$.}
+Clearly $m_{\mathrm{anti}}(2) \le m_{\mathrm{oct}}(2)$. Conversely, given any
+finite $P \subset \R^3$, let $M := \max_{\preceq}(P)$ (a 3D antichain) and fix
+an $m_{\mathrm{anti}}(2)$-valid $2$-coloring $c : M \to \{1,2\}$. For each
+$p \in P \setminus M$, let $M(p) := U(p) \cap M \ne \emptyset$. If $M(p)$ is
+monochromatic of color $\gamma$, set $c(p) := 3 - \gamma$; otherwise color $p$
+arbitrarily. Then every octant $O$ with $|O \cap P| \ge m_{\mathrm{anti}}(2)$ is
+bichromatic: if $O \cap P \subseteq M$ this follows from the coloring of $M$,
+while if $p \in O \cap (P \setminus M)$ then $M(p) \subseteq O \cap M$ and
+$\{p\} \cup M(p)$ already contains both colors. Combining with
+$5 \le m_{\mathrm{oct}}(2) \le 9$~\cite{KP15} completes the proof.
+\end{proof}
+
+\begin{remark}
+Even for $r = 2$ on containment-free bottomless rectangles, 2D point-only
+self-coverability fails: $R_1 = [-2,1]\times(-\infty,2]$,
+$R_2 = [-1,2]\times(-\infty,1]$, and $B = [-1.5,1.5]\times(-\infty,0.5]$ are
+pairwise non-nested, yet $B \subseteq R_1 \cup R_2$, so no point outside
+$R_1 \cup R_2$ can witness $B$; the valley octant corresponds to the horizontal
+segment $[-1-\varepsilon, 1+\varepsilon]\times\{\varepsilon\}$.
+\end{remark}
+
+%======================================================================
+\section{Asymmetric Three-Color Profiles and Two-Stage Impossibility}\label{sec:profile}
+%======================================================================
+
+To investigate pushing the exponent strictly below $\log_2 33 \approx 5.0444$,
+we generalize Theorem~\ref{thm:33} to a direct three-color peeling governed by
+an asymmetric antichain coloring profile.
+
+\begin{definition}
+A triple of positive integers $(a_1, a_2, a_3)$ is a \emph{valid $3$-color
+profile for 3D antichains} if every finite 3D antichain $A \subset \R^3$ admits
+a $3$-coloring $A = C_1 \sqcup C_2 \sqcup C_3$ such that for each $i \in \{1,2,3\}$,
+every octant $O \in \calO$ avoiding color $i$ ($O \cap C_i = \emptyset$)
+satisfies $|O \cap A| \le a_i - 1$.
+\end{definition}
+
+For example, $(9, 145, 145)$ is a known valid profile: $2$-color
+$A = C_1 \sqcup B$ via $m_2 \le 9$ (giving $a_1 = 9$), and then $2$-color
+$B = C_2 \sqcup C_3$ via $m_2 \le 9$; if $O \cap C_2 = \emptyset$ then
+$|O \cap B| = |O \cap C_3| \le 8$, so Lemma~\ref{lem:valleys} applied to
+$O \cap B$ gives $|O \cap C_1| \le (2\cdot 8 + 1)\cdot 8 = 136$ and
+$|O \cap A| \le 8 + 136 = 144$, i.e., $a_2 = a_3 = 145$.
+
+\begin{theorem}[Two-stage asymmetric three-color peeling]\label{thm:profile}
+Let $m_2 := m_{\mathrm{anti}}(2) \le 9$, and let $(a_1, a_2, a_3)$ be a valid
+$3$-color profile for 3D antichains with $a_i \ge m_2$ for all $i \in \{1,2,3\}$.
+For any integers $s_1, s_2, s_3 \ge 1$ and any finite general-position
+$P \subset \R^3$, there exists a $3$-coloring $P = C_1 \sqcup C_2 \sqcup C_3$
+such that for each permutation $(i, j, \ell)$ of $(1, 2, 3)$, every octant
+$O \in \calO$ with $|O \cap P| \ge M_i$ satisfies $|O \cap C_i| \ge s_i$, where
+\[
+  M_i := (3a_i + 2m_2 - 4)s_i + (a_i + m_2 - 2)(s_j + s_\ell) - (4a_i + 2m_2 - 6).
+\]
+\end{theorem}
+
+\begin{proof}
+Set $L_1 := s_1 + s_2 + s_3 - 2$. Define the first $L_1$ Mirsky layers
+$A_1, \dots, A_{L_1}$ of $P$, and write $P^* := \bigsqcup_{t=1}^{L_1} A_t$ and
+$U_{\mathrm{rem}} := P \setminus P^*$.
+
+\emph{Stage 1.} Color each antichain $A_t$ ($t \in [L_1]$) with a $3$-coloring
+$A_t = C_1^{(t)} \sqcup C_2^{(t)} \sqcup C_3^{(t)}$ achieving profile
+$(a_1, a_2, a_3)$, and set $C_i^* := \bigsqcup_{t=1}^{L_1} C_i^{(t)}$.
+
+\emph{Stage 2.} Every $p \in U_{\mathrm{rem}}$ satisfies
+$|U(p) \cap C_1^*| + |U(p) \cap C_2^*| + |U(p) \cap C_3^*| \ge L_1 = s_1 + s_2 + s_3 - 2$,
+so $I(p) := \{i \in \{1,2,3\} : |U(p) \cap C_i^*| \ge s_i\}$ is nonempty.
+Partition $U_{\mathrm{rem}}$ according to $I(p)$:
+\begin{itemize}[leftmargin=1.8em]
+  \item For each $i \in \{1,2,3\}$ and $\{j,\ell\} = \{1,2,3\}\setminus\{i\}$, on
+  the bucket $U_i := \{p \in U_{\mathrm{rem}} : I(p) = \{i\}\}$ apply
+  Theorem~\ref{thm:33} with the two colors $\{j, \ell\}$ and targets
+  $(s_j, s_\ell)$.
+  \item For each $2$-element subset $\{a, b\} \subset \{1,2,3\}$, assign the
+  unique missing color $\{1,2,3\}\setminus\{a,b\}$ to every point of
+  $U_{\{a,b\}} := \{p \in U_{\mathrm{rem}} : I(p) = \{a,b\}\}$.
+  \item Assign color $1$ to every point of
+  $U_{\{1,2,3\}} := \{p \in U_{\mathrm{rem}} : I(p) = \{1,2,3\}\}$.
+\end{itemize}
+
+\emph{Verification.} By symmetry, take $(i, j, \ell) = (1, 2, 3)$ and suppose an
+octant $O \in \calO$ satisfies $|O \cap C_1| \le s_1 - 1$.
+For any $p \in U_1 \cup U_{\{1,2\}} \cup U_{\{1,3\}} \cup U_{\{1,2,3\}}$, we
+have $|U(p) \cap C_1^*| \ge s_1$; since $C_1^* \subseteq C_1$ and
+$p \in O \implies U(p) \subseteq O$, none of these four sets can meet $O$.
+Every point of $U_{\{2,3\}}$ has color $1$, so $O \cap (C_2 \cup C_3)$ is
+contained in $P^* \cup U_2 \cup U_3$ (specifically, $P^*$, color $3$ of $U_2$,
+and color $2$ of $U_3$).
+
+Set $r_0 := |O \cap P^* \cap C_1|$, $r_2 := |O \cap U_2 \cap C_1|$, and
+$r_3 := |O \cap U_3 \cap C_1|$; then $r_0 + r_2 + r_3 \le |O \cap C_1| \le s_1 - 1$.
+\begin{itemize}[leftmargin=1.8em]
+  \item In each layer $A_t$ ($t \in [L_1]$), write $r_{0,t} := |O \cap A_t \cap C_1|$.
+  By Lemma~\ref{lem:valleys} applied to $O \cap A_t \cap C_1$, every point of
+  $O \cap A_t \cap (C_2 \cup C_3)$ lies in one of $2r_{0,t} + 1$ octants avoiding
+  $C_1^{(t)}$, each of size at most $a_1 - 1$. Summing over $t \in [L_1]$ gives
+  $|O \cap P^* \cap (C_2 \cup C_3)| \le (2r_0 + s_1 + s_2 + s_3 - 2)(a_1 - 1)$.
+  \item In $U_2$ (colored with $\{1, 3\}$ and targets $(s_1, s_3)$), we have
+  $|O \cap U_2 \cap C_1| = r_2 \le s_1 - 1$, so Theorem~\ref{thm:33}(a) gives
+  $|O \cap U_2 \cap C_3| \le (2r_2 + s_1 + s_3 - 1)(m_2 - 1)$.
+  \item In $U_3$ (colored with $\{1, 2\}$ and targets $(s_1, s_2)$), we have
+  $|O \cap U_3 \cap C_1| = r_3 \le s_1 - 1$, so Theorem~\ref{thm:33}(a) gives
+  $|O \cap U_3 \cap C_2| \le (2r_3 + s_1 + s_2 - 1)(m_2 - 1)$.
+\end{itemize}
+Summing these bounds and using $a_1 \ge m_2$ (so $2r_0(a_1-1) + 2(r_2+r_3)(m_2-1)$
+is maximized subject to $r_0+r_2+r_3 \le s_1-1$ at $r_0 = s_1-1,\ r_2 = r_3 = 0$),
+we obtain
+\begin{align*}
+  |O \cap P|
+  &\le (s_1 - 1) + (2r_0 + s_1 + s_2 + s_3 - 2)(a_1 - 1)
+     + (2r_2 + 2r_3 + 2s_1 + s_2 + s_3 - 2)(m_2 - 1)\\
+  &\le (s_1 - 1) + (3s_1 + s_2 + s_3 - 4)(a_1 - 1)
+     + (2s_1 + s_2 + s_3 - 2)(m_2 - 1)\\
+  &= (3a_1 + 2m_2 - 4)s_1 + (a_1 + m_2 - 2)(s_2 + s_3) - (4a_1 + 2m_2 - 5)
+   = M_1 - 1.
+\end{align*}
+Hence $|O \cap P| \ge M_1$ forces $|O \cap C_1| \ge s_1$.
+\end{proof}
+
+\begin{theorem}[Asymmetric threshold $(9, 48, 48)$]\label{thm:48}
+Suppose $(9, a_2, a_2)$ is a valid $3$-color profile for 3D antichains with
+$34 \le a_2 \le 48$. Set $A := a_2 + 7$, $B := 4a_2 + 21$, and for $\gamma > 1$
+define
+\[
+  \Psi(\gamma) := \min_{\alpha \in (0,1)}
+  \left(A\alpha^\gamma + B\left(\frac{1-\alpha}{2}\right)^\gamma\right)
+  = \left(A^{-\frac{1}{\gamma-1}} + \left(\frac{B}{2^\gamma}\right)^{-\frac{1}{\gamma-1}}\right)^{-(\gamma-1)}.
+\]
+Then the unique root $\gamma^* > 1$ of $\Psi(\gamma^*) = 1$ satisfies
+$\gamma^* < \log_2 33$ (for $a_2 = 48$, $\gamma^* \approx 5.0375 < 5.0444$), and
+$m_{\mathrm{oct}}(k) = O(k^{\gamma^*})$.
+\end{theorem}
+
+\begin{proof}
+Fix $m_2 = 9$ and apply Theorem~\ref{thm:profile} with $a_1 = 9$, $a_3 = a_2$,
+and $s_2 = s_3$. Then
+\[
+  M_1 = 41 s_1 + 32 s_2 - 48, \qquad
+  M_2 = M_3 = (a_2 + 7)s_1 + (4a_2 + 21)s_2 - (4a_2 + 12).
+\]
+Since $a_2 \ge 34$ and $s_1, s_2 \ge 1$,
+$M_2 - M_1 = (a_2 - 34)s_1 + (4a_2 - 11)s_2 + (36 - 4a_2) \ge 4a_2 - 11 + 36 - 4a_2 = 25 > 0$,
+so $\max(M_1, M_2, M_3) = M_2 < A s_1 + B s_2$.
+For any integers $k_1, k_2 \ge 1$ with $k_1 + 2k_2 = k$, setting
+$s_1 = m_{\mathrm{oct}}(k_1)$, $s_2 = s_3 = m_{\mathrm{oct}}(k_2)$ and
+inductively coloring $C_1$ with $k_1$ colors and $C_2, C_3$ with $k_2$ colors
+each yields
+\begin{equation}\label{eq:3split-rec}
+  m_{\mathrm{oct}}(k_1 + 2k_2) \le A\,m_{\mathrm{oct}}(k_1) + B\,m_{\mathrm{oct}}(k_2).
+\end{equation}
+
+To verify $\gamma^* < \log_2 33$, observe that $\Psi$ is strictly increasing in
+$a_2$, so it suffices to check $a_2 = 48$ ($A = 55$, $B = 213$) at
+$\gamma_0 := \log_2 33$. Put $r_0 := (\gamma_0 - 1)^{-1}$. Using
+$\ln 2 \in (0.69314, 0.69315)$ and $\ln 33 = 5\ln 2 + \ln(1 + 1/32) \in (3.49650, 3.49651)$,
+we have $\gamma_0 \in (5.04439, 5.04440)$ and $r_0 \in (0.247255, 0.247256)$.
+Since $\ln 55 \in (4.00733, 4.00734)$ and
+$\ln(213/33) = \ln(71/11) \in (1.86478, 1.86479)$, we obtain
+$r_0 \ln 55 < 0.99084$ and $r_0 \ln(213/33) < 0.46109$, whence
+\[
+  55^{-r_0} + \left(\frac{213}{33}\right)^{-r_0}
+  > e^{-0.99084} + e^{-0.46109}
+  > 0.37126 + 0.63058 = 1.00184 > 1.
+\]
+Hence $\Psi(\log_2 33) < 1.00184^{-4.044} < 0.9926 < 1$ (numerically
+$\Psi(\log_2 33) \approx 0.99248$, and $\Psi(\gamma^*) = 1$ at
+$\gamma^* \approx 5.0375$). Since $\lim_{\gamma\to1^+}\Psi(\gamma)=\min(A,B/2)=A>1$,
+$\lim_{\gamma\to\infty}\Psi(\gamma)=0$, and $\Psi$ is continuous and
+strictly decreasing on $(1,\infty)$, its unique root satisfies
+$\gamma^* < \log_2 33$.
+
+Finally, to pass from~\eqref{eq:3split-rec} to $m_{\mathrm{oct}}(k) = O(k^{\gamma^*})$
+with zero rounding loss, let $\alpha^* \in (0,1)$ attain $\Psi(\gamma^*) = 1$,
+and set $K_0 := \big\lceil 2 + \max\big(\frac{4}{1-\alpha^*},\,\frac{3}{\alpha^*}\big)\big\rceil$.
+Choose $C > 0$ large enough that $m_{\mathrm{oct}}(j) \le C(j-2)^{\gamma^*}$ for
+all $j \in \{3, \dots, K_0\}$. For any $k > K_0$, define
+\[
+  k_2 := \left\lfloor \frac{1-\alpha^*}{2}(k-2)\right\rfloor + 1,
+  \qquad k_1 := k - 2k_2.
+\]
+Then $k_2 > \frac{1-\alpha^*}{2}\cdot\frac{4}{1-\alpha^*} = 2$ (so $k_2 \ge 3$),
+$k_1 \ge k - (1-\alpha^*)(k-2) - 2 = \alpha^*(k-2) > 3$ (so $k_1 \ge 4$), and
+both $k_1, k_2 < k$. Moreover,
+\begin{align*}
+  k_2 - 2 &= \left\lfloor \frac{1-\alpha^*}{2}(k-2)\right\rfloor - 1
+           < \frac{1-\alpha^*}{2}(k-2),\\
+  k_1 - 2 &= (k-2) - 2\left\lfloor \frac{1-\alpha^*}{2}(k-2)\right\rfloor - 2
+           < (k-2) - (1-\alpha^*)(k-2) = \alpha^*(k-2),
+\end{align*}
+where the second line uses $\lfloor y \rfloor > y - 1$. By the induction
+hypothesis and~\eqref{eq:3split-rec},
+\[
+  m_{\mathrm{oct}}(k)
+  \le C\big(A(k_1-2)^{\gamma^*} + B(k_2-2)^{\gamma^*}\big)
+  < C\Psi(\gamma^*)(k-2)^{\gamma^*}
+  = C(k-2)^{\gamma^*}. \qedhere
+\]
+\end{proof}
+
+Note that for symmetric profiles $(m_3, m_3, m_3)$, Theorem~\ref{thm:profile}
+requires $5m_3 + 28 < 33^{\log_2 3} \approx 255.12$, i.e., $m_3 \le 45$, so the
+asymmetric profile $(9, 48, 48)$ relaxes the required bound on colors $2$ and $3$
+from $45$ to $48$.
+
+The profile $(9,48,48)$ is not the only point of the feasible region.
+\begin{proposition}[Further Pareto points and a finite-scale reduction]
+\label{prop:pareto}
+Each of the profiles $(45,45,45)$ and $(34,34,54)$ (up to permutation),
+if valid for $3$D antichains, also yields
+$m_{\mathrm{oct}}(k)=O(k^{\gamma})$ for some $\gamma<\log_2 33$ via
+Theorem~\ref{thm:profile}.  Moreover each of these profiles, and
+$(9,48,48)$, follows from a single finite-scale $2$-coloring: it
+suffices that every finite $3$D antichain $A$ admit a $2$-coloring
+$A=H\sqcup B$ such that
+\begin{enumerate}[label=(\roman*)]
+\item every octant with $\ge 9$ points of $A$ meets $H$, and every
+octant with $\ge 48$ points contains $\ge 9$ points of $B$
+\emph{(giving $(9,48,48)$)};
+\item every octant with $\ge45$ points meets $H$ and contains $\ge9$
+points of $B$ \emph{(giving $(45,45,45)$)}; or
+\item every octant with $\ge54$ points meets $H$, and every octant
+with $\ge34$ points contains $\ge9$ points of $B$
+\emph{(giving $(54,34,34)$)}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $(45,45,45)$ the symmetric case of Theorem~\ref{thm:profile}
+gives the multiplier $5\cdot45+28=253<33^{\log_2 3}\approx255.12$ at
+split ratio $1/3$, i.e.\ exponent $\log_3 253\approx5.0367<\log_2 33$.
+For $(34,34,54)$ with $m_2=9$ and $s_1=s_2$, Theorem~\ref{thm:profile}
+gives $M_1=M_2=157s_1+41s_3-148$ and $M_3=122s_1+176s_3-228$.
+At $\gamma_0=\log_2 33$ and split proportions
+$(\alpha_1,\alpha_2,\alpha_3)=(0.36204,0.36204,0.27592)$,
+\[
+116\alpha_1^{\gamma_0}+41\alpha_2^{\gamma_0}+41\alpha_3^{\gamma_0}
+\approx0.99538<1,\qquad
+61\alpha_1^{\gamma_0}+61\alpha_2^{\gamma_0}+176\alpha_3^{\gamma_0}
+\approx0.99119<1,
+\]
+so the same negative-shift induction as in Theorem~\ref{thm:48}
+gives exponent $<\gamma_0$.
+
+For the reduction, $2$-color $B=C_2\sqcup C_3$ with $m_2\le9$ and set
+$C_1=H$.  If an octant $O$ avoids $C_2$, then
+$|O\cap B|=|O\cap C_3|\le8$; hence in case (i) $|O\cap A|\ge48$ would
+force $|O\cap B|\ge9$, a contradiction, so $|O\cap A|\le47$ and
+$a_2=48$, and symmetrically $a_3=48$; if $O$ avoids $C_1=H$ then
+$|O\cap A|\le8$ by the first condition, so $a_1=9$.  Cases (ii) and
+(iii) are identical with the respective thresholds.
+\end{proof}
+
+Thus no simultaneous $3$-coloring principle and no constant shallow
+hitting set is needed to break $\log_2 33$: one fixed-scale
+$(1,9)$-$2$-coloring as above would suffice.  We now prove, however,
+that \emph{no} two-stage splitting strategy on antichains can reach
+such a profile or beat $\log_2 33$.
+
+\begin{theorem}[Impossibility of asymmetric $(3, M)$ two-colorings]\label{thm:3M}
+For every integer $M \ge 2$, there exists a general-position set
+$P \subset \R^2$ of $M(M^2 + M + 1)$ points (embedding via
+$(x,y) \mapsto (x,-x,y)$ as a 3D antichain) such that in every $2$-coloring
+$P = R \sqcup B$, either some bottomless rectangle $[a,b]\times[c,\infty)$
+contains exactly $3$ points of $P$, all in $B$, or some bottomless rectangle
+contains exactly $M$ points of $P$, all in $R$.
+\end{theorem}
+
+\begin{proof}
+For each $m \in \{1, \dots, M\}$, define a gadget $G_m$ shifted horizontally by
+$3Mm$:
+\begin{align*}
+  p_{\mathrm{top}}^{(m)} &:= (3Mm,\ 1000),\\
+  y_j^{(m)} &:= (3Mm - M - 1 + j,\ 1000 - 10j) && (1 \le j \le M),\\
+  z_{j,\ell}^{(m)} &:= \left(3Mm + M + 1 - j - \frac{\ell}{M+1},\ 1000 - 10j - \frac{\ell}{M+1}\right)
+  && (1 \le j,\ell \le M).
+\end{align*}
+Let $P := \bigsqcup_{m=1}^M G_m$ ($|P| = M(M^2 + M + 1)$). Each $G_m$ has
+$x$-coordinates contained in $[3Mm - M,\ 3Mm + M)$, so consecutive gadgets are
+separated horizontally by distance greater than $M$. Within $G_m$, all
+$x$-coordinates are pairwise distinct; $x(y_j^{(m)})$ increases and
+$y(y_j^{(m)})$ decreases with $j$; both $x(z_{j,\ell}^{(m)})$ and
+$y(z_{j,\ell}^{(m)})$ strictly decrease in the lexicographic order on $(j,\ell)$,
+with $y(z_{j,\ell}^{(m)}) \in (1000 - 10j - 1,\ 1000 - 10j)$ lying strictly
+between $y(y_{j+1}^{(m)})$ and $y(y_j^{(m)})$.
+
+Suppose for contradiction that $P = R \sqcup B$ avoids both $3$-element
+bottomless rectangles contained in $B$ and $M$-element bottomless rectangles
+contained in $R$. Fix any $m \in [M]$.
+\begin{enumerate}[leftmargin=1.8em]
+  \item The rectangle $T_L^{(m)} := [3Mm - M,\ 3Mm - 1] \times [1000 - 10M,\ \infty)$
+  intersects $P$ in precisely $\{y_1^{(m)}, \dots, y_M^{(m)}\}$ (size $M$), so
+  some $y_{j^*}^{(m)}$ lies in $B$.
+  \item Set $T_{R, j^*}^{(m)} := \big[x(z_{j^*, M}^{(m)}),\ x(z_{j^*, 1}^{(m)})\big] \times [1000 - 10j^* - 1,\ \infty)$.
+  Every $z_{i,\ell}^{(m)}$ with $i < j^*$ has $x$-coordinate at least
+  $3Mm + M + 1 - j^* + \frac{1}{M+1} > x(z_{j^*,1}^{(m)})$, while every
+  $z_{i,\ell}^{(m)}$ with $i > j^*$ has $x$-coordinate at most
+  $3Mm + M - j^* - \frac{1}{M+1} < x(z_{j^*,M}^{(m)})$. All other points of $G_m$
+  have $x \le 3Mm < x(z_{j^*,M}^{(m)})$. Thus
+  $T_{R, j^*}^{(m)} \cap P = \{z_{j^*, 1}^{(m)}, \dots, z_{j^*, M}^{(m)}\}$
+  (size $M$), so some $z_{j^*, \ell^*}^{(m)}$ lies in $B$.
+  \item Consider
+  $R_*^{(m)} := \big[x(y_{j^*}^{(m)}),\ x(z_{j^*, \ell^*}^{(m)})\big] \times \big[y(z_{j^*, \ell^*}^{(m)}),\ \infty\big)$.
+  Clearly $y_{j^*}^{(m)}, p_{\mathrm{top}}^{(m)}, z_{j^*, \ell^*}^{(m)} \in R_*^{(m)}$.
+  For all other points of $G_m$: $y_i^{(m)}$ with $i < j^*$ lies left of
+  $x(y_{j^*}^{(m)})$; $y_i^{(m)}$ with $i > j^*$ has height
+  $\le 1000 - 10j^* - 10 < y(z_{j^*, \ell^*}^{(m)})$; $z_{i,\ell}^{(m)}$ with
+  $(i,\ell) <_{\mathrm{lex}} (j^*, \ell^*)$ lies right of $x(z_{j^*, \ell^*}^{(m)})$;
+  and $z_{i,\ell}^{(m)}$ with $(i,\ell) >_{\mathrm{lex}} (j^*, \ell^*)$ has
+  height $< y(z_{j^*, \ell^*}^{(m)})$. All other $G_{m'}$ ($m' \ne m$) are
+  disjoint in $x$. Thus
+  $R_*^{(m)} \cap P = \{y_{j^*}^{(m)},\ p_{\mathrm{top}}^{(m)},\ z_{j^*, \ell^*}^{(m)}\}$
+  (size $3$). Since $y_{j^*}^{(m)}, z_{j^*, \ell^*}^{(m)} \in B$, we must have
+  $p_{\mathrm{top}}^{(m)} \in R$.
+\end{enumerate}
+Since this holds for all $m \in [M]$, the bottomless rectangle
+$T_0 := [3M,\ 3M^2] \times [1000,\ \infty)$ intersects $P$ in precisely
+$\{p_{\mathrm{top}}^{(1)}, \dots, p_{\mathrm{top}}^{(M)}\} \subseteq R$
+(all other points have height $\le 990 < 1000$), a contradiction.
+
+Finally, shifting every point of $G_m$ upward by $\frac{m}{100 M^2}$ puts $P$ in
+general position without altering any of the above rectangle intersections
+($p_{\mathrm{top}}^{(m)}$ remains above $1000$ and all $y_j^{(m)}, z_{j,\ell}^{(m)}$
+remain below $991$). Under $(x,y) \mapsto (x,-x,y) \in \R^3$, all $x$-coordinates
+are distinct, so the image is a 3D antichain where every $[a,b]\times[c,\infty)$
+becomes the positive octant $[a,\infty)\times[-b,\infty)\times[c,\infty)$.
+\end{proof}
+
+\begin{corollary}[No two-stage splitting beats $\log_2 33$]\label{cor:no-2stage}
+Suppose a $3$-color profile $(a_1, a_2, a_2)$ for 3D antichains is obtained in
+two stages by first $2$-coloring $A = C_1 \sqcup B$ with asymmetric thresholds
+$(m_R, m_B)$ (every monochromatic $B$-octant has size $\le m_R - 1$ and every
+monochromatic $C_1$-octant has size $\le m_B - 1$), and then $2$-coloring
+$B = C_2 \sqcup C_3$ via $m_2 = 9$ and bounding $a_2$ by Lemma~\ref{lem:valleys}.
+Then $(a_1, a_2, a_2) = (m_R,\ 17m_B - 8,\ 17m_B - 8)$ cannot achieve
+$a_2 \le 48$ and cannot yield an exponent below $\log_2 33$ via
+Theorem~\ref{thm:profile}.
+\end{corollary}
+
+\begin{proof}
+In the two-stage construction, an octant missing $C_2$ satisfies
+$|O \cap B| = |O \cap C_3| \le 8$, so Lemma~\ref{lem:valleys} gives
+$|O \cap C_1| \le (2\cdot 8 + 1)(m_B - 1) = 17(m_B - 1)$ and
+$|O \cap A| \le 8 + 17(m_B - 1) = 17m_B - 9$, i.e., $a_2 = 17m_B - 8$.
+By Theorem~\ref{thm:3M} (with $R$ and $B$ swapped), $m_B \le 3$ is impossible
+for any finite $m_R$. Thus $m_B \ge 4$ and $a_2 \ge 17(4) - 8 = 60 > 48$.
+In Theorem~\ref{thm:profile} with $m_2 = 9$ and $s_2 = s_3$, the bound
+$M_2 = (a_2 + 7)s_1 + (4a_2 + 21)s_2 - (4a_2 + 12)$ is independent of $a_1$ and
+satisfies $M_2 \ge 67 s_1 + 261 s_2 - 252$. At $\gamma_0 = \log_2 33$
+($r_0 = (\gamma_0 - 1)^{-1} \approx 0.247256$), we have
+\[
+  67^{-r_0} + \left(\frac{261}{33}\right)^{-r_0}
+  \approx 0.3536 + 0.5997 = 0.9533 < 1,
+\]
+so $\Psi_{67,261}(\log_2 33) > 1$ and the recurrence cannot beat $\log_2 33$.
+\end{proof}
+
+%======================================================================
+\section{Barriers to Static Shallow Hitting Set Reductions}\label{sec:static}
+%======================================================================
+
+A natural alternative to dynamic coloring on 3D antichains is to construct a
+uniform $c$-shallow hitting set $H \subseteq A$ for $m$-octants: indeed, setting
+$M := c + 9$, assigning $H$ to color $1$, and $2$-coloring $A \setminus H$ via
+$m_2 \le 9$ leaves at least $9$ points of $A \setminus H$ in every $M$-octant
+and immediately yields the symmetric $3$-color profile $(c+9, c+9, c+9)$, i.e.,
+$m_{\mathrm{anti}}(3) \le c + 9$. By Theorem~\ref{thm:profile}, any constant
+$c \le 36$ gives $m_{\mathrm{anti}}(3) \le 45$ and breaks $\log_2 33$ on all
+three problems simultaneously (giving $\log_3(5\cdot 45 + 28) = \log_3 253 \approx 5.0367 < 5.0444$).
+
+Inspired by Planken and Ueckerdt's bounded-degree reduction~\cite{PU24}, one
+might try to construct an auxiliary bounded-degree family $\calW$ of canonical
+subsets of $V$ and round a fractional hitting set deterministically via the
+Beck--Fiala method~\cite{BF81}. We first record the sharp Beck--Fiala rounding
+bound (which improves the $eD$ constant of~\cite[Theorem~4]{PU24} to $2D-1$ in
+the uniform case without requiring regularity or dummy copies).
+
+\begin{theorem}[Sharp Beck--Fiala rounding for bounded-degree families]\label{thm:bf}
+Let $\calW$ be a finite family of subsets of a finite ground set $V$ such that
+every $v \in V$ lies in at most $D \ge 1$ sets of $\calW$, and every
+$W \in \calW$ has size $|W| \in [m_1, \rho m_1]$ for some $m_1 \ge 1$ and
+$\rho \ge 1$. Then there exists $H \subseteq V$ such that for every $W \in \calW$,
+\[
+  1 \le |W \cap H| \le \lceil \rho D \rceil + D - 1.
+\]
+In particular, for uniform families ($\rho = 1$), $|W \cap H| \le 2D - 1$.
+Moreover, the ceiling is tight (e.g., at $\rho = 1.5, D = 3$, the worst case is
+$\lceil 4.5 \rceil + 3 - 1 = 7$, not $\lfloor 4.5 \rfloor + 3 - 1 = 6$).
+\end{theorem}
+
+\begin{proof}
+If $m_1 \le D$, take $H := V$; then for every $W \in \calW$,
+$1 \le |W| \le \rho m_1 \le \rho D \le \lceil \rho D \rceil + D - 1$.
+Assume $m_1 > D$, and initialize $x^{(0)}_v := D / m_1 \in (0, 1)$ for all
+$v \in V$. At step $s \ge 0$, let $F_s := \{v \in V : 0 < x^{(s)}_v < 1\}$ be
+the set of floating coordinates, and set
+$\calW_s := \{W \in \calW : |W \cap F_s| \ge D + 1\}$.
+Double-counting incidences between $F_s$ and $\calW_s$ gives
+\[
+  (D + 1)|\calW_s| \le \sum_{W \in \calW_s} |W \cap F_s| \le D |F_s|,
+\]
+so $|\calW_s| < |F_s|$ whenever $F_s \ne \emptyset$. Therefore the linear system
+$\sum_{v \in W \cap F_s} \delta_v = 0$ ($W \in \calW_s$) has a nonzero solution
+$\delta \in \R^{F_s}$. Setting $x^{(s+1)} := x^{(s)} + \lambda \delta$ for the
+smallest $\lambda > 0$ at which some floating coordinate hits $0$ or $1$ keeps
+all coordinates in $[0,1]$ and strictly decreases $|F_s|$. Repeating until
+$F_T = \emptyset$ yields an integral vector $x^{(T)} \in \{0,1\}^V$; let
+$H := \{v \in V : x^{(T)}_v = 1\}$.
+
+Fix any $W \in \calW$, and let $s^*$ be the first step at which
+$|W \cap F_{s^*}| \le D$. Because $W \in \calW_s$ for all $s < s^*$, the sum
+$\sum_{v \in W} x^{(s)}_v$ is invariant through step $s^*$:
+\[
+  \sum_{v \in W} x^{(s^*)}_v = \sum_{v \in W} x^{(0)}_v = \frac{D}{m_1}|W| \in [D, \rho D].
+\]
+Write $W_{\mathrm{int}} := W \setminus F_{s^*}$, $W_{\mathrm{flt}} := W \cap F_{s^*}$,
+$a := \sum_{v \in W_{\mathrm{int}}} x^{(s^*)}_v \in \Z_{\ge 0}$, and
+$b := |W_{\mathrm{flt}}| \in \{0, 1, \dots, D\}$. Integer coordinates never
+change after step $s^*$, so $a \le |W \cap H| \le a + b$.
+\begin{itemize}[leftmargin=1.8em]
+  \item If $b = 0$, then $|W \cap H| = a \in [D, \rho D] \subseteq [1, \lceil\rho D\rceil + D - 1]$.
+  \item If $1 \le b \le D$, then $0 < \sum_{v \in W_{\mathrm{flt}}} x^{(s^*)}_v < b \le D$
+  strictly. Hence $a = \frac{D}{m_1}|W| - \sum_{v \in W_{\mathrm{flt}}} x^{(s^*)}_v > D - b \ge 0$,
+  which forces $a \ge 1$ since $a \in \Z$, giving $|W \cap H| \ge a \ge 1$.
+  Likewise $a < \frac{D}{m_1}|W| \le \rho D$ forces $a \le \lceil\rho D\rceil - 1$,
+  giving $|W \cap H| \le a + b \le \lceil\rho D\rceil + D - 1$.
+\end{itemize}
+At $\rho = 1.5, D = 3$, a set $W$ leaving $\calW_s$ with $a = 4$ and $b = 3$
+floating entries $(0.2, 0.2, 0.1)$ (sum $4.5 = \rho D$) can subsequently have
+all three floating entries rounded to $1$, attaining $|W \cap H| = 7$.
+\end{proof}
+
+If a 3D antichain $V$ admitted a family $\calW$ with $|W| \in [m_1, \rho m_1]$,
+maximum degree $D$, inner covering (every $m$-octant contains some $W \in \calW$),
+and outer covering by $K$ sets (every $m$-octant is covered by at most $K$ sets
+of $\calW$), then Theorem~\ref{thm:bf} would immediately produce a
+$K(\lceil \rho D\rceil + D - 1)$-shallow hitting set. Our main impossibility
+theorem proves that \emph{no such family $\calW$ exists for any constants
+$(D, K, \rho)$}, even for static 2D positive quadrants on the grid $[N]^2$
+(which embed into primal homothets of $\Delta$ and 3D antichains, and already
+admit $2$-shallow hitting sets~\cite{KP19}).
+
+\begin{theorem}[$\Omega(\log^* N)$ impossibility of constant-$(D,K,\rho)$ outer-covering families]\label{thm:logstar}
+Fix any integers $D \ge 1$, $K \ge 1$ and any real $\rho \ge 1$. There exists a finite
+integer $t_0 = t_0(D, K, \rho)$ (a tower of exponentials of height $K+1$) such
+that for every integer $t \ge t_0$, setting $N := 2^t$, $V := \{1, \dots, N\}^2$,
+and $Q_j := \{1, \dots, 2^j\} \times \{1, \dots, 2^{t-j}\}$ ($0 \le j \le t$,
+each of size $N$), there is \emph{no} family $\calW \subseteq 2^V$ of arbitrary
+subsets of $V$ satisfying all three conditions:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $|W| \le \rho N$ for every $W \in \calW$;
+  \item every $p \in V$ belongs to at most $D$ sets of $\calW$
+  (writing $\calW(p) := \{W \in \calW : p \in W\}$, $|\calW(p)| \le D$);
+  \item for every $j \in \{0, 1, \dots, t\}$, there exists a subcollection
+  $\calC_j \subseteq \calW$ of size $|\calC_j| \le K$ with
+  $Q_j \subseteq \bigcup_{W \in \calC_j} W$.
+\end{enumerate}
+Moreover, after tiny perturbation and the map $(a,b) \mapsto (-a,-b,a+b)$, $V$
+embeds as a general-position 3D antichain (and primal homothets of a triangle)
+in which every $Q_j$ is realized by an open positive octant of exact size $N$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that such a family $\calW$ exists. Define constants
+$C_k := (4D)^k$ for $k = 0, 1, \dots, K+1$, and define threshold sizes $M_k$
+recursively backward from $k = K+1$ down to $0$ by
+\[
+  M_{K+1} := 1, \qquad
+  M_k := \max\!\Big(2DM_{k+1},\ 16\max(k,1)\rho \cdot 2^{(4C_k + 1)(D M_{k+1} + 2)}\Big)
+  \quad (0 \le k \le K).
+\]
+Set $t_0 := M_0$, and assume $t \ge t_0$. We prove by induction on
+$k = 0, 1, \dots, K+1$ the following claim $I(k)$:
+
+\begin{quote}
+There exist $k$ pairwise distinct sets $W_0, \dots, W_{k-1} \in \calW$ and a
+subset $J_k \subseteq \{0, 1, \dots, t\}$ of size $m_k := |J_k|$ and span
+$S_k := \max J_k - \min J_k$ such that: (i) $\{W_0, \dots, W_{k-1}\} \subseteq \calC_j$
+for every $j \in J_k$; (ii) $S_k \le C_k m_k$; and (iii) $m_k \ge M_k$.
+\end{quote}
+
+\emph{Base case $k = 0$.} Take $J_0 := \{0, 1, \dots, t\}$ with the empty list
+of sets. Then $m_0 = t + 1 > t_0 = M_0$ and $S_0 = t < m_0 = C_0 m_0$.
+
+\emph{Inductive step $k \to k+1$ ($0 \le k \le K$).} Assume $I(k)$ holds. Set
+$U_k := \bigcup_{i=0}^{k-1} W_i$ (with $U_0 := \emptyset$), so
+$|U_k| \le k\rho N$. Write $J_k = \{j_1 < j_2 < \dots < j_{m_k}\}$, and define
+\[
+  r := \left\lfloor \frac{1}{4C_k + 1}\log_2\!\left(\frac{m_k}{16\max(k,1)\rho}\right)\right\rfloor.
+\]
+Since $m_k \ge M_k \ge 16\max(k,1)\rho \cdot 2^{(4C_k+1)(DM_{k+1}+2)}$ and
+$DM_{k+1}+2$ is an integer, we have $r \ge D M_{k+1} + 2 \ge 3$. Also
+$r \le \log_2 m_k$ implies $m_k \ge 2r$. Set $q := \lfloor m_k / r \rfloor \ge 2$;
+since $m_k / r < q + 1 \le 2q$, we have $q > \frac{m_k}{2r}$.
+
+For each $s \in \{1, \dots, q\}$, define $L_s := j_{(s-1)r + 1}$ and
+$R_s := j_{sr}$. Because $r \ge 3$, we have
+$0 \le L_1 < R_1 < L_2 < R_2 < \dots < L_q < R_q \le t$ and $L_2 \ge 3 \ge 2$,
+with $\sum_{s=1}^q (R_s - L_s) \le R_q - L_1 \le S_k \le C_k m_k$.
+Let $\bar{\Delta} := S_k / q$; then $\bar{\Delta} < \frac{C_k m_k}{m_k/(2r)} = 2 C_k r$.
+Define the set of \emph{good} blocks
+$G := \{s \in [q] : R_s - L_s \le 2\bar{\Delta}\}$.
+If $|G| < q/2$, then $q - |G| > q/2$ and
+$\sum_{s \notin G}(R_s - L_s) > (q - |G|)\cdot 2\bar{\Delta} > q\bar{\Delta} = S_k \ge \sum_{s=1}^q (R_s - L_s)$,
+a contradiction. Thus $|G| \ge \frac{q}{2} > \frac{m_k}{4r}$.
+
+For each $s \in G$, define the grid rectangle $B_s \subseteq V$ by
+\[
+  B_s := I_s \times \big([1, 2^{t - R_s}] \cap \Z\big),
+  \qquad\text{where }
+  I_s := \begin{cases}
+    \{1\} & \text{if } L_s = 0,\\
+    (2^{L_s - 1}, 2^{L_s}] \cap \Z & \text{if } L_s \ge 1.
+  \end{cases}
+\]
+Since $L_1 < L_2 < \dots < L_q$ and $L_2 \ge 2$, the intervals $I_s$ are
+pairwise disjoint, so the rectangles $\{B_s : s \in G\}$ are pairwise disjoint
+subsets of $V$. For every $s \in G$, every $(a,b) \in B_s$, and every
+$j \in [L_s, R_s]$, we have $1 \le a \le 2^{L_s} \le 2^j$ and
+$1 \le b \le 2^{t - R_s} \le 2^{t - j}$, so $B_s \subseteq Q_j$.
+Moreover, since $R_s - L_s \le 2\bar{\Delta} < 4 C_k r$,
+\[
+  |B_s| \ge 2^{L_s - 1}\cdot 2^{t - R_s} = \frac{N}{2\cdot 2^{R_s - L_s}}
+  > \frac{N}{2\cdot 2^{4C_k r}}
+\]
+(for $L_s = 0$, $|B_1| = 2^{t - R_1} = N / 2^{R_1 - L_1}$, which is twice as
+large). Summing over all $s \in G$ and using $r \le 2^r$ together with the
+definition of $r$,
+\[
+  \left|\bigsqcup_{s \in G} B_s\right|
+  > |G| \cdot \frac{N}{2\cdot 2^{4C_k r}}
+  > \frac{m_k}{8 r \cdot 2^{4C_k r}}\,N
+  \ge \frac{m_k}{8 \cdot 2^{(4C_k + 1)r}}\,N
+  \ge 2\max(k,1)\rho N > k\rho N \ge |U_k|.
+\]
+Consequently, there exist $s^* \in G$ and a point $p_k \in B_{s^*} \setminus U_k$.
+
+For each of the $r$ indices $j \in J_k \cap [L_{s^*}, R_{s^*}]$, we have
+$p_k \in B_{s^*} \subseteq Q_j \subseteq \bigcup_{W \in \calC_j} W$, so
+$\calC_j \cap \calW(p_k) \ne \emptyset$. Since $|\calW(p_k)| \le D$, by the
+pigeonhole principle there exists $W_k \in \calW(p_k)$ belonging to $\calC_j$
+for a subset $J_{k+1} \subseteq J_k \cap [L_{s^*}, R_{s^*}]$ of size
+$m_{k+1} := |J_{k+1}| \ge r / D > M_{k+1}$.
+Because $p_k \notin U_k = W_0 \cup \dots \cup W_{k-1}$ and $p_k \in W_k$, the set
+$W_k$ is distinct from $W_0, \dots, W_{k-1}$. Finally,
+\[
+  S_{k+1} = \max J_{k+1} - \min J_{k+1} \le R_{s^*} - L_{s^*}
+  < 4 C_k r \le 4 C_k (D m_{k+1}) = (4D)^{k+1} m_{k+1} = C_{k+1} m_{k+1}.
+\]
+This completes the induction.
+
+Applying $I(K+1)$ yields $m_{K+1} \ge 1$; picking any $j^* \in J_{K+1}$, the
+cover $\calC_{j^*}$ contains the $K+1$ pairwise distinct sets
+$W_0, \dots, W_K$, contradicting $|\calC_{j^*}| \le K$.
+
+For the embedding, perturb each $(a,b) \in \{1,\dots,N\}^2$ to
+$\tilde{p}_{a,b} := (-a + \varepsilon_{a,b},\ -b + \varepsilon'_{a,b})$ with
+$|\varepsilon_{a,b}|, |\varepsilon'_{a,b}| < 0.01$ so that all $x$, $y$, and
+$x+y$ coordinates are pairwise distinct. Then for every $j \in \{0,\dots,t\}$,
+the homothetic triangle
+$T_j := \{(x,y) : x > -2^j - 0.1,\ y > -2^{t-j} - 0.1,\ x+y < 0\}$
+captures precisely $\{\tilde{p}_{a,b} : (a,b) \in Q_j\}$ (since
+$-a - b + 0.02 < 0$), and $(x,y) \mapsto (x, y, -x-y)$ lifts $\tilde{V}$ to a
+general-position 3D antichain in which every $T_j$ is an open positive octant.
+\end{proof}
+
+We conclude by recording two additional explicit counterexamples showing that
+neither inclusion-minimal hitting sets (as used for pseudohalfplanes~\cite{KP19})
+nor the Lov\'asz Local Lemma can produce shallow hitting sets for primal
+homothets of a triangle.
+
+\begin{proposition}[Additional barriers on primal homothets of a triangle]\label{prop:static-barriers}
+Let $\Delta = \{(x,y) : x \ge 0,\ y \ge 0,\ x+y \le 1\}$.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item \emph{(Inclusion-minimal hitting sets are arbitrarily non-shallow.)}
+  For every integer $m \ge 2$, there exists a general-position set
+  $V \subset \R^2$ of $m^2$ points and an inclusion-minimal hitting set
+  $H \subseteq V$ of all $m$-element positive homothets of $\Delta$ such that
+  some $m$-element homothet $T_0$ satisfies $|T_0 \cap H| = m$.
+  \item \emph{(Linear maximum degree.)}
+  For every $m \ge 3$ and $n \ge 1$, there exists a general-position set
+  $V \subset \R^2$ of $1 + n(m-1)$ points containing a point $v$ that belongs to
+  at least $n$ distinct $m$-element positive homothets of $\Delta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Set $\varepsilon_i := \frac{i}{100m} \in (0, 0.01]$ and
+$h_i := (i - \varepsilon_i,\ m + 1 - i)$ for $i = 1, \dots, m$, and let
+$H := \{h_1, \dots, h_m\}$. For each $i \in [m]$, place a general-position
+cluster $P_i$ of $m - 1$ points inside
+$[i + 0.3,\ i + 0.4] \times [m + 1 - i - 0.1,\ m + 1 - i - 0.05]$, and set
+$V := H \sqcup P_1 \sqcup \dots \sqcup P_m$ ($|V| = m^2$).
+\begin{itemize}[leftmargin=1.8em]
+  \item The homothet $T_0 := \{x \ge 0,\ y \ge 0,\ x+y \le m+1\}$ contains all
+  of $H$ (since $x(h_i) \ge 0.99 > 0$ and $x(h_i)+y(h_i) = m+1-\varepsilon_i < m+1$)
+  and misses every $P_i$ (since every $p \in P_i$ has
+  $x(p)+y(p) \ge (i+0.3)+(m+1-i-0.1) = m+1.2 > m+1$). Hence $T_0 \cap V = H$
+  and $|T_0 \cap H| = m$.
+  \item For each $i \in [m]$, the homothet
+  $T_i := \{x \ge i - \varepsilon_i,\ y \ge m+1-i-0.1,\ x+y \le m+1.4\}$
+  contains $h_i$ and $P_i$ (as $x(p) \ge i+0.3 > i-\varepsilon_i$ and
+  $x(p)+y(p) \le m+1.35 < m+1.4$). For $j < i$, both $h_j$ and $P_j$ satisfy
+  $x \le j + 0.4 \le i - 0.6 < i - \varepsilon_i$; for $j > i$, both $h_j$ and
+  $P_j$ satisfy $y \le m + 1 - j \le m - i < m + 1 - i - 0.1$. Hence
+  $T_i \cap V = \{h_i\} \cup P_i$ (size $m$) and $T_i \cap H = \{h_i\}$,
+  witnessing inclusion-minimality of $H$.
+  \item Let $T = \{x \ge a,\ y \ge b,\ x+y \le s\}$ be any homothet disjoint
+  from $H$. If $T$ contained $p \in P_u$ and $q \in P_v$ with $1 \le u < v \le m$,
+  then $a \le x(p) \le u + 0.4 < u + 1 - 0.01 \le x(h_{u+1})$,
+  $b \le y(q) \le m + 1 - v - 0.05 \le m - u - 0.05 < m - u = y(h_{u+1})$, and
+  $s \ge x(p) + y(p) \ge m + 1.2 > m + 1 > x(h_{u+1}) + y(h_{u+1})$, forcing
+  $h_{u+1} \in T$, a contradiction. Thus $T$ intersects at most one cluster
+  $P_u$, so $|T \cap V| \le m - 1$. Therefore $H$ hits every $m$-element
+  homothet of $\Delta$.
+\end{itemize}
+
+(b) Let $v := (0, 0)$, and for $k = 2, \dots, n+1$ set $w_k := (k, -1/k)$ and
+place a general-position cluster $U_k$ of $m - 2$ points in the open ball of
+radius $\varepsilon / 4$ around $(-1/k, k)$, where
+$0 < \varepsilon < \frac{1}{10(n+2)^2}$. For each $k \in \{2,\dots,n+1\}$, define
+$T_k := \{x \ge -1/k - \varepsilon,\ y \ge -1/k - \varepsilon,\ x+y \le k - 1/k + \varepsilon\}$.
+Then $v \in T_k$ (as $k - 1/k \ge 1.5 > 0$), $w_k \in T_k$, and $U_k \subset T_k$.
+For $2 \le j < k$, every point of $U_j$ has
+$x < -1/j + \varepsilon/4 \le -1/(k-1) + \varepsilon/4 < -1/k - \varepsilon$ and
+$w_j$ has $y = -1/j < -1/k - \varepsilon$. For $j > k$, both $w_j$ and every
+point of $U_j$ have $x + y \ge j - 1/j - \varepsilon/2 > k - 1/k + \varepsilon$.
+Hence $T_k \cap V = \{v, w_k\} \cup U_k$ has exact size $m$ for all $n$ values
+of $k$, and all $n$ distinct sets contain $v$.
+\end{proof}
+
+\begin{theorem}[Failure of global side-length order with centerpoint greedy]
+\label{thm:greedy-barrier}
+For every integer $m\ge 6$ there exist a finite set $V\subset\R^2$ in
+general position and a positively homothetic triangle
+$T^*=\{x\ge 0,\ y\ge 0,\ x+y\le 1\}$ containing exactly $m$ points of $V$
+such that the following greedy algorithm selects every point of
+$T^*\cap V$.  Scan the inclusion-minimal $m$-point positively homothetic
+triangles in nondecreasing order of side length
+$\lambda(T)=s-a-b$ for $T=\{x\ge a,\ y\ge b,\ x+y\le s\}$; whenever an
+unhit triangle is reached, add to $H$ a Rado $(1/3)$-centerpoint of its
+$m$ points.  The output satisfies $|T^*\cap H|=m$.  In particular this
+algorithm achieves no constant $c$-shallow hitting set.
+\end{theorem}
+
+\begin{proof}
+We give the construction for $m=3q+1$, $q\ge 2$, in full; the cases
+$m=3q$ and $m=3q+2$ are obtained by the modifications at the end.
+Put $r=q+1$.  We first force $r$ points of $T^*$ into $H$ from the
+corner $(0,0)$; analogous configurations at the other two corners force
+$q$ further points each.
+
+For $j=1,\dots,r$ set
+\[
+a_j=b_j=-10^{\,j-r-1},\qquad
+\delta_j=4^{-j}10^{-r-3},\qquad s_j=3\delta_j,\qquad
+\eta=10^{-6}\delta_r .
+\]
+Thus $|a_{j+1}|=10|a_j|$, $s_j=\frac34\delta_{j-1}<\delta_{j-1}$ for
+$j\ge2$, and $s_1<10^{-3}|a_1|$.  Place the following points.
+\begin{itemize}
+\item $p_j=(\delta_j,\delta_j)\in T^*$ for $j=1,\dots,r$;
+\item $c_j=(a_j+2\eta,a_j+2\eta)$ for $j=2,\dots,r$;
+\item clusters $A_j$ ($j=1,\dots,r$), each of $q$ points with
+$x\in(a_j,a_j+\eta)$ and $x+y\in(s_j-0.1\eta,s_j)$, hence outside $T^*$;
+\item clusters $B_j$, the reflections of $A_j$ in the line $x=y$.
+\end{itemize}
+Let $T_j=\{x\ge a_j,\ y\ge b_j,\ x+y\le s_j\}$, so
+$\lambda(T_j)=2|a_j|+s_j$ and
+$\lambda(T_1)<\cdots<\lambda(T_r)<0.201$.
+
+\emph{Step 1: $T_j$ contains exactly $m$ points, with unique centerpoint
+$p_j$.}  For $i<j$, the points of $A_i,B_i$ have $x+y>s_j$ and $p_i$ has
+$x+y=2\delta_i>s_j$, while $c_i\in T_j$ for $2\le i\le j$.  For $i>j$,
+$A_i$ lies left of $x=a_j$, $B_i$ below $y=b_j$, and $c_i$ left of
+$x=a_j$, while $p_i\in T_j$.  Hence, with
+$SW_j=\{p_{j+1},\dots,p_r\}\cup\{c_2,\dots,c_j\}$ of size $q$,
+\[
+T_j\cap V=A_j\sqcup B_j\sqcup\{p_j\}\sqcup SW_j,\qquad |T_j\cap V|=3q+1=m.
+\]
+Every midpoint of a point of $A_j$ and a point of $B_j$ lies within
+$2\eta$ of $(1.5\delta_j,1.5\delta_j)$, strictly northeast of $p_j$,
+whereas every point of $SW_j$ lies on $x=y$ at $x\le\delta_j/4$
+(namely $x=\delta_i$ for $p_i$, $i>j$, and $x=a_i+2\eta<0$ for $c_i$),
+strictly southwest of $p_j$.  (The inclusion-minimal triangle
+$\widehat T_j\subseteq T_j$ actually scanned satisfies
+$\lambda(\widehat T_j)=\lambda(T_j)-O(\eta)$, so all order and
+interference inequalities below are preserved.)  Thus
+$p_j\in\operatorname{int}\operatorname{conv}\{u,v,w\}$ for all
+$u\in A_j$, $v\in B_j$, $w\in SW_j$, so every closed halfplane through
+$p_j$ contains one of $A_j,B_j,SW_j$ together with $p_j$, at least
+$q+1=\lceil m/3\rceil$ points: $p_j$ is a $(1/3)$-centerpoint.
+It is unique: $\{x\le x(u)\}$ meets $T_j\cap V$ inside $A_j$ for
+$u\in A_j$ (at most $q$ points), symmetrically for $B_j$, and
+$\{x+y\le x(w)+y(w)\}$ meets it inside $SW_j$ for $w\in SW_j$.
+
+\emph{Step 2: no smaller triangle interferes.}  Inductively assume
+$p_1,\dots,p_{j-1}\in H$ already, and suppose an unhit $m$-point
+triangle $T'=\{x\ge a',\ y\ge b',\ x+y\le s'\}$ with
+$\lambda(T')<\lambda(T_j)$ had centerpoint
+$p'\in (T_j\cap V)\setminus\{p_j\}$ (if $p'=p_j$ there is nothing to
+prove).  If $p'\in A_j$, the halfplane $\{x\le x(p')\}$ must contain
+$q+1$ points of $T'$, but $|A_j|=q$, so $T'$ contains a point with
+$x\le a_j+\eta$ outside $A_j$, forcing $a'\le a_{j+1}+2\eta
+=-10|a_j|+2\eta$; together with $b'\le |a_j|+s_j$ and $s'\ge s_j-\eta$
+this gives $\lambda(T')\ge 9|a_j|-3\eta>\lambda(T_j)$, a contradiction.
+The case $p'\in B_j$ is symmetric.  If $p'=p_k$ with $k>j$, the
+halfplane $\{x+y\le 2\delta_k\}$ must contain $q+1$ points of $T'$, but
+only $\{p_k,\dots,p_r\}\cup\{c_2,\dots,c_j\}$, at most $q$ points, lie
+in $[a_j,\infty)\times[b_j,\infty)$ with $x+y\le2\delta_k$; hence $T'$
+contains a point with $x<a_j$ or $y<b_j$ from a later cluster, giving
+$\min(a',b')\le-10|a_j|+2\eta$ and
+$\lambda(T')\ge 10|a_j|+\delta_k-2\eta>\lambda(T_j)$, again a
+contradiction.  Finally $c_\ell$ ($2\le\ell\le j$) is never a
+centerpoint: at most $r-\ell+1\le q$ points of $V$ satisfy
+$x+y\le 2(a_\ell+2\eta)$.  Therefore $p_j\in H$ by the time $T_j$ is
+scanned, for every $j=1,\dots,r$.
+
+\emph{Step 3: three corners.}  Place copies of this configuration at
+the three vertices of $T^*$ using cyclic permutation of the barycentric
+coordinates $(x,y,1-x-y)$, which preserves the family and $\lambda$:
+$r_1=q+1$ forced points at $(0,0)$ and $r_2=r_3=q$ at $(1,0)$ and
+$(0,1)$ (for a $q$-point corner, add one extra point
+$c_1=(a_1+2\eta,a_1+2\eta)$ so that $|SW_j|=q$ is maintained).
+In corner 1 every point satisfies $x,y\le0.101$ and
+$z=1-x-y\in[0.999,1.201]$; by cyclic symmetry, any triangle meeting
+two distinct corners satisfies $x_{\min},y_{\min},z_{\min}\le0.101$,
+hence $\lambda(T')=1-x_{\min}-y_{\min}-z_{\min}\ge0.697
+>0.201\ge\max_{c,j}\lambda(T_j^{(c)})$; the corners are
+processed independently and all $(q+1)+q+q=m$ points of $T^*\cap V$
+enter $H$.
+
+\emph{Other residues.}  For $m=3q$ ($q\ge2$, in particular $m=45$),
+take $r_1=r_2=r_3=q$, $|A_j|=|B_j|=|SW_j|=q-1$, lower $A_j,B_j$ to
+$x+y\in(s_j-\varepsilon_0-0.1\eta,s_j-\varepsilon_0)$ with
+$\varepsilon_0=10^{-5}\delta_r$ and $\eta=\varepsilon_0/10$, and add
+the two points
+$d_j^{(1)}=(a_j+3\eta,\,s_j-a_j-3.1\eta)$ and
+$d_j^{(2)}=(s_j-b_j-3.1\eta,\,b_j+3\eta)$, both outside $T^*$ with
+$x+y\in(s_j-0.1\eta,s_j)$.  The count is $3(q-1)+1+2=3q$.
+Uniqueness of the centerpoint $p_j$ holds also for $q=2$:
+$\{y\ge y(d_j^{(1)})\}$ meets $T_j\cap V$ only in $d_j^{(1)}$
+(since $y(d_j^{(1)})>|a_j|+s_j-\varepsilon_0\ge y(u)$ for all
+$u\in A_j$), one point $<q=\lceil m/3\rceil$, and symmetrically
+$\{x\ge x(d_j^{(2)})\}$ meets it only in $d_j^{(2)}$.
+The interference check gains one case: if $p'=d_j^{(1)}$ were the
+centerpoint of a smaller unhit $T'$, then $\{y\ge y(d_j^{(1)})\}$
+would contain $\ge q\ge2$ points of $T'$, but in $V$ the points with
+$y\ge y(d_j^{(1)})$ are $d_j^{(1)}$ itself and points of
+$A_{j+1},\dots,A_q,d_{j+1}^{(1)},\dots,d_q^{(1)}$; hence
+$a'\le-10|a_j|+3\eta$ and $\lambda(T')\ge9|a_j|-3\eta>\lambda(T_j)$,
+a contradiction (and symmetrically for $d_j^{(2)}$).
+For $m=3q+2$, take $r_1=r_2=q+1$, $r_3=q$,
+$|A_j|=|B_j|=|SW_j|=q$, lower $A_j,B_j$ as above and add only
+$d_j^{(1)}$; the same case analysis applies verbatim.
+A small generic perturbation preserves all strict inequalities and
+gives general position.
+\end{proof}
+\paragraph{Concluding remarks.}
+Three concrete questions remain at the frontier of lowering the exponent beyond
+$\log_2 33 \approx 5.0444$:
+(1) improving $m_{\mathrm{anti}}(2) = m_{\mathrm{oct}}(2) \in [5, 9]$ (each unit
+reduction lowers $4m_2 - 3$ by $4$, e.g., $m_2 \le 8$ yields
+$O(k^{\log_2 29}) \approx O(k^{4.858})$);
+(2) constructing a genuinely simultaneous (non-two-stage) $3$-coloring of 3D
+antichains achieving profile $(9, 48, 48)$ for Theorem~\ref{thm:48}; and
+(3) resolving whether uniform primal homothets of a triangle (and 3D antichains)
+admit constant $c$-shallow hitting sets, by methods bypassing the bounded-degree
+$\calW$-reduction ruled out by Theorem~\ref{thm:logstar}.
+
+\section*{Acknowledgments}
+The author thanks Gemini Carbon, used as an independent research
+assistant, for assistance with the asymmetric-profile peeling
+framework, barrier constructions, background literature research,
+proof auditing, and numerical verification.
+
+\begin{thebibliography}{99}
+
+\bibitem{Asinowski13}
+A.~Asinowski, J.~Cardinal, S.~Felsner, M.~Hoffmann, K.~Knauer, V.~Kusters, and
+D.~P\'alv\"olgyi,
+\emph{Coloring hypergraphs induced by dynamic point sets and bottomless rectangles},
+Algorithmica \textbf{77} (2017), 1205--1225 (preliminary version in WADS 2013).
+
+\bibitem{BF81}
+J.~Beck and T.~Fiala,
+\emph{``Integer-making'' theorems},
+Discrete Applied Mathematics \textbf{3} (1981), 1--8.
+
+\bibitem{CKMPUV23}
+J.~Cardinal, K.~Knauer, P.~Micek, D.~P\'alv\"olgyi, T.~Ueckerdt, and
+N.~Varadarajan,
+\emph{Colouring bottomless rectangles and arborescences},
+Computational Geometry: Theory and Applications \textbf{115} (2023), 102020
+(arXiv:1912.05251).
+
+\bibitem{CKMU14}
+J.~Cardinal, K.~Knauer, P.~Micek, and T.~Ueckerdt,
+\emph{Making octants colorful and related covering decomposition problems},
+SIAM Journal on Discrete Mathematics \textbf{28}(4) (2014), 1948--1959
+(preliminary version in SODA 2014; arXiv:1307.2705v3).
+
+\bibitem{CPST09}
+X.~Chen, J.~Pach, M.~Szegedy, and G.~Tardos,
+\emph{Delaunay graphs of point sets in the plane with respect to axis-parallel rectangles},
+Random Structures \& Algorithms \textbf{34}(1) (2009), 11--23.
+
+\bibitem{Survey25}
+G.~Dam\'asdi, B.~Keszegh, J.~Pach, D.~P\'alv\"olgyi, and G.~T\'oth,
+\emph{Coloring geometric hypergraphs: A survey},
+arXiv:2512.09509 (December 2025).
+
+\bibitem{Keszegh12}
+B.~Keszegh,
+\emph{Coloring half-planes and bottomless rectangles},
+Computational Geometry: Theory and Applications \textbf{45}(9) (2012), 495--507.
+
+\bibitem{KP12}
+B.~Keszegh and D.~P\'alv\"olgyi,
+\emph{Octants are cover-decomposable},
+Discrete \& Computational Geometry \textbf{47}(3) (2012), 598--609.
+
+\bibitem{KP14}
+B.~Keszegh and D.~P\'alv\"olgyi,
+\emph{Convex polygons are self-coverable},
+Discrete \& Computational Geometry \textbf{51}(4) (2014), 885--895.
+
+\bibitem{KP15}
+B.~Keszegh and D.~P\'alv\"olgyi,
+\emph{More on decomposing coverings by octants},
+Journal of Computational Geometry \textbf{6}(1) (2015), 300--315
+(arXiv:1503.01669v2).
+
+\bibitem{KP19}
+B.~Keszegh and D.~P\'alv\"olgyi,
+\emph{An abstract approach to polychromatic coloring: Shallow hitting sets in
+ABA-free hypergraphs and pseudohalfplanes},
+Journal of Computational Geometry \textbf{10}(1) (2019), 1--26
+(arXiv:1410.0258).
+
+\bibitem{PU24}
+T.~Planken and T.~Ueckerdt,
+\emph{Polychromatic colorings of geometric hypergraphs via shallow hitting sets},
+Proceedings of the 40th International Symposium on Computational Geometry
+(SoCG 2024), LIPIcs \textbf{293}, 74:1--74:14 (arXiv:2310.19982; see also
+arXiv:2307.05757).
+
+\end{thebibliography}
+
+\end{document}
